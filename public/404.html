@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CINEMAX — Redirecting</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      html,body{margin:0;height:100%;background:#080A0F;color:#F5F3EE;font-family:Helvetica,Arial,sans-serif;display:grid;place-items:center}
+      .m{text-align:center;letter-spacing:.3em;font-size:12px;color:#9299A6}
+      .l{margin-top:18px;width:80px;height:1px;background:#252B35;position:relative;overflow:hidden}
+      .l::after{content:"";position:absolute;inset:0;background:#D6B77A;animation:p 1.4s infinite cubic-bezier(.65,0,.35,1)}
+      @keyframes p{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+    </style>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var segments = path.split('/').filter(Boolean);
+        // For /<repo>/<deep-link>, base is /<repo>/; for custom domains this resolves to "/".
+        var base = segments.length && !/\.html?$/.test(segments[segments.length - 1]) ? '/' + segments[0] + '/' : '/';
+        var target = path + (window.location.search || '') + (window.location.hash || '');
+        try {
+          sessionStorage.setItem('cinemax-redirect', target);
+        } catch (e) {}
+        window.location.replace(base);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="m">CINEMAX<div class="l"></div></div>
+  </body>
+</html>

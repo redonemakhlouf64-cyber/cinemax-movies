@@ -1,0 +1,110 @@
+{
+  "version": "2.0.0",
+  "generatedBy": "scripts/import-movies.mjs",
+  "sources": [
+    {
+      "id": "cinemax-movies-data",
+      "name": "Cinemax Movies Data",
+      "kind": "movies",
+      "description": "Feature-film metadata: titles, descriptions, release dates, genres, ratings, poster and backdrop references.",
+      "upstream": [
+        {
+          "name": "TMDB movie metadata snapshot (2023 export via community mirror)",
+          "url": "https://huggingface.co/datasets/ada-datadruids/full_tmdb_movies_dataset",
+          "license": "TMDB API Terms of Use",
+          "licenseUrl": "https://www.themoviedb.org/documentation/api/terms-of-use"
+        },
+        {
+          "name": "The Movies Dataset (TMDB metadata and credits)",
+          "url": "https://huggingface.co/datasets/gaygaaa/TheMoviesDataset",
+          "license": "MIT repository licence for the snapshot; underlying TMDB metadata remains subject to TMDB terms",
+          "licenseUrl": "https://www.themoviedb.org/documentation/api/terms-of-use"
+        }
+      ],
+      "fields": ["id", "imdb_id", "title", "original_title", "overview", "release_date", "year", "poster_path", "backdrop_path", "vote_average", "vote_count", "popularity", "genres", "original_language", "runtime", "cast", "director"],
+      "retrieved": "2026-12-04"
+    },
+    {
+      "id": "cinemax-tv-data",
+      "name": "Cinemax TV Data",
+      "kind": "series",
+      "description": "Television series and miniseries with descriptions, posters, IMDb ratings, seasons and episode counts.",
+      "upstream": [
+        {
+          "name": "TVmaze show metadata snapshot (CC0 community mirror)",
+          "url": "https://huggingface.co/datasets/LeData/media-metadata-tvmaze-shows",
+          "license": "CC0 1.0 snapshot; TVmaze attribution requested",
+          "licenseUrl": "https://www.tvmaze.com/api"
+        },
+        {
+          "name": "IMDb clean dataset (ratings, votes, episode index)",
+          "url": "https://github.com/quantavil/imdb-dataset",
+          "license": "IMDb datasets are for personal / non-commercial use; pipeline code GPL-3.0",
+          "licenseUrl": "https://developer.imdb.com/non-commercial-datasets/"
+        }
+      ],
+      "fields": ["id", "imdb_id", "title", "overview", "release_date", "year", "end_year", "poster", "rating", "votes", "genres", "language", "runtime", "seasons", "episodes"],
+      "retrieved": "2026-12-04"
+    },
+    {
+      "id": "cinemax-anime-data",
+      "name": "Cinemax Anime Data",
+      "kind": "anime",
+      "description": "Anime films and series with descriptions, poster and banner references, genres and conservative content classification.",
+      "upstream": [
+        {
+          "name": "AniList public GraphQL API",
+          "url": "https://anilist.co/",
+          "license": "AniList API Terms of Use; attribution required",
+          "licenseUrl": "https://anilist.gitbook.io/anilist-apiv2-docs"
+        }
+      ],
+      "fields": ["id", "idMal", "title", "description", "startDate", "episodes", "duration", "averageScore", "popularity", "genres", "tags", "coverImage", "bannerImage", "studios", "isAdult"],
+      "retrieved": "2026-12-04"
+    },
+    {
+      "id": "cinemax-people-data",
+      "name": "Cinemax People Data",
+      "kind": "people",
+      "description": "Actors, actresses and directors derived from credited roles in the movie catalogue, with profile references and filmographies.",
+      "upstream": [
+        {
+          "name": "TMDB credits (via The Movies Dataset)",
+          "url": "https://huggingface.co/datasets/gaygaaa/TheMoviesDataset",
+          "license": "MIT snapshot; underlying TMDB metadata subject to TMDB terms",
+          "licenseUrl": "https://www.themoviedb.org/documentation/api/terms-of-use"
+        }
+      ],
+      "fields": ["id", "name", "gender", "known_for_department", "popularity", "profile_path", "character", "job"],
+      "retrieved": "2026-12-04"
+    },
+    {
+      "id": "cinemax-media-assets",
+      "name": "Cinemax Media Assets",
+      "kind": "assets",
+      "description": "A registry of remote image providers and fallback artwork. No third-party image files are stored or redistributed.",
+      "upstream": [
+        {
+          "name": "TMDB image service",
+          "url": "https://image.tmdb.org/",
+          "license": "Images remain the property of their rights holders; referenced, not redistributed",
+          "licenseUrl": "https://www.themoviedb.org/documentation/api/terms-of-use"
+        },
+        {
+          "name": "TVmaze image service",
+          "url": "https://static.tvmaze.com/",
+          "license": "Images remain the property of their rights holders; referenced, not redistributed",
+          "licenseUrl": "https://www.tvmaze.com/api"
+        },
+        {
+          "name": "AniList image CDN",
+          "url": "https://s4.anilist.co/",
+          "license": "Images remain the property of their rights holders; referenced, not redistributed",
+          "licenseUrl": "https://anilist.gitbook.io/anilist-apiv2-docs"
+        }
+      ],
+      "fields": ["poster_url", "backdrop_url", "portrait_url", "placeholder"],
+      "retrieved": "2026-12-04"
+    }
+  ]
+}

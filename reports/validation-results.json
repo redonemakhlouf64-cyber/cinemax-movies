@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-12-04T15:07:57.695Z",
+  "site": "http://127.0.0.1:4175/cinemax-movies/",
+  "base": "/cinemax-movies/",
+  "viewport": "1440x900 desktop / 390x844 mobile",
+  "performance": {
+    "domContentLoaded": 1031,
+    "load": 1032,
+    "resources": 18,
+    "transferKb": 933
+  },
+  "checks": [
+    {
+      "name": "Homepage HTTP 200",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "Homepage title",
+      "passed": true,
+      "detail": "CINEMAX — Cinema, television and anime, curated"
+    },
+    {
+      "name": "Hero heading is present",
+      "passed": true,
+      "detail": "Talk to Me"
+    },
+    {
+      "name": "Homepage has 10+ content sections",
+      "passed": true,
+      "detail": "14 h2 headings"
+    },
+    {
+      "name": "Home navigation is visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Nav item: Movies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Nav item: Television",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Nav item: Anime",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Nav item: People",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Nav item: Top rated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Homepage renders poster links",
+      "passed": true,
+      "detail": "180 poster images"
+    },
+    {
+      "name": "No broken visible images on homepage",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Search returns title results",
+      "passed": true,
+      "detail": "5 results"
+    },
+    {
+      "name": "Search loads segmented shards, not the full index",
+      "passed": true,
+      "detail": "1 shard request(s)"
+    },
+    {
+      "name": "Search navigates to title detail",
+      "passed": true,
+      "detail": "The Matrix"
+    },
+    {
+      "name": "Detail page shows cast",
+      "passed": true,
+      "detail": "14 person links"
+    },
+    {
+      "name": "No broken visible images on detail",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Watchlist save control toggles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Rating 1–10 persists locally",
+      "passed": true,
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T15:07:33.540Z\"}"
+    },
+    {
+      "name": "Community data is not fabricated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Person detail route loads",
+      "passed": true,
+      "detail": "Keanu Reeves"
+    },
+    {
+      "name": "Person page has known-for credits",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Watchlist route lists saved title",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Country filter exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Country filter changes results",
+      "passed": true,
+      "detail": "24 → 24 visible cards"
+    },
+    {
+      "name": "Result count is announced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Unknown route renders 404 state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
+      "name": "Mobile menu opens with navigation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No page exceptions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No failed app/data requests",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

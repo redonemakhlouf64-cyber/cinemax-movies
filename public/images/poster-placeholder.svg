@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 750">
+  <rect width="500" height="750" fill="#11151D"/>
+  <rect x="18" y="18" width="464" height="714" fill="none" stroke="#252B35"/>
+  <g fill="none" stroke="#D6B77A" stroke-width="1.4">
+    <path d="M184 300h132v150H184z"/>
+    <path d="M184 300l66 75 66-75M184 450l48-62 32 38 24-26 28 50"/>
+    <circle cx="292" cy="335" r="14"/>
+  </g>
+  <text x="250" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="8" fill="#F5F3EE">CINEMAX</text>
+  <text x="250" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" letter-spacing="4" fill="#9299A6">ARTWORK UNAVAILABLE</text>
+</svg>

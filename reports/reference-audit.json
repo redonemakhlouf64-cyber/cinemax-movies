@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-04T15:07:59.614Z",
+  "referenceUrl": "https://www.imdb.com/",
+  "accessible": false,
+  "status": 403,
+  "referenceTitle": "403 Forbidden",
+  "blockReason": "HTTP 403",
+  "reference": null,
+  "cinemax": {
+    "url": "http://127.0.0.1:4176/cinemax-movies/",
+    "title": "CINEMAX — Cinema, television and anime, curated",
+    "bodyBackground": "rgb(8, 10, 15)",
+    "bodyColor": "rgb(245, 243, 238)",
+    "fontFamily": "\"Inter Variable\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 113
+    },
+    "headerBackground": "rgba(0, 0, 0, 0)",
+    "navLabels": [
+      "Home",
+      "Discover",
+      "Movies",
+      "Television",
+      "Anime",
+      "Animation",
+      "Documentaries",
+      "People",
+      "Top rated"
+    ],
+    "h1": "Talk to Me",
+    "headings": [
+      "Talk to Me",
+      "Trending now",
+      "Popular TV series",
+      "Highest-rated movies",
+      "Highest-rated series",
+      "Popular animation",
+      "Anime, carefully selected",
+      "International cinema",
+      "Recently released",
+      "Upcoming & new",
+      "Browse by genre",
+      "Faces of the catalogue",
+      "Editorial recommendations",
+      "Every title is drawn from an attributed source. Nothing is invented.",
+      "A quieter kind of film newsletter"
+    ],
+    "posterLinks": 181,
+    "card": {
+      "x": 0,
+      "y": 1144,
+      "width": 206,
+      "height": 366
+    },
+    "cardRadius": "0px",
+    "accentCandidate": "rgb(245, 243, 238)",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440
+  },
+  "notes": []
+}

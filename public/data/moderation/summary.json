@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-04T15:00:53.398Z",
+  "policyVersion": "2.0",
+  "counts": {
+    "REVIEW": 616,
+    "SAFE": 1838,
+    "REJECTED": 546
+  },
+  "policy": {
+    "safe": "Published. No adult flag, prohibited genre/tag, adequate metadata.",
+    "review": "Held. Sensitive tag or insufficient metadata. Never published.",
+    "rejected": "Permanently excluded. Adult flag, hentai/ecchi genre, prohibited tag, or explicit metadata."
+  },
+  "note": "The full auditable moderation log is kept in data-sources/cinemax-anime-data/moderation-log.json and is never bundled into the public site."
+}

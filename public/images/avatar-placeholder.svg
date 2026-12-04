@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#11151D"/>
+  <circle cx="200" cy="158" r="62" fill="none" stroke="#A98C58" stroke-width="2"/>
+  <path d="M88 336c12-64 58-100 112-100s100 36 112 100" fill="none" stroke="#A98C58" stroke-width="2"/>
+  <text x="200" y="374" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing="4" fill="#9299A6">CINEMAX</text>
+</svg>

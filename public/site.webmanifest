@@ -1,0 +1,10 @@
+{
+  "name": "CINEMAX",
+  "short_name": "CINEMAX",
+  "description": "Cinematic discovery for films, television and anime.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080A0F",
+  "theme_color": "#080A0F",
+  "icons": [{ "src": "images/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

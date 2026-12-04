@@ -1,0 +1,51 @@
+.wrap {
+  position: relative;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.controls button:disabled:hover {
+  color: var(--text-secondary);
+  border-color: var(--border);
+  background: transparent;
+}
+
+.track {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 22px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 4px 12px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: 0 0 clamp(148px, 15vw, 206px);
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  .item {
+    flex-basis: 44vw;
+  }
+  .controls {
+    display: none;
+  }
+}

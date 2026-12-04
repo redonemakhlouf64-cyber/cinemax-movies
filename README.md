@@ -1,0 +1,89 @@
+# CINEMAX
+
+A premium, IMDb-inspired entertainment discovery platform for films, television, anime and the people behind them. CINEMAX is an **original product** with its own name, visual identity, data pipeline and interface. IMDb is used only as a high-level interaction reference; no IMDb logos, trademarks, icons, source code, proprietary assets or database contents are used.
+
+**Live site:** https://redonemakhlouf64-cyber.github.io/cinemax-movies/
+
+![CINEMAX desktop homepage](reports/screenshots/home-desktop.png)
+
+## What is included
+
+- **40,015 titles** from three attributed source modules:
+  - 27,610 films
+  - 10,567 TV series
+  - 1,838 anime approved by a conservative safety audit
+- **20,000 people** generated from 82,245 discovered credits, with bidirectional title ↔ person links.
+- Unified catalogue with genre, language, country, release year, decade, minimum rating, type, free-text and sort controls.
+- Search dialog using **segmented letter shards**, not a full-catalogue download.
+- Twelve homepage sections: trending films, popular TV, highest-rated films, highest-rated series, animation, approved anime, international drama, recently added, upcoming/new, genres, people and editorial recommendations.
+- Title pages with backdrop, poster, synopsis, director, writers, cast, studio, country, language, ratings by source, similar titles and an explicit ratings area.
+- Person pages with portrait, credited filmography, derived known-for and a clear statement when biography data is unavailable.
+- Device-local watchlist and 1–10 personal rating/review tools, with honest disclosure that no account or community backend exists in the static release.
+- English and Arabic interfaces with RTL support.
+- Automated Playwright validation and a separate reference-design audit.
+- GitHub Pages deployment with base-path-aware routing, deep-link recovery and sitemaps.
+
+## Stack
+
+React 18 · TypeScript · Vite 6 · React Router · CSS Modules · Lucide icons · Node data pipeline · Playwright Core with local Chromium.
+
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+Production check:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
+
+The committed `public/data/` directory is required. It contains generated JSON, not raw source datasets.
+
+## Data and integrity
+
+The counts above are generated from the source snapshots and are reported as-is. No titles, ratings, posters, biographies or birth dates are invented. Missing metadata is shown as missing or hidden.
+
+- Anime audit: **1,838 SAFE**, **616 REVIEW**, **546 REJECTED**. Only SAFE records are published.
+- People biography and birth data are **not** present in the licensed source, so those fields are omitted rather than guessed.
+- No trailer is published unless a verified source provides one. The current sources do not, so trailer UI remains conditional.
+- Images are remote references to attributed source CDNs; the repository does not redistribute image files.
+
+See [DATA_SOURCES.md](DATA_SOURCES.md) for source modules, licences, provenance and the anime policy.
+
+## Ratings and accounts — important
+
+This is a **static GitHub Pages release**. It has no authenticated account system and no secure community-rating backend.
+
+- Personal ratings and watchlists are stored in `localStorage` on the current device.
+- The interface states this plainly.
+- Community rating counts, averages and distributions are **not simulated**.
+- `src/services/ratings.ts` defines a small adapter boundary that a future authenticated backend can replace without changing the disclosure language.
+
+See [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md).
+
+## Audits and tests
+
+```bash
+npm run test:site        # local Chromium, screenshots + reports/validation-report.md
+npm run audit:reference  # reference audit + reports/reference-design-audit.md
+```
+
+On Termux/Android the scripts use the installed `chromium-browser`; on desktop Linux set `CHROMIUM_PATH` if needed. The reference audit intentionally does **not** bypass anti-bot challenges, login walls or paywalls. At the time of writing, IMDb returned HTTP 403 to the anonymous headless session; this is recorded honestly in the report and blocked-page screenshot.
+
+## Documentation
+
+- [INSTALLATION.md](INSTALLATION.md) — local setup, data pipeline, browser tests.
+- [DATA_SOURCES.md](DATA_SOURCES.md) — five logical source modules, provenance, licences, safety policy.
+- [DEPLOYMENT.md](DEPLOYMENT.md) — GitHub Pages workflow, base paths, deep links, sitemaps.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — application and data architecture.
+- [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md) — static-release boundaries and backend contract.
+
+## Licence and attribution
+
+Application code is provided for this project. Catalogue metadata remains subject to its upstream terms: TMDB API terms and attribution, IMDb non-commercial dataset terms, TVmaze CC0 snapshot with attribution requested, and AniList API attribution. CINEMAX is not affiliated with IMDb, TMDB, TVmaze or AniList.

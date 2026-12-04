@@ -1,0 +1,75 @@
+# CINEMAX automated browser validation
+
+Generated: 2026-12-04T15:07:57.695Z
+
+Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
+
+Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
+
+Result: **32/32 checks passed**.
+
+| Result | Check | Evidence |
+| --- | --- | --- |
+| PASS | Homepage HTTP 200 | 200 |
+| PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
+| PASS | Hero heading is present | Talk to Me |
+| PASS | Homepage has 10+ content sections | 14 h2 headings |
+| PASS | Home navigation is visible | — |
+| PASS | Nav item: Movies | — |
+| PASS | Nav item: Television | — |
+| PASS | Nav item: Anime | — |
+| PASS | Nav item: People | — |
+| PASS | Nav item: Top rated | — |
+| PASS | Homepage renders poster links | 180 poster images |
+| PASS | No broken visible images on homepage | — |
+| PASS | Search returns title results | 5 results |
+| PASS | Search loads segmented shards, not the full index | 1 shard request(s) |
+| PASS | Search navigates to title detail | The Matrix |
+| PASS | Detail page shows cast | 14 person links |
+| PASS | No broken visible images on detail | — |
+| PASS | Watchlist save control toggles | — |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T15:07:33.540Z"} |
+| PASS | Community data is not fabricated | — |
+| PASS | Person detail route loads | Keanu Reeves |
+| PASS | Person page has known-for credits | — |
+| PASS | Watchlist route lists saved title | — |
+| PASS | Country filter exists | — |
+| PASS | Country filter changes results | 24 → 24 visible cards |
+| PASS | Result count is announced | — |
+| PASS | Unknown route renders 404 state | — |
+| PASS | Mobile has no horizontal overflow | 0px overflow |
+| PASS | Mobile menu opens with navigation | — |
+| PASS | No page exceptions | — |
+| PASS | No console errors | — |
+| PASS | No failed app/data requests | — |
+
+## Performance snapshot
+
+- DOMContentLoaded: 1031 ms
+- Load event: 1032 ms
+- Requests observed: 18
+- Transfer (resource timing): 933 kB
+
+Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.
+
+## Console and request notes
+
+- Page exceptions: none
+- Console errors: none
+- Failed requests: none
+
+## Screenshots
+
+- `reports/screenshots/home-desktop.png`
+- `reports/screenshots/browse-desktop.png`
+- `reports/screenshots/title-desktop.png`
+- `reports/screenshots/person-desktop.png`
+- `reports/screenshots/watchlist-desktop.png`
+- `reports/screenshots/home-mobile.png`
+- `reports/screenshots/menu-mobile.png`
+
+## Honest limitations
+
+- Ratings and watchlist are tested as **device-local** storage. No authenticated account or community rating backend exists in this static release, and the test does not claim otherwise.
+- The visual pass covers the routes listed above. It is not a WCAG audit and does not test every one of the 40,015 title records.
+- External poster hosts can fail independently of the application; any such failures are listed above rather than hidden.

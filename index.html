@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080A0F" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%images/favicon.svg" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+    <link rel="apple-touch-icon" href="%BASE_URL%images/favicon.svg" />
+    <title>CINEMAX — Cinema, television and anime, curated</title>
+    <meta name="description" content="CINEMAX is a cinematic discovery platform for films, television and anime. Browse verified metadata, ratings, cast and curated collections." />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CINEMAX" />
+    <meta property="og:title" content="CINEMAX — Cinema, television and anime, curated" />
+    <meta property="og:description" content="A cinematic discovery platform for films, television and anime. Curated, attributed and built for the love of the moving image." />
+    <meta property="og:image" content="%BASE_URL%images/og-cover.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CINEMAX — Cinema, television and anime, curated" />
+    <meta name="twitter:description" content="Discover films, series and anime through a unified cinematic catalogue." />
+    <meta name="twitter:image" content="%BASE_URL%images/og-cover.svg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":"CINEMAX","description":"Cinematic discovery for films, television and anime.","potentialAction":{"@type":"SearchAction","target":"/browse?q={search_term_string}","query-input":"required name=search_term_string"}}
+    </script>
+    <script>
+      // Restore a deep link redirected by 404.html on GitHub Pages.
+      (function () {
+        try {
+          var saved = sessionStorage.getItem('cinemax-redirect');
+          if (saved) {
+            sessionStorage.removeItem('cinemax-redirect');
+            history.replaceState(null, '', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>CINEMAX requires JavaScript to browse the catalogue.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

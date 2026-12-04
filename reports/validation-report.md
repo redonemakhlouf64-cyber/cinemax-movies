@@ -1,12 +1,12 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-04T15:33:46.781Z
+Generated: 2026-12-04T15:43:29.104Z
 
 Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
 
 Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
 
-Result: **34/34 checks passed**.
+Result: **35/35 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Result: **34/34 checks passed**.
 | PASS | Nav item: Anime | — |
 | PASS | Nav item: People | — |
 | PASS | Nav item: Top rated | — |
+| PASS | Account menu states the local-only boundary | — |
 | PASS | Homepage renders poster links | 180 poster images |
 | PASS | No broken visible images on homepage | — |
 | PASS | Search returns title results | 5 results |
@@ -28,7 +29,7 @@ Result: **34/34 checks passed**.
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T15:33:21.778Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T15:42:59.893Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -47,8 +48,8 @@ Result: **34/34 checks passed**.
 
 ## Performance snapshot
 
-- DOMContentLoaded: 762 ms
-- Load event: 763 ms
+- DOMContentLoaded: 374 ms
+- Load event: 374 ms
 - Requests observed: 35
 - Transfer (resource timing): 906 kB
 

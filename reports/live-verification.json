@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-04T15:41:42.402Z",
+  "base": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/",
+  "home": {
+    "status": 200,
+    "title": "CINEMAX — Cinema, television and anime, curated",
+    "h1": "Talk to Me",
+    "sections": 14,
+    "posters": 180
+  },
+  "detail": {
+    "url": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-603",
+    "title": "The Matrix (1999) — CINEMAX",
+    "h1": "The Matrix",
+    "cast": 14,
+    "crewText": 1,
+    "producerText": 2,
+    "source": 1
+  },
+  "searchShardsFailed": [],
+  "matrixProducers": [
+    "Joel Silver"
+  ],
+  "sitemapOk": true,
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failed": [
+    "404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-603"
+  ]
+}

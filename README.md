@@ -72,6 +72,7 @@ See [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md).
 ```bash
 npm run test:site        # local Chromium, screenshots + reports/validation-report.md
 npm run audit:reference  # reference audit + reports/reference-design-audit.md
+npm run data:validate    # pack, credit, search and safety integrity report
 ```
 
 On Termux/Android the scripts use the installed `chromium-browser`; on desktop Linux set `CHROMIUM_PATH` if needed. The reference audit intentionally does **not** bypass anti-bot challenges, login walls or paywalls. At the time of writing, IMDb returned HTTP 403 to the anonymous headless session; this is recorded honestly in the report and blocked-page screenshot.
@@ -83,6 +84,10 @@ On Termux/Android the scripts use the installed `chromium-browser`; on desktop L
 - [DEPLOYMENT.md](DEPLOYMENT.md) — GitHub Pages workflow, base paths, deep links, sitemaps.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — application and data architecture.
 - [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md) — static-release boundaries and backend contract.
+- [reports/live-verification.md](reports/live-verification.md) — final deployed-site checks.
+- [reports/validation-report.md](reports/validation-report.md) — automated local browser results.
+- [reports/reference-design-audit.md](reports/reference-design-audit.md) — reference audit, including the honest HTTP 403 outcome.
+- [reports/data-validation.md](reports/data-validation.md) — integrity checks.
 
 ## Licence and attribution
 

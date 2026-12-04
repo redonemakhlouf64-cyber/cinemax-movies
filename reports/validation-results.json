@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T15:33:46.781Z",
+  "generatedAt": "2026-12-04T15:43:29.104Z",
   "site": "http://127.0.0.1:4175/cinemax-movies/",
   "base": "/cinemax-movies/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 762,
-    "load": 763,
+    "domContentLoaded": 374,
+    "load": 374,
     "resources": 35,
     "transferKb": 906
   },
@@ -61,6 +61,11 @@
       "detail": ""
     },
     {
+      "name": "Account menu states the local-only boundary",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "Homepage renders poster links",
       "passed": true,
       "detail": "180 poster images"
@@ -103,7 +108,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T15:33:21.778Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T15:42:59.893Z\"}"
     },
     {
       "name": "Community data is not fabricated",
@@ -181,7 +186,7 @@
       "detail": ""
     }
   ],
-  "passed": 34,
+  "passed": 35,
   "failed": 0,
   "consoleErrors": [],
   "pageErrors": [],

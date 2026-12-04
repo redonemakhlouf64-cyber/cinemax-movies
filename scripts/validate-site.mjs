@@ -102,6 +102,9 @@ try {
   for (const label of ['Movies', 'Television', 'Anime', 'People', 'Top rated']) {
     check(`Nav item: ${label}`, (await page.getByRole('navigation', { name: 'Primary' }).getByText(label, { exact: true }).count()) > 0)
   }
+  await page.getByRole('button', { name: 'Account' }).click()
+  check('Account menu states the local-only boundary', (await page.getByText(/Accounts are not configured for this static release/i).count()) > 0)
+  await page.keyboard.press('Escape')
   const posterCount = await page.locator('a[href*="/title/"] img').count()
   check('Homepage renders poster links', posterCount >= 12, `${posterCount} poster images`)
   const homeBroken = await brokenImages(page)

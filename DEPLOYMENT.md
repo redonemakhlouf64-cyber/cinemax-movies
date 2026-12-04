@@ -84,6 +84,10 @@ For a custom domain, add `public/CNAME` containing the domain and update the wor
 
 ## Verification after deployment
 
+The current deployment was checked on 2026-12-04: homepage HTTP 200, 14 H2 sections, 180 poster images; the `/title/m-603` deep link restored to The Matrix; cast, crew, producer and TMDB source labels rendered; a live search used shards with no failed shard requests; and the sitemap index was valid. See `reports/live-verification.md`.
+
+Manual commands:
+
 ```bash
 curl -I https://redonemakhlouf64-cyber.github.io/cinemax-movies/
 curl -I https://redonemakhlouf64-cyber.github.io/cinemax-movies/assets/  # expect a representative asset path

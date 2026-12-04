@@ -136,6 +136,7 @@ try {
   await page.locator('h1').first().waitFor()
   await settle(page, 3400)
   const titleName = await visibleText(page, 'h1')
+  const titlePath = new URL(page.url()).pathname
   check('Search navigates to title detail', /\/title\//.test(page.url()), titleName)
   check('Detail page shows cast', (await page.locator('a[href*="/person/"]').count()) > 0, `${await page.locator('a[href*="/person/"]').count()} person links`)
   const detailBroken = await brokenImages(page)
@@ -230,6 +231,13 @@ try {
   await mobile.getByRole('dialog', { name: 'Menu' }).waitFor({ timeout: 10000 })
   check('Mobile menu opens with navigation', (await mobile.getByRole('dialog', { name: 'Menu' }).getByText('Watchlist').count()) > 0)
   await mobile.screenshot({ path: path.join(screenshots, 'menu-mobile.png') })
+  await mobile.goto(`${origin}${titlePath}`, { waitUntil: 'domcontentloaded' })
+  await mobile.locator('h1').first().waitFor({ timeout: 30000 })
+  await settle(mobile, 3200)
+  const mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  check('Mobile detail has no horizontal overflow', mobileOverflow <= 1, `${mobileOverflow}px overflow`)
+  check('Mobile detail renders cast', (await mobile.locator('a[href*="/person/"]').count()) > 0)
+  await mobile.screenshot({ path: path.join(screenshots, 'title-mobile.png') })
   await mobileContext.close()
 
   check('No page exceptions', pageErrors.length === 0, pageErrors.slice(0, 3).join(' | '))

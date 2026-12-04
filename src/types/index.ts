@@ -49,6 +49,7 @@ export interface MediaTitle extends TitleSummary {
   cast: Credit[]
   directors: Credit[]
   writers?: Credit[]
+  producers?: Credit[]
   studios?: string[]
   countries?: string[]
   languages?: string[]

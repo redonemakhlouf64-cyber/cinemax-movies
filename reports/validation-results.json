@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-04T15:07:57.695Z",
+  "generatedAt": "2026-12-04T15:33:46.781Z",
   "site": "http://127.0.0.1:4175/cinemax-movies/",
   "base": "/cinemax-movies/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 1031,
-    "load": 1032,
-    "resources": 18,
-    "transferKb": 933
+    "domContentLoaded": 762,
+    "load": 763,
+    "resources": 35,
+    "transferKb": 906
   },
   "checks": [
     {
@@ -103,7 +103,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T15:07:33.540Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T15:33:21.778Z\"}"
     },
     {
       "name": "Community data is not fabricated",
@@ -156,6 +156,16 @@
       "detail": ""
     },
     {
+      "name": "Mobile detail has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
+      "name": "Mobile detail renders cast",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "No page exceptions",
       "passed": true,
       "detail": ""
@@ -171,7 +181,7 @@
       "detail": ""
     }
   ],
-  "passed": 32,
+  "passed": 34,
   "failed": 0,
   "consoleErrors": [],
   "pageErrors": [],

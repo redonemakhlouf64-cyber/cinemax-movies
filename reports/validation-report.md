@@ -1,12 +1,12 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-04T15:07:57.695Z
+Generated: 2026-12-04T15:33:46.781Z
 
 Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
 
 Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
 
-Result: **32/32 checks passed**.
+Result: **34/34 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Result: **32/32 checks passed**.
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T15:07:33.540Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T15:33:21.778Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -39,16 +39,18 @@ Result: **32/32 checks passed**.
 | PASS | Unknown route renders 404 state | — |
 | PASS | Mobile has no horizontal overflow | 0px overflow |
 | PASS | Mobile menu opens with navigation | — |
+| PASS | Mobile detail has no horizontal overflow | 0px overflow |
+| PASS | Mobile detail renders cast | — |
 | PASS | No page exceptions | — |
 | PASS | No console errors | — |
 | PASS | No failed app/data requests | — |
 
 ## Performance snapshot
 
-- DOMContentLoaded: 1031 ms
-- Load event: 1032 ms
-- Requests observed: 18
-- Transfer (resource timing): 933 kB
+- DOMContentLoaded: 762 ms
+- Load event: 763 ms
+- Requests observed: 35
+- Transfer (resource timing): 906 kB
 
 Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.
 

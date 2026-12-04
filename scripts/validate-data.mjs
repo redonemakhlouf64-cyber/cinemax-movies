@@ -69,7 +69,7 @@ const peopleIds = new Set(people.map((person) => person.id))
 let orphanLinks = 0
 let personLinks = 0
 for (const title of titles) {
-  for (const credit of [...(title.cast ?? []), ...(title.directors ?? []), ...(title.writers ?? [])]) {
+  for (const credit of [...(title.cast ?? []), ...(title.directors ?? []), ...(title.writers ?? []), ...(title.producers ?? [])]) {
     if (!credit.id) continue
     personLinks += 1
     if (!peopleIds.has(credit.id)) orphanLinks += 1

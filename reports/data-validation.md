@@ -1,6 +1,6 @@
 # Data validation
 
-Generated: 2026-12-04T15:05:14.933Z
+Generated: 2026-12-04T15:31:29.974Z
 
 **Result:** PASS, 1 warning(s)
 
@@ -16,7 +16,7 @@ Generated: 2026-12-04T15:05:14.933Z
 | Titles with cast | 19384 |
 | Titles with directors | 20980 |
 | Titles with poster | 40015 |
-| Valid person-credit links | 145606 |
+| Valid person-credit links | 158479 |
 | Orphan person-credit links | 0 |
 | Homepage sections | 12 |
 | Homepage cards | 180 |

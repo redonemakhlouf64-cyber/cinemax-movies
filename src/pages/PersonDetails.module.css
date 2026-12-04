@@ -366,3 +366,57 @@ html[dir='rtl'] .infoCard dt {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+.related {
+  margin-top: clamp(42px, 5vw, 68px);
+  padding-top: clamp(30px, 4vw, 44px);
+  border-top: 1px solid var(--border);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.relatedPerson {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color .2s, background-color .2s;
+}
+
+.relatedPerson:hover {
+  border-color: var(--accent-muted);
+  background: var(--surface-raised);
+}
+
+.relatedPortrait {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.relatedPerson strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.relatedPerson small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-tertiary);
+  font-size: 9.5px;
+  letter-spacing: .04em;
+}

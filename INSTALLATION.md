@@ -86,6 +86,7 @@ The pipeline is not needed for normal site development. It downloads large snaps
 npm run data:fetch
 npm run data:anime
 npm run data:import
+npm run data:validate
 ```
 
 Individual scripts:
@@ -95,6 +96,7 @@ Individual scripts:
 | `scripts/fetch-datasets.mjs` | Downloads and verifies TMDB, IMDb, TVmaze, AniList and credits snapshots. |
 | `scripts/import-anime.mjs` | Applies the conservative anime safety policy and writes the audit log. |
 | `scripts/import-movies.mjs` | Builds film, TV, anime and people records; writes packs, indexes, sitemaps inputs and homepage data. |
+| `scripts/validate-data.mjs` | Verifies pack hashing, counts, provenance, credits, search shards and anime safety; writes `reports/data-validation.md`. |
 | `scripts/postbuild.mjs` | Writes deployment artefacts after Vite. |
 
 The import step is deterministic for the given snapshots. Generated `public/data/` is committed so CI does not need the 756 MB cache.

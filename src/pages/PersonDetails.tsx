@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, Clapperboard, Users } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { useAsync } from '../hooks/useAsync'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { getPerson } from '../services/data'
+import { getPerson, getTitle } from '../services/data'
 import { SmartImage } from '../components/ui/SmartImage'
 import styles from './PersonDetails.module.css'
 
@@ -13,6 +13,7 @@ export default function PersonDetails() {
   const { t } = useLanguage()
   const { data: person, loading, error, retry } = useAsync(() => getPerson(id), [id])
   const [showAll, setShowAll] = useState(false)
+  const [related, setRelated] = useState<{ id: string; name: string; image?: string; count: number }[]>([])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -37,6 +38,34 @@ export default function PersonDetails() {
         }
       : null,
   })
+
+  useEffect(() => {
+    if (!person) {
+      setRelated([])
+      return
+    }
+    let active = true
+    const sample = person.roles.slice(0, 4)
+    Promise.all(sample.map((role) => getTitle(role.titleId)))
+      .then((titles) => {
+        if (!active) return
+        const seen = new Map<string, { id: string; name: string; image?: string; count: number }>()
+        for (const title of titles) {
+          if (!title) continue
+          for (const credit of [...title.cast, ...title.directors, ...(title.writers ?? []), ...(title.producers ?? [])]) {
+            if (!credit.id || credit.id === person.id) continue
+            const existing = seen.get(credit.id)
+            if (existing) existing.count += 1
+            else seen.set(credit.id, { id: credit.id, name: credit.name, image: credit.image, count: 1 })
+          }
+        }
+        setRelated([...seen.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 8))
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [person])
 
   const roles = useMemo(() => {
     if (!person) return []
@@ -156,7 +185,7 @@ export default function PersonDetails() {
                   </span>
                   <span className={styles.creditTitle}>{role.title}</span>
                   <span className={styles.creditMeta}>
-                    {[role.year, role.character || role.job].filter(Boolean).join(' · ')}
+                    {[role.year, t(`card.${role.type}`), role.character || role.job].filter(Boolean).join(' · ')}
                   </span>
                 </Link>
               ))}
@@ -171,6 +200,37 @@ export default function PersonDetails() {
             </button>
           ) : null}
         </section>
+
+        {related.length ? (
+          <section className={styles.related}>
+            <div className={styles.sectionHead}>
+              <div>
+                <span className="eyebrow">{t('details.collaboratorsEyebrow')}</span>
+                <h2>{t('details.collaborators')}</h2>
+              </div>
+            </div>
+            <div className={styles.relatedGrid}>
+              {related.map((person) => (
+                <Link key={person.id} to={`/person/${person.id}`} className={styles.relatedPerson}>
+                  <span className={styles.relatedPortrait}>
+                    <SmartImage
+                      src={person.image}
+                      alt={person.name}
+                      ratio="1 / 1"
+                      fallback={`${import.meta.env.BASE_URL}images/avatar-placeholder.svg`}
+                      sizes="64px"
+                      tmdbWidths={false}
+                    />
+                  </span>
+                  <span>
+                    <strong>{person.name}</strong>
+                    <small>{person.count} shared {person.count === 1 ? 'credit' : 'credits'}</small>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <aside className={styles.sidebar}>
           <div className={styles.infoCard}>

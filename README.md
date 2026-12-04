@@ -16,8 +16,8 @@ A premium, IMDb-inspired entertainment discovery platform for films, television,
 - Unified catalogue with genre, language, country, release year, decade, minimum rating, type, free-text and sort controls.
 - Search dialog using **segmented letter shards**, not a full-catalogue download.
 - Twelve homepage sections: trending films, popular TV, highest-rated films, highest-rated series, animation, approved anime, international drama, recently added, upcoming/new, genres, people and editorial recommendations.
-- Title pages with backdrop, poster, synopsis, director, writers, cast, studio, country, language, ratings by source, similar titles and an explicit ratings area.
-- Person pages with portrait, credited filmography, derived known-for and a clear statement when biography data is unavailable.
+- Title pages with backdrop, poster, synopsis, director, writers, producers, cast and crew, studio, country, language, ratings by source, similar titles and an explicit ratings area.
+- Person pages with portrait, credited filmography including film/TV/anime labels, derived known-for, real frequent collaborators and a clear statement when biography data is unavailable.
 - Device-local watchlist and 1–10 personal rating/review tools, with honest disclosure that no account or community backend exists in the static release.
 - English and Arabic interfaces with RTL support.
 - Automated Playwright validation and a separate reference-design audit.

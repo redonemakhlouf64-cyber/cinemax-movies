@@ -133,6 +133,11 @@ export default function TitleDetails() {
         ? 'AniList'
         : 'TMDB'
   const typeLabel = t(`card.${item.type}`)
+  const crew = [
+    ...(item.directors ?? []),
+    ...(item.writers ?? []),
+    ...(item.producers ?? []),
+  ].filter((person, index, list) => list.findIndex((entry) => (entry.id ?? entry.name) === (person.id ?? person.name)) === index)
   const runtime = item.runtime
     ? item.runtime >= 60
       ? `${Math.floor(item.runtime / 60)} ${t('common.hours')} ${item.runtime % 60} ${t('common.min')}`
@@ -306,6 +311,54 @@ export default function TitleDetails() {
             </section>
           )}
 
+          {crew.length ? (
+            <section className={styles.section}>
+              <div className={styles.sectionHead}>
+                <div>
+                  <span className="eyebrow">{t('details.crewEyebrow')}</span>
+                  <h2 className={styles.sectionTitle}>{t('details.crew')}</h2>
+                </div>
+              </div>
+              <div className={styles.castGrid}>
+                {crew.slice(0, 12).map((person, index) => {
+                  const content = (
+                    <>
+                      <span className={styles.castPortrait}>
+                        <SmartImage
+                          src={person.image}
+                          alt={person.name}
+                          ratio="1 / 1"
+                          fallback={`${import.meta.env.BASE_URL}images/avatar-placeholder.svg`}
+                          sizes="72px"
+                          tmdbWidths={false}
+                        />
+                      </span>
+                      <span className={styles.castText}>
+                        <span className={styles.castName}>{person.name}</span>
+                        <span className={styles.castRole}>
+                          {item.directors.some((entry) => entry.name === person.name)
+                            ? t('details.director')
+                            : item.writers?.some((entry) => entry.name === person.name)
+                              ? t('details.writers')
+                              : t('details.producer')}
+                        </span>
+                      </span>
+                    </>
+                  )
+                  return person.id ? (
+                    <Link key={`${person.name}-${index}`} to={`/person/${person.id}`} className={styles.castItem}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <div key={`${person.name}-${index}`} className={styles.castItem}>
+                      {content}
+                    </div>
+                  )
+                })}
+              </div>
+            </section>
+          ) : null}
+
           {item.episodeHighlights?.length ? (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>{t('details.episodesTitle')}</h2>
@@ -391,6 +444,26 @@ export default function TitleDetails() {
                         <span key={`${writer.name}-${index}`}>
                           {writer.name}
                           {index < (item.writers?.length ?? 0) - 1 ? ', ' : ''}
+                        </span>
+                      ),
+                    )}
+                  </dd>
+                </div>
+              ) : null}
+              {item.producers?.length ? (
+                <div>
+                  <dt>{t('details.producer')}</dt>
+                  <dd>
+                    {item.producers.map((producer, index) =>
+                      producer.id ? (
+                        <span key={producer.id}>
+                          <Link to={`/person/${producer.id}`}>{producer.name}</Link>
+                          {index < (item.producers?.length ?? 0) - 1 ? ', ' : ''}
+                        </span>
+                      ) : (
+                        <span key={`${producer.name}-${index}`}>
+                          {producer.name}
+                          {index < (item.producers?.length ?? 0) - 1 ? ', ' : ''}
                         </span>
                       ),
                     )}

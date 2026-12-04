@@ -143,6 +143,7 @@ await new Promise((resolve, reject) => {
         cast: enrichment ? enrichment.cast.map((name) => ({ name })) : [],
         directors: enrichment ? enrichment.director.map((name) => ({ name })) : [],
         writers: enrichment ? enrichment.writers.map((name) => ({ name })) : [],
+        producers: [],
         studios: (row.production_companies ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 4),
         countries: (row.production_countries ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3),
         status: row.status,
@@ -268,6 +269,7 @@ for (const row of tvmazeRows) {
     cast,
     directors: [],
     writers: [],
+    producers: [],
     studios: row.network_name ? [String(row.network_name)] : [],
     countries: row.network_country ? [String(row.network_country)] : [],
     seasons,
@@ -326,8 +328,16 @@ await new Promise((resolve, reject) => {
           name: person.name,
           image: person.profile_path ? tmdbPoster(person.profile_path, 'w185') : undefined,
         }))
-      movieCredits.set(tmdbId, { cast: castTop, directors, writers })
-      for (const person of [...castTop, ...directors, ...writers]) {
+      const producers = crew
+        .filter((person) => person.job === 'Producer')
+        .slice(0, 3)
+        .map((person) => ({
+          id: `p-${person.id}`,
+          name: person.name,
+          image: person.profile_path ? tmdbPoster(person.profile_path, 'w185') : undefined,
+        }))
+      movieCredits.set(tmdbId, { cast: castTop, directors, writers, producers })
+      for (const person of [...castTop, ...directors, ...writers, ...producers]) {
         const rawPerson = [...cast, ...crew].find((entry) => `p-${entry.id}` === person.id)
         if (!rawPerson) continue
         const key = person.id
@@ -335,7 +345,15 @@ await new Promise((resolve, reject) => {
           people.set(key, {
             id: key,
             name: person.name,
-            department: rawPerson.known_for_department ?? (directors.some((d) => d.id === key) ? 'Directing' : 'Acting'),
+            department:
+              rawPerson.known_for_department ??
+              (directors.some((d) => d.id === key)
+                ? 'Directing'
+                : writers.some((w) => w.id === key)
+                  ? 'Writing'
+                  : producers.some((p) => p.id === key)
+                    ? 'Production'
+                    : 'Acting'),
             popularity: Number(rawPerson.popularity) || 0,
             gender: rawPerson.gender === 1 ? 'Female' : rawPerson.gender === 2 ? 'Male' : undefined,
             image: person.image,
@@ -354,7 +372,13 @@ await new Promise((resolve, reject) => {
             year: movie.year,
             type: 'movie',
             character: person.character,
-            job: directors.some((d) => d.id === key) ? 'Director' : writers.some((w) => w.id === key) ? 'Writer' : undefined,
+            job: directors.some((d) => d.id === key)
+              ? 'Director'
+              : writers.some((w) => w.id === key)
+                ? 'Writer'
+                : producers.some((p) => p.id === key)
+                  ? 'Producer'
+                  : undefined,
             poster: movie.poster,
           })
         }
@@ -382,10 +406,12 @@ for (const movie of dedupedMovies) {
     movie.cast = credits.cast.map((person) => ({ ...person, id: publicPersonIds.has(person.id) ? person.id : undefined }))
     movie.directors = credits.directors.map((person) => ({ ...person, id: publicPersonIds.has(person.id) ? person.id : undefined }))
     movie.writers = credits.writers.map((person) => ({ ...person, id: publicPersonIds.has(person.id) ? person.id : undefined }))
+    movie.producers = (credits.producers ?? []).map((person) => ({ ...person, id: publicPersonIds.has(person.id) ? person.id : undefined }))
   } else if (enrichment && !movie.cast.length) {
     movie.cast = enrichment.cast.map((name) => ({ name }))
     movie.directors = enrichment.director.map((name) => ({ name }))
     movie.writers = enrichment.writers.map((name) => ({ name }))
+    movie.producers = []
   }
 }
 
@@ -419,7 +445,7 @@ const allTitles = [...dedupedMovies, ...series, ...anime]
 // Only link credits to people that are actually published. Anime staff IDs from
 // AniList are retained as names but must not become dead person links.
 for (const title of allTitles) {
-  for (const group of [title.cast, title.directors, title.writers]) {
+  for (const group of [title.cast, title.directors, title.writers, title.producers]) {
     if (!group) continue
     for (const credit of group) {
       if (credit.id && !publicPersonIds.has(credit.id)) delete credit.id

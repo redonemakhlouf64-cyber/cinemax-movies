@@ -1,6 +1,6 @@
 # Reference design audit — IMDb inspiration, CINEMAX identity
 
-Generated: 2026-12-04T15:07:59.614Z
+Generated: 2026-12-04T15:26:09.734Z
 
 ## Scope and method
 
@@ -9,25 +9,13 @@ This is a **visual and interaction reference audit**, not a copy exercise. CINEM
 The audit was run with Playwright against a local production build and the public reference URL using an ordinary headless Chromium session at 1440×900. It did not authenticate, solve challenges, or bypass access controls. Measurements are runtime observations, not reverse-engineered source.
 
 - CINEMAX build: `http://127.0.0.1:4176/cinemax-movies/`
-- Reference: `https://www.imdb.com/`
+- Reference: `https://www.imdb.com/fr/`
 - Screenshots: `reports/screenshots/`
 
 ## Reference access result
 
 **Not accessible for observation.** HTTP 403
-
-## Reference access
-
-The live reference could not be audited in this environment.
-
-- URL: https://www.imdb.com/
-- HTTP status: 403
-- Page title: 403 Forbidden
-- Reason: HTTP 403
-- Evidence: `reports/screenshots/reference-imdb-blocked.png`
-
-This audit did **not** attempt to bypass anti-bot verification, log in, solve a challenge, or access paywalled content. No claims are made about the current live layout beyond the recorded response.
-
+NaN
 
 ## Design principles carried into CINEMAX
 

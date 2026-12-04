@@ -7,7 +7,7 @@ const root = process.cwd()
 const reports = path.join(root, 'reports')
 const screenshots = path.join(reports, 'screenshots')
 const PORT = Number(process.env.PORT || 4176)
-const referenceUrl = process.env.REFERENCE_URL || 'https://www.imdb.com/'
+const referenceUrl = process.env.REFERENCE_URL || 'https://www.imdb.com/fr/'
 await mkdir(screenshots, { recursive: true })
 
 const html = await readFile(path.join(root, 'dist', 'index.html'), 'utf8')
@@ -170,6 +170,25 @@ The live reference could not be audited in this environment.
 - Evidence: \`reports/screenshots/reference-imdb-blocked.png\`
 
 This audit did **not** attempt to bypass anti-bot verification, log in, solve a challenge, or access paywalled content. No claims are made about the current live layout beyond the recorded response.
+
+## Manual reference framework (not live-observed)
+
+Because the page could not be observed, the following is a **generic design checklist** used as a manual reference, not a claim about IMDb's current DOM, measurements or assets. Each point is paired with the CINEMAX implementation that was actually built and tested.
+
+| Reference concern | Manual principle | CINEMAX implementation |
+| --- | --- | --- |
+| Homepage composition | Dense discovery page with a strong featured title, then recognisable rows and grids. | Cinematic hero, 12 real sections, alternating carousels/grids, genre band. |
+| Navigation | Persistent global nav, category shortcuts, search, watchlist and account entry. | Two-tier header: search-first top row, dense catalogue nav row, mobile panel. |
+| Hero | One dominant title with artwork, title, metadata and a clear detail action. | Full-bleed backdrop, editorial title treatment, rating/runtime/genre line, detail CTA. |
+| Poster grid | Strict poster ratio, predictable gaps, readable metadata, hover affordance. | 2:3 cards, 2-line metadata with truncation, restrained lift/zoom, save control. |
+| Carousels | Horizontal browsing without losing page context. | Scroll-snap rows with arrow controls and keyboard-reachable cards. |
+| Search | Fast, focused overlay or page with grouped title/person results. | Global dialog, `/` and Ctrl/Cmd+K, letter-sharded index, grouped results. |
+| Ratings | Score is scannable but not mistaken for editorial truth. | Source-labelled external score plus separate local 1–10 rating panel. |
+| Detail page | Backdrop, poster, metadata, synopsis, credits, related titles. | All present; missing biography/birth/trailer fields are omitted, not invented. |
+| Responsive | Mobile nav collapses; targets remain tappable; no horizontal page overflow. | Mobile menu, 0 px horizontal overflow at 390 px in automated validation. |
+| Accessibility | Keyboard access, visible focus, labels, contrast, semantic headings. | Skip link, labelled dialog/nav, focus styles, semantic sections, reduced-motion support. |
+
+This checklist is deliberately qualitative. It is not presented as a scraped or measured reproduction of the reference.
 `
 
   const markdown = `# Reference design audit — IMDb inspiration, CINEMAX identity

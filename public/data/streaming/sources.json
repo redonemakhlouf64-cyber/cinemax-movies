@@ -1,0 +1,1459 @@
+[
+  {
+    "id": "src-Sintel",
+    "providerId": "blender-open-movies",
+    "providerName": "Blender Foundation open movie",
+    "type": "native-video",
+    "url": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 77410288,
+    "durationSeconds": 888.06,
+    "license": "CC BY 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by/3.0/",
+    "rightsHolder": "Blender Foundation",
+    "jurisdiction": "Worldwide (CC BY 3.0)",
+    "allowedRegions": [
+      "*"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Sintel",
+      "metadataLicense": "http://creativecommons.org/licenses/by/3.0/",
+      "metadataRights": null,
+      "fileMd5": "a85c735099876c82ca804d8c44196b09",
+      "fileSize": "77410288",
+      "httpStatus": 206,
+      "finalUrl": "https://dn601208.us.archive.org/0/items/Sintel/sintel-2048-stereo_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/77410288",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:17.312Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [
+      {
+        "id": "sintel-ar",
+        "language": "ar",
+        "label": "العربية",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/ar.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": true
+      },
+      {
+        "id": "sintel-en",
+        "language": "en",
+        "label": "English",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/en.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-fr",
+        "language": "fr",
+        "label": "Français",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/fr.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-es",
+        "language": "es",
+        "label": "Español",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/es.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-de",
+        "language": "de",
+        "label": "Deutsch",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/de.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-it",
+        "language": "it",
+        "label": "Italiano",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/it.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-pt",
+        "language": "pt",
+        "label": "Português",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/pt.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-tr",
+        "language": "tr",
+        "label": "Türkçe",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/tr.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-zh",
+        "language": "zh-Hant",
+        "label": "中文（繁體）",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/zh.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-chs",
+        "language": "zh-Hans",
+        "label": "中文（简体）",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/chs.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-jp",
+        "language": "ja",
+        "label": "日本語",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/jp.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-ko",
+        "language": "ko",
+        "label": "한국어",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/ko.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-ru",
+        "language": "ru",
+        "label": "Русский",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/ru.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-nl",
+        "language": "nl",
+        "label": "Nederlands",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/nl.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      },
+      {
+        "id": "sintel-pl",
+        "language": "pl",
+        "label": "Polski",
+        "format": "vtt",
+        "kind": "subtitles",
+        "url": "subtitles/sintel/pl.vtt",
+        "source": "Blender Foundation / Sintel community translators",
+        "license": "CC BY 3.0",
+        "attribution": "Sintel © Blender Foundation | durian.blender.org",
+        "verified": true,
+        "cueCount": 26,
+        "rtl": false
+      }
+    ],
+    "restrictions": [],
+    "attribution": "Sintel © Blender Foundation | durian.blender.org"
+  },
+  {
+    "id": "src-his_girl_friday",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 575274912,
+    "durationSeconds": 5504.57,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/his_girl_friday",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "8527a3c6c69520b655fbc6e10f0c6e3f",
+      "fileSize": "575274912",
+      "httpStatus": 206,
+      "finalUrl": "https://dn721306.ca.archive.org/0/items/his_girl_friday/his_girl_friday.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/575274912",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:19.980Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "his_girl_friday via Internet Archive"
+  },
+  {
+    "id": "src-house_on_haunted_hill_ipod",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 843645455,
+    "durationSeconds": 4483.21,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/house_on_haunted_hill_ipod",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "d36575a95ee492e6d04a8c70f6859339",
+      "fileSize": "843645455",
+      "httpStatus": 206,
+      "finalUrl": "https://dn710800.ca.archive.org/0/items/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/843645455",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:22.636Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "house_on_haunted_hill_ipod via Internet Archive"
+  },
+  {
+    "id": "src-suddenly",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/suddenly/suddenly.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 472229483,
+    "durationSeconds": 4533.5,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/suddenly",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "8ad2aa255ce1ca4cb77385fdba144639",
+      "fileSize": "472229483",
+      "httpStatus": 206,
+      "finalUrl": "https://dn710705.ca.archive.org/0/items/suddenly/suddenly.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/472229483",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:25.694Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "suddenly via Internet Archive"
+  },
+  {
+    "id": "src-TheStranger_0",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/TheStranger_0/The_Stranger.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 570456474,
+    "durationSeconds": 5472.94,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/TheStranger_0",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "af17ebb566e667fd69272ebeb98715bf",
+      "fileSize": "570456474",
+      "httpStatus": 206,
+      "finalUrl": "https://dn720004.ca.archive.org/0/items/TheStranger_0/The_Stranger.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/570456474",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:28.287Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "TheStranger_0 via Internet Archive"
+  },
+  {
+    "id": "src-ThePhantomoftheOpera",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 463554725,
+    "durationSeconds": 6388.88,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/ThePhantomoftheOpera",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "4ddccfd4cd5f148b3eccfad207152683",
+      "fileSize": "463554725",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600306.us.archive.org/0/items/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/463554725",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:30.476Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "ThePhantomoftheOpera via Internet Archive"
+  },
+  {
+    "id": "src-gullivers_travels1939",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 454183111,
+    "durationSeconds": 4359.84,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/gullivers_travels1939",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "03b596ec9dd9d0b8a4801b7ecdbcaa1f",
+      "fileSize": "454183111",
+      "httpStatus": 206,
+      "finalUrl": "https://dn801204.us.archive.org/0/items/gullivers_travels1939/gullivers_travels1939.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/454183111",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:32.711Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "gullivers_travels1939 via Internet Archive"
+  },
+  {
+    "id": "src-lost_world",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/lost_world/lost_world.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 424986300,
+    "durationSeconds": 4085.33,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/lost_world",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "057ae0ddbeb6f6087db324124efe2d20",
+      "fileSize": "424986300",
+      "httpStatus": 206,
+      "finalUrl": "https://dn720203.ca.archive.org/0/items/lost_world/lost_world.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/424986300",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:35.342Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "lost_world via Internet Archive"
+  },
+  {
+    "id": "src-DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 222148532,
+    "durationSeconds": 3061.46,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "409b61092183085388a2e41da21f3547",
+      "fileSize": "222148532",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600308.us.archive.org/0/items/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/222148532",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:38.035Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "DasKabinettdesDoktorCaligariTheCabinetofDrCaligari via Internet Archive"
+  },
+  {
+    "id": "src-ScarletStreet",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 633398173,
+    "durationSeconds": 6086.48,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/ScarletStreet",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "467872e847b39d213afb3395cc26d799",
+      "fileSize": "633398173",
+      "httpStatus": 206,
+      "finalUrl": "https://dn711307.ca.archive.org/0/items/ScarletStreet/Scarlet_Street.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/633398173",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:40.458Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "ScarletStreet via Internet Archive"
+  },
+  {
+    "id": "src-meet_john_doe",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/meet_john_doe/meet_john_doe.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 769066604,
+    "durationSeconds": 7371.24,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/meet_john_doe",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "f6eed8d6b258a77778280d7d91554bca",
+      "fileSize": "769066604",
+      "httpStatus": 206,
+      "finalUrl": "https://dn721800.ca.archive.org/0/items/meet_john_doe/meet_john_doe.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/769066604",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:43.217Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "meet_john_doe via Internet Archive"
+  },
+  {
+    "id": "src-little_princess",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/little_princess/little_princess.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 580722077,
+    "durationSeconds": 5566.08,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/little_princess",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "f583c12372dc5e127dc332e6214e7531",
+      "fileSize": "580722077",
+      "httpStatus": 206,
+      "finalUrl": "https://dn720001.ca.archive.org/0/items/little_princess/little_princess.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/580722077",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:45.920Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "little_princess via Internet Archive"
+  },
+  {
+    "id": "src-CarnivalofSouls",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 518506661,
+    "durationSeconds": 4979.58,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/CarnivalofSouls",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "45e9b57d1a6593a888534f964cb0e576",
+      "fileSize": "518506661",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600308.us.archive.org/0/items/CarnivalofSouls/CarnivalOfSouls.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/518506661",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:50.335Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "CarnivalofSouls via Internet Archive"
+  },
+  {
+    "id": "src-BattleshipPotemkin",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 317355846,
+    "durationSeconds": 4381.41,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/BattleshipPotemkin",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "768437d5875bdbd9df638b745d553fbd",
+      "fileSize": "317355846",
+      "httpStatus": 206,
+      "finalUrl": "https://dn800300.us.archive.org/0/items/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/317355846",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:54.144Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "BattleshipPotemkin via Internet Archive"
+  },
+  {
+    "id": "src-penny_serenade",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/penny_serenade/penny_serenade.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 744862582,
+    "durationSeconds": 7147.21,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/penny_serenade",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "8e64790f8d4569fa7c344fb77693f792",
+      "fileSize": "744862582",
+      "httpStatus": 206,
+      "finalUrl": "https://dn710602.ca.archive.org/0/items/penny_serenade/penny_serenade.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/744862582",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:38:56.875Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "penny_serenade via Internet Archive"
+  },
+  {
+    "id": "src-Detour",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/Detour/Detour.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 423770341,
+    "durationSeconds": 4058.32,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Detour",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "e427ccfe54fed671e9932a66a5e319ef",
+      "fileSize": "423770341",
+      "httpStatus": 206,
+      "finalUrl": "https://dn710702.ca.archive.org/0/items/Detour/Detour.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/423770341",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:00.358Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Detour via Internet Archive"
+  },
+  {
+    "id": "src-Hitchcock_Secret_Agent",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/Hitchcock_Secret_Agent/Secret_Agent.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 1066736378,
+    "durationSeconds": 5155.19,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Hitchcock_Secret_Agent",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "2b8aa1cb0fadf346939941d7c4cd6179",
+      "fileSize": "1066736378",
+      "httpStatus": 206,
+      "finalUrl": "https://dn711104.ca.archive.org/0/items/Hitchcock_Secret_Agent/Secret_Agent.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/1066736378",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:04.229Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Hitchcock_Secret_Agent via Internet Archive"
+  },
+  {
+    "id": "src-Haxan_tinted_and_subtitled",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/Haxan_tinted_and_subtitled/Haxan_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 457147486,
+    "durationSeconds": 6292.92,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Haxan_tinted_and_subtitled",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": "1922, expired into public domain",
+      "fileMd5": "ba5f3a17c30331f5a815a584cb5a0a33",
+      "fileSize": "457147486",
+      "httpStatus": 206,
+      "finalUrl": "https://dn601206.us.archive.org/0/items/Haxan_tinted_and_subtitled/Haxan_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/457147486",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:06.911Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Haxan_tinted_and_subtitled via Internet Archive"
+  },
+  {
+    "id": "src-AfricaScreams",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 492202154,
+    "durationSeconds": 4735.2,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/AfricaScreams",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "b0bdf8f8d99bc734720e0ea89f448494",
+      "fileSize": "492202154",
+      "httpStatus": 206,
+      "finalUrl": "https://dn720700.ca.archive.org/0/items/AfricaScreams/Africa_Screams.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/492202154",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:09.666Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "AfricaScreams via Internet Archive"
+  },
+  {
+    "id": "src-Night.Of.The.Living.Dead_1080p",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 597585042,
+    "durationSeconds": 5752.8,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Night.Of.The.Living.Dead_1080p",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": "Public Domain",
+      "fileMd5": "a08d4ec095b4862fec884c9213eb8562",
+      "fileSize": "597585042",
+      "httpStatus": 206,
+      "finalUrl": "https://dn711006.ca.archive.org/0/items/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/597585042",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:12.543Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Night.Of.The.Living.Dead_1080p via Internet Archive"
+  },
+  {
+    "id": "src-Horror_Hotel",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/Horror_Hotel/Horror_Hotel.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 474358828,
+    "durationSeconds": 4554.04,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Horror_Hotel",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "deff598f2aa98bc0b63f465513acdb4b",
+      "fileSize": "474358828",
+      "httpStatus": 206,
+      "finalUrl": "https://dn710705.ca.archive.org/0/items/Horror_Hotel/Horror_Hotel.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/474358828",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:14.886Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Horror_Hotel via Internet Archive"
+  },
+  {
+    "id": "src-Kilimanjaro",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/Kilimanjaro/The_Snows_of_Kilimanjaro.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 705066657,
+    "durationSeconds": 6783.32,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/Kilimanjaro",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "2be19acf74d34d5d02c45fff500a4a70",
+      "fileSize": "705066657",
+      "httpStatus": 206,
+      "finalUrl": "https://dn710709.ca.archive.org/0/items/Kilimanjaro/The_Snows_of_Kilimanjaro.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/705066657",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:17.972Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Kilimanjaro via Internet Archive"
+  },
+  {
+    "id": "src-TheLittleShopOfHorrors1960",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 707431369,
+    "durationSeconds": 4352.84,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/TheLittleShopOfHorrors1960",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "52f21a0092423f8836e5dfd321b2b535",
+      "fileSize": "707431369",
+      "httpStatus": 206,
+      "finalUrl": "https://dn711209.ca.archive.org/0/items/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/707431369",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:21.147Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "TheLittleShopOfHorrors1960 via Internet Archive"
+  },
+  {
+    "id": "src-TheTerror1963",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/TheTerror1963/TheTerror_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 344659157,
+    "durationSeconds": 4743.11,
+    "license": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "rightsHolder": "Internet Archive item uploader",
+    "jurisdiction": "CC0 worldwide",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/TheTerror1963",
+      "metadataLicense": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "metadataRights": null,
+      "fileMd5": "66f5ba02a8f6dae1fc2b8dbd97187a56",
+      "fileSize": "344659157",
+      "httpStatus": 206,
+      "finalUrl": "https://dn601200.us.archive.org/0/items/TheTerror1963/TheTerror_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/344659157",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:24.869Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "TheTerror1963 via Internet Archive"
+  },
+  {
+    "id": "src-BeatTheDevil1953",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 558240727,
+    "durationSeconds": 5356.82,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/BeatTheDevil1953",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "45cdd613afd1943adfae61fd9a8bf03c",
+      "fileSize": "558240727",
+      "httpStatus": 206,
+      "finalUrl": "https://dn711207.ca.archive.org/0/items/BeatTheDevil1953/BeatTheDevil1954.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/558240727",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:27.595Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "BeatTheDevil1953 via Internet Archive"
+  },
+  {
+    "id": "src-TheGeneral1926",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://archive.org/download/TheGeneral1926/The_General_1926_720p.mp4",
+    "mimeType": "video/mp4",
+    "quality": "high",
+    "bytes": 1003361613,
+    "durationSeconds": 4732.31,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/TheGeneral1926",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "7896a58aed048f7f9d3aa28c2289f048",
+      "fileSize": "1003361613",
+      "httpStatus": 206,
+      "finalUrl": "https://dn721807.ca.archive.org/0/items/TheGeneral1926/The_General_1926_720p.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/1003361613",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-04T16:39:30.508Z"
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "und",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "TheGeneral1926 via Internet Archive"
+  }
+]

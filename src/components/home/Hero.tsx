@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Pause, Play, Star } from 'lucide-react'
+import { ArrowUpRight, BadgeCheck, Pause, Play, Star } from 'lucide-react'
 import type { MediaTitle } from '../../types'
 import { useLanguage } from '../../context/LanguageContext'
+import { useStreaming } from '../../context/StreamingContext'
 import { formatRating, genreLabel, languageName } from '../../i18n'
 import { SmartImage } from '../ui/SmartImage'
 import styles from './Hero.module.css'
@@ -15,6 +16,7 @@ const DURATION = 9000
 
 export function Hero({ items }: HeroProps) {
   const { t, lang } = useLanguage()
+  const { isWatchable } = useStreaming()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
@@ -46,6 +48,7 @@ export function Hero({ items }: HeroProps) {
   if (!items.length) return null
   const item = items[active]
   const isSeries = item.type === 'series' || item.type === 'anime'
+  const watchable = isWatchable(item.id)
 
   return (
     <section className={styles.hero} aria-label={t('hero.eyebrow')}>
@@ -105,14 +108,18 @@ export function Hero({ items }: HeroProps) {
           <p className={styles.overview}>{item.overview || item.tagline || t('details.noOverview')}</p>
 
           <div className={styles.actions}>
-            <Link to={`/title/${item.id}`} className="btn btn--gold">
+            {watchable ? (
+              <Link to={`/watch/${item.id}`} className="btn btn--gold" data-testid="hero-watch-now">
+                <Play size={15} fill="currentColor" aria-hidden="true" />
+                {t('player.watchNow')}
+              </Link>
+            ) : null}
+            <Link to={`/title/${item.id}`} className={watchable ? 'btn btn--ghost' : 'btn btn--gold'}>
               {t('hero.explore')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
-            {item.trailerUrl ? (
-              <a href={item.trailerUrl} target="_blank" rel="noreferrer noopener" className="btn btn--ghost">
-                {t('hero.trailer')}
-              </a>
+            {watchable ? (
+              <span className={styles.watchNote}><BadgeCheck size={13} aria-hidden="true" /> {t('player.available')}</span>
             ) : null}
           </div>
         </div>

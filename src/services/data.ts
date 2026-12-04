@@ -7,6 +7,7 @@ import type {
   Person,
   PersonIndexEntry,
   SearchEntry,
+  EpisodeData,
 } from '../types'
 
 const DATA_ROOT = `${import.meta.env.BASE_URL}data/`
@@ -83,6 +84,10 @@ export async function getTitle(id: string): Promise<MediaTitle | null> {
   const pack = packForId(id)
   const items = await fetchJson<MediaTitle[]>(`titles/pack-${String(pack).padStart(3, '0')}.json`)
   return items.find((item) => item.id === id) ?? null
+}
+
+export function getEpisodes(titleId: string): Promise<EpisodeData | null> {
+  return fetchJson<EpisodeData>(`episodes/${titleId}.json`).catch(() => null)
 }
 
 export async function getPerson(id: string): Promise<Person | null> {

@@ -275,3 +275,8 @@ html[dir='rtl'] .all {
     padding: 16px;
   }
 }
+
+
+.resultRight { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.watchBadge { display: inline-flex; padding: 2px 6px; border: 1px solid rgba(214, 183, 122, .35); border-radius: 999px; color: var(--accent); font-size: 7.5px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+html[dir='rtl'] .watchBadge { letter-spacing: 0; font-family: var(--font-arabic); text-transform: none; font-size: 9px; }

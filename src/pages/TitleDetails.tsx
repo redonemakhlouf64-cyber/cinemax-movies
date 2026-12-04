@@ -1,13 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowUpRight,
+  BadgeCheck,
   Bookmark,
+  Captions,
+  Heart,
   Check,
   Clock,
   Film,
   Layers,
+  Lock,
+  Play,
+  Search,
   Share2,
   ShieldCheck,
   Star,
@@ -15,9 +21,10 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { useWatchlist } from '../context/WatchlistContext'
+import { useStreaming } from '../context/StreamingContext'
 import { useAsync } from '../hooks/useAsync'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { getTitle } from '../services/data'
+import { getEpisodes, getTitle } from '../services/data'
 import { formatDate, formatNumber, formatRating, genreLabel, languageName } from '../i18n'
 import { SmartImage } from '../components/ui/SmartImage'
 import { TitleCard } from '../components/title/TitleCard'
@@ -28,9 +35,21 @@ import styles from './TitleDetails.module.css'
 export default function TitleDetails() {
   const { id = '' } = useParams()
   const { t, lang } = useLanguage()
-  const { has, toggle } = useWatchlist()
+  const { has, hasFavorite, toggle, toggleFavorite } = useWatchlist()
+  const { resolve } = useStreaming()
   const { data: item, loading, error, retry } = useAsync(() => getTitle(id), [id])
+  const { data: episodeData } = useAsync(
+    () => (item && item.type !== 'movie' ? getEpisodes(item.id) : Promise.resolve(null)),
+    [item?.id, item?.type],
+  )
+  const resolved = useMemo(() => (item ? resolve(item.id) : null), [item, resolve])
+  const [season, setSeason] = useState(1)
+  const [episodeQuery, setEpisodeQuery] = useState('')
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (episodeData?.seasons?.length) setSeason(episodeData.seasons[0].season)
+  }, [episodeData])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -126,6 +145,14 @@ export default function TitleDetails() {
   }
 
   const isSeries = item.type !== 'movie'
+  const canWatch = Boolean(resolved?.sources.length)
+  const activeSeason = episodeData?.seasons.find((entry) => entry.season === season) ?? episodeData?.seasons[0]
+  const episodeNeedle = episodeQuery.trim().toLowerCase()
+  const visibleEpisodes = activeSeason?.episodes.filter((episode) => {
+    if (!episodeNeedle) return true
+    const number = episode.number === null ? '' : `e${String(episode.number).padStart(2, '0')} episode ${episode.number}`
+    return episode.title.toLowerCase().includes(episodeNeedle) || number.includes(episodeNeedle)
+  }) ?? []
   const ratingSource =
     item.provenance.source === 'cinemax-tv-data'
       ? 'IMDb'
@@ -174,6 +201,11 @@ export default function TitleDetails() {
                   </span>
                 ) : null}
                 {item.status ? <span className={styles.status}>{item.status}</span> : null}
+                {canWatch ? (
+                  <span className={styles.watchableBadge}>
+                    <BadgeCheck size={12} aria-hidden="true" /> {t('player.available')}
+                  </span>
+                ) : null}
               </div>
 
               <h1 className={styles.title} dir="auto">
@@ -230,6 +262,17 @@ export default function TitleDetails() {
                   </span>
                 </div>
                 <div className={styles.actions}>
+                  {canWatch ? (
+                    <Link to={`/watch/${item.id}`} className={`btn btn--gold ${styles.watchNow}`} data-testid="watch-now">
+                      <Play size={15} fill="currentColor" aria-hidden="true" />
+                      {t('player.watchNow')}
+                    </Link>
+                  ) : (
+                    <span className={styles.unavailableButton} data-testid="playback-unavailable">
+                      <Lock size={13} aria-hidden="true" />
+                      {t('player.notAvailable')}
+                    </span>
+                  )}
                   <button
                     type="button"
                     className={`btn ${has(item.id) ? 'btn--gold' : 'btn--quiet'}`}
@@ -239,16 +282,19 @@ export default function TitleDetails() {
                     <Bookmark size={15} fill={has(item.id) ? 'currentColor' : 'none'} aria-hidden="true" />
                     {has(item.id) ? t('watchlist.saved') : t('watchlist.add')}
                   </button>
+                  <button
+                    type="button"
+                    className={`btn ${hasFavorite(item.id) ? 'btn--gold' : 'btn--quiet'}`}
+                    onClick={() => toggleFavorite(item)}
+                    aria-pressed={hasFavorite(item.id)}
+                  >
+                    <Heart size={15} fill={hasFavorite(item.id) ? 'currentColor' : 'none'} aria-hidden="true" />
+                    {hasFavorite(item.id) ? t('favorites.saved') : t('favorites.add')}
+                  </button>
                   <button type="button" className="btn btn--quiet" onClick={share}>
                     {copied ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />}
                     {copied ? t('details.copied') : t('details.share')}
                   </button>
-                  {item.trailerUrl ? (
-                    <a href={item.trailerUrl} target="_blank" rel="noreferrer noopener" className="btn btn--gold">
-                      {t('hero.trailer')}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  ) : null}
                 </div>
               </div>
             </div>
@@ -359,21 +405,72 @@ export default function TitleDetails() {
             </section>
           ) : null}
 
-          {item.episodeHighlights?.length ? (
-            <section className={styles.section}>
-              <h2 className={styles.sectionTitle}>{t('details.episodesTitle')}</h2>
-              <ol className={styles.episodes}>
-                {item.episodeHighlights.map((episode) => (
-                  <li key={episode.id}>
-                    <span className={styles.episodeNumber}>
-                      {episode.season ? `S${episode.season}` : ''}
-                      {episode.episode ? `E${String(episode.episode).padStart(2, '0')}` : ''}
-                    </span>
-                    <span className={styles.episodeTitle}>{episode.title}</span>
-                    {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
-                  </li>
-                ))}
-              </ol>
+          {isSeries ? (
+            <section className={styles.section} data-testid="series-episodes">
+              <div className={styles.sectionHead}>
+                <div>
+                  <span className="eyebrow">{t('details.episodesTitle')}</span>
+                  <h2 className={styles.sectionTitle}>{t('player.episodes')}</h2>
+                </div>
+                {episodeData?.seasons.length ? (
+                  <div className={styles.seasonTabs} role="tablist" aria-label={t('player.selectSeason')}>
+                    {episodeData.seasons.map((entry) => (
+                      <button
+                        key={entry.season}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeSeason?.season === entry.season}
+                        className={`${styles.seasonTab} ${activeSeason?.season === entry.season ? styles.seasonTabActive : ''}`}
+                        onClick={() => setSeason(entry.season)}
+                        data-testid="season-tab"
+                      >
+                        {entry.season === 0 ? t('player.episodes') : `${t('player.season')} ${entry.season}`}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+              {activeSeason ? (
+                <>
+                  <label className={styles.episodeSearch}>
+                    <Search size={14} aria-hidden="true" />
+                    <input
+                      type="search"
+                      value={episodeQuery}
+                      onChange={(event) => setEpisodeQuery(event.target.value)}
+                      placeholder={t('player.searchEpisodes')}
+                      aria-label={t('player.searchEpisodes')}
+                      data-testid="episode-search"
+                    />
+                    <span>{visibleEpisodes.length} / {activeSeason.episodes.length}</span>
+                  </label>
+                  <p className={styles.episodeNotice}>
+                    <Lock size={13} aria-hidden="true" /> {t('player.allEpisodesUnavailable')}
+                  </p>
+                  <ol className={styles.episodes} data-testid="episode-list">
+                    {visibleEpisodes.map((episode) => (
+                      <li key={episode.id} data-testid="episode-row">
+                        <span className={styles.episodeNumber}>
+                          {episode.number ? `E${String(episode.number).padStart(2, '0')}` : '—'}
+                        </span>
+                        <span className={styles.episodeTitle}>{episode.title}</span>
+                        <span className={styles.episodeMeta}>
+                          {episode.year ? <span>{episode.year}</span> : null}
+                          {episode.runtime ? <span>{episode.runtime} min</span> : null}
+                          {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
+                        </span>
+                        <span className={styles.episodeUnavailable} title={t('player.episodeUnavailable')}>
+                          <Lock size={12} aria-hidden="true" />
+                          <span>{t('player.notAvailable')}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  {!visibleEpisodes.length ? <p className={styles.episodeNotice}>{t('player.noEpisodeMatches')}</p> : null}
+                </>
+              ) : (
+                <p className={`${styles.muted} ${styles.episodeNotice}`}>{t('player.missingEpisodes')}</p>
+              )}
             </section>
           ) : null}
 
@@ -395,6 +492,27 @@ export default function TitleDetails() {
         </div>
 
         <aside className={styles.sidebar}>
+          <div className={`${styles.availabilityCard} ${canWatch ? styles.availabilityYes : ''}`} data-testid="playback-status">
+            <span className="eyebrow">{t('player.source')}</span>
+            {canWatch ? (
+              <>
+                <h3><BadgeCheck size={16} aria-hidden="true" /> {t('player.available')}</h3>
+                <p>{resolved?.sources[0]?.providerName} · {resolved?.sources[0]?.license}</p>
+                <p className={styles.availabilityMeta}>
+                  {resolved?.sources[0]?.subtitles.length ? (
+                    <span><Captions size={12} aria-hidden="true" /> {resolved.sources[0].subtitles.length} {t('player.languages')}</span>
+                  ) : null}
+                  <span>{resolved?.sources[0]?.jurisdiction}</span>
+                </p>
+                <Link to={`/watch/${item.id}`} className="btn btn--gold">{t('player.watch')}</Link>
+              </>
+            ) : (
+              <>
+                <h3><Lock size={15} aria-hidden="true" /> {t('player.notAvailable')}</h3>
+                <p>{t('player.unavailableBody')}</p>
+              </>
+            )}
+          </div>
           <div className={styles.infoCard}>
             <h2 className={styles.infoTitle}>{t('details.details')}</h2>
             <dl className={styles.infoList}>

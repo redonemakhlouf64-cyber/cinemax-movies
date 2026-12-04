@@ -223,3 +223,25 @@ export interface BrowseFilters {
   sort: SortKey
   page: number
 }
+
+export interface EpisodeRecord {
+  id: string
+  number?: number
+  title: string
+  year?: number
+  runtime?: number
+  rating?: number
+}
+
+export interface SeasonRecord {
+  season: number
+  episodes: EpisodeRecord[]
+}
+
+export interface EpisodeData {
+  titleId: string
+  imdbId?: string
+  source: string
+  generatedAt: string
+  seasons: SeasonRecord[]
+}

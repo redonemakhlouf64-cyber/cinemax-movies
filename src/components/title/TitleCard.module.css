@@ -227,3 +227,30 @@ html[dir='rtl'] .title {
 @media (hover: none) {
   .save { opacity: 1; transform: none; }
 }
+
+
+.watchable {
+  position: absolute;
+  inset-block-start: 38px;
+  inset-inline-start: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 1px solid rgba(214, 183, 122, .4);
+  border-radius: var(--radius-xs);
+  background: rgba(8, 10, 15, .82);
+  color: var(--accent);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+html[dir='rtl'] .watchable {
+  letter-spacing: 0;
+  font-family: var(--font-arabic);
+  text-transform: none;
+  font-size: 9px;
+}

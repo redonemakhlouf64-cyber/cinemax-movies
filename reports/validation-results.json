@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-04T15:43:29.104Z",
-  "site": "http://127.0.0.1:4175/cinemax-movies/",
-  "base": "/cinemax-movies/",
+  "generatedAt": "2026-12-04T20:28:03.014Z",
+  "site": "http://127.0.0.1:4175/",
+  "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 374,
-    "load": 374,
-    "resources": 35,
-    "transferKb": 906
+    "domContentLoaded": 172,
+    "load": 173,
+    "resources": 38,
+    "transferKb": 6
   },
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "Hero heading is present",
       "passed": true,
-      "detail": "Talk to Me"
+      "detail": "Fast X"
     },
     {
-      "name": "Homepage has 10+ content sections",
+      "name": "Homepage has 24+ content sections",
       "passed": true,
-      "detail": "14 h2 headings"
+      "detail": "30 h2 headings"
     },
     {
       "name": "Home navigation is visible",
@@ -68,7 +68,7 @@
     {
       "name": "Homepage renders poster links",
       "passed": true,
-      "detail": "180 poster images"
+      "detail": "469 poster images"
     },
     {
       "name": "No broken visible images on homepage",
@@ -76,14 +76,84 @@
       "detail": ""
     },
     {
+      "name": "Homepage marks verified watchable titles",
+      "passed": true,
+      "detail": "41 visible watchable badges"
+    },
+    {
+      "name": "Watch route renders the internal player",
+      "passed": true,
+      "detail": "m-45745"
+    },
+    {
+      "name": "Player uses a verified HTTPS media host",
+      "passed": true,
+      "detail": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"
+    },
+    {
+      "name": "Verified source actually plays",
+      "passed": true,
+      "detail": "playing at 0.24s"
+    },
+    {
+      "name": "Keyboard seek advances the internal player",
+      "passed": true,
+      "detail": "0.3s → 5.3s"
+    },
+    {
+      "name": "Subtitle menu exposes verified languages",
+      "passed": true,
+      "detail": "16 choices"
+    },
+    {
+      "name": "Arabic subtitle renders with RTL direction",
+      "passed": true,
+      "detail": "هذا النصل يملك ماضى مظلم"
+    },
+    {
+      "name": "Series shows real episode rows",
+      "passed": true,
+      "detail": "20 episodes in the selected season"
+    },
+    {
+      "name": "Series exposes a season selector",
+      "passed": true,
+      "detail": "1 season tab(s)"
+    },
+    {
+      "name": "Unplayable series explicitly says so",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Season selector changes the real episode list",
+      "passed": true,
+      "detail": "13 rows / 13 rows, titles changed: true"
+    },
+    {
+      "name": "Episode search filters the selected season",
+      "passed": true,
+      "detail": "1 row(s)"
+    },
+    {
+      "name": "Unverified title shows no watch button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Search surfaces watchable results",
+      "passed": true,
+      "detail": "1 watch badge(s)"
+    },
+    {
       "name": "Search returns title results",
       "passed": true,
-      "detail": "5 results"
+      "detail": "1 results"
     },
     {
       "name": "Search loads segmented shards, not the full index",
       "passed": true,
-      "detail": "1 shard request(s)"
+      "detail": "2 shard request(s)"
     },
     {
       "name": "Search navigates to title detail",
@@ -108,7 +178,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T15:42:59.893Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T20:27:17.427Z\"}"
     },
     {
       "name": "Community data is not fabricated",
@@ -146,6 +216,11 @@
       "detail": ""
     },
     {
+      "name": "Watchable filter returns only verified titles",
+      "passed": true,
+      "detail": "24 watchable cards"
+    },
+    {
       "name": "Unknown route renders 404 state",
       "passed": true,
       "detail": ""
@@ -171,6 +246,16 @@
       "detail": ""
     },
     {
+      "name": "Mobile player has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
+      "name": "Landscape player has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
       "name": "No page exceptions",
       "passed": true,
       "detail": ""
@@ -186,7 +271,7 @@
       "detail": ""
     }
   ],
-  "passed": 35,
+  "passed": 52,
   "failed": 0,
   "consoleErrors": [],
   "pageErrors": [],

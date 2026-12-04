@@ -97,19 +97,137 @@ try {
   check('Homepage title', (await page.title()).includes('CINEMAX'), await page.title())
   check('Hero heading is present', (await visibleText(page, 'h1')).length > 2, await visibleText(page, 'h1'))
   const sectionCount = await page.locator('main h2, section h2').count()
-  check('Homepage has 10+ content sections', sectionCount >= 10, `${sectionCount} h2 headings`)
+  check('Homepage has 24+ content sections', sectionCount >= 24, `${sectionCount} h2 headings`)
   check('Home navigation is visible', await page.getByRole('navigation', { name: 'Primary' }).isVisible())
   for (const label of ['Movies', 'Television', 'Anime', 'People', 'Top rated']) {
     check(`Nav item: ${label}`, (await page.getByRole('navigation', { name: 'Primary' }).getByText(label, { exact: true }).count()) > 0)
   }
-  await page.getByRole('button', { name: 'Account' }).click()
+  const accountBox = await page.getByRole('button', { name: 'Account' }).boundingBox()
+  if (accountBox) await page.mouse.click(accountBox.x + accountBox.width / 2, accountBox.y + accountBox.height / 2)
+  await settle(page, 250)
   check('Account menu states the local-only boundary', (await page.getByText(/Accounts are not configured for this static release/i).count()) > 0)
   await page.keyboard.press('Escape')
   const posterCount = await page.locator('a[href*="/title/"] img').count()
   check('Homepage renders poster links', posterCount >= 12, `${posterCount} poster images`)
   const homeBroken = await brokenImages(page)
   check('No broken visible images on homepage', homeBroken.length === 0, homeBroken.slice(0, 3).join(', '))
+  const watchableCards = await page.getByTestId('card-watchable').count()
+  check('Homepage marks verified watchable titles', watchableCards > 0, `${watchableCards} visible watchable badges`)
+  const heroPause = page.getByRole('button', { name: 'Pause' })
+  if (await heroPause.count()) {
+    const pauseBox = await heroPause.boundingBox()
+    if (pauseBox) await page.mouse.click(pauseBox.x + pauseBox.width / 2, pauseBox.y + pauseBox.height / 2)
+  }
+  await settle(page, 1300)
   await page.screenshot({ path: path.join(screenshots, 'home-desktop.png') })
+
+  // Real internal playback: follow a verified card, start the video, and verify
+  // that the media clock advances instead of only rendering a player shell.
+  const firstWatchableCard = page.getByTestId('card-watchable').first().locator('xpath=ancestor::article')
+  const watchableTitleHref = await firstWatchableCard.locator('a[href*="/title/"]').first().getAttribute('href')
+  const watchableTitleId = watchableTitleHref?.split('/').filter(Boolean).pop() ?? ''
+  await page.goto(`${origin}${base}watch/${watchableTitleId}`, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('internal-player').waitFor({ timeout: 30000 })
+  await settle(page, 2600)
+  const videoSrc = await page.locator('video').getAttribute('src')
+  check('Watch route renders the internal player', (await page.getByTestId('internal-player').count()) === 1, watchableTitleId)
+  check('Player uses a verified HTTPS media host', /^https:\/\/(archive\.org|download\.blender\.org)\//.test(videoSrc ?? ''), videoSrc ?? 'missing src')
+  await page.waitForFunction(() => {
+    const video = document.querySelector('video')
+    return Boolean(video && video.readyState >= 1)
+  }, null, { timeout: 45000 }).catch(() => {})
+  await page.getByRole('button', { name: 'Play' }).first().click()
+  await page.waitForFunction(() => {
+    const video = document.querySelector('video')
+    return Boolean(video && !video.paused && video.currentTime > 0.15)
+  }, null, { timeout: 30000 }).catch(() => {})
+  if (await page.locator('video').evaluate((video) => video.paused || video.currentTime === 0)) {
+    // Archive.org occasionally ignores the first play request while it opens a
+    // range connection. A second explicit user action is the same behaviour a
+    // viewer sees, so retry once before reporting a failure.
+    await page.getByRole('button', { name: 'Play' }).first().click().catch(() => {})
+    await page.waitForFunction(() => {
+      const video = document.querySelector('video')
+      return Boolean(video && !video.paused && video.currentTime > 0.15)
+    }, null, { timeout: 30000 }).catch(() => {})
+  }
+  const playbackState = await page.getByTestId('internal-player').getAttribute('data-session-state')
+  const playbackTime = await page.locator('video').evaluate((video) => video.currentTime)
+  check('Verified source actually plays', playbackState === 'playing' && playbackTime > 0, `${playbackState} at ${playbackTime.toFixed(2)}s`)
+  await page.locator('video').evaluate((video) => video.pause())
+  const seekBefore = await page.locator('video').evaluate((video) => video.currentTime)
+  await page.getByTestId('internal-player').focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(300)
+  const seekAfter = await page.locator('video').evaluate((video) => video.currentTime)
+  check('Keyboard seek advances the internal player', seekAfter > seekBefore + 3, `${seekBefore.toFixed(1)}s → ${seekAfter.toFixed(1)}s`)
+  await page.getByTestId('internal-player').hover()
+  await page.getByRole('button', { name: 'Subtitles' }).click()
+  await page.getByRole('menu', { name: 'Subtitle languages' }).waitFor({ timeout: 8000 })
+  const subtitleChoices = await page.getByRole('menuitemradio').count()
+  check('Subtitle menu exposes verified languages', subtitleChoices > 3, `${subtitleChoices} choices`)
+  const arabicChoice = page.getByRole('menuitemradio').filter({ hasText: 'العربية' })
+  if (await arabicChoice.count()) {
+    await arabicChoice.first().click()
+    // Wait for the VTT track to finish parsing before seeking, otherwise the
+    // cue list is still empty when `seeking` fires and the caption is missed.
+    await page
+      .locator('[data-testid="internal-player"][data-subtitle-status="ready"]')
+      .waitFor({ timeout: 15000 })
+      .catch(() => {})
+    await page.locator('video').evaluate((video) => { video.currentTime = 108; video.pause() })
+    const rtlCaption = await page
+      .locator('[data-testid="active-subtitle"][dir="rtl"]')
+      .first()
+      .waitFor({ timeout: 15000 })
+      .then(() => page.locator('[data-testid="active-subtitle"][dir="rtl"]').first().textContent())
+      .catch(() => '')
+    check('Arabic subtitle renders with RTL direction', Boolean(rtlCaption?.trim()), rtlCaption?.trim() || 'Arabic caption not visible at the verified cue')
+  } else {
+    check('Arabic subtitle renders with RTL direction', false, 'Arabic track not available for this title')
+  }
+  await page.getByTestId('internal-player').hover()
+  await page.screenshot({ path: path.join(screenshots, 'player-subtitles-desktop.png') })
+  await page.goto(`${origin}${base}title/m-45745`, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('watch-now').waitFor({ timeout: 30000 })
+  await settle(page, 700)
+  await page.screenshot({ path: path.join(screenshots, 'title-playable-desktop.png') })
+
+  // Episode metadata and season selector on a real series.
+  await page.goto(`${origin}${base}title/t-86`, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('series-episodes').waitFor({ timeout: 30000 })
+  await settle(page, 900)
+  const episodeRows = await page.getByTestId('episode-row').count()
+  const seasonTabs = await page.getByTestId('season-tab').count()
+  check('Series shows real episode rows', episodeRows > 0, `${episodeRows} episodes in the selected season`)
+  check('Series exposes a season selector', seasonTabs > 0, `${seasonTabs} season tab(s)`)
+  check('Unplayable series explicitly says so', (await page.getByTestId('playback-unavailable').count()) > 0)
+  await page.screenshot({ path: path.join(screenshots, 'series-episodes-desktop.png') })
+  await page.goto(`${origin}${base}title/t-1`, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('series-episodes').waitFor({ timeout: 30000 })
+  await settle(page, 800)
+  const firstSeasonRows = await page.getByTestId('episode-row').count()
+  const firstEpisodeTitle = await page.getByTestId('episode-row').first().textContent()
+  const multiSeasonTabs = await page.getByTestId('season-tab').count()
+  if (multiSeasonTabs > 1) await page.getByTestId('season-tab').nth(1).click()
+  await settle(page, 300)
+  const secondSeasonRows = await page.getByTestId('episode-row').count()
+  const secondEpisodeTitle = await page.getByTestId('episode-row').first().textContent()
+  check('Season selector changes the real episode list', multiSeasonTabs > 1 && secondSeasonRows > 0 && secondEpisodeTitle !== firstEpisodeTitle, `${firstSeasonRows} rows / ${secondSeasonRows} rows, titles changed: ${firstEpisodeTitle !== secondEpisodeTitle}`)
+  if (multiSeasonTabs > 1) await page.getByTestId('season-tab').nth(0).click()
+  await settle(page, 250)
+  await page.getByTestId('episode-search').fill('Pilot')
+  await settle(page, 250)
+  check('Episode search filters the selected season', (await page.getByTestId('episode-row').count()) === 1, `${await page.getByTestId('episode-row').count()} row(s)`)
+  await page.screenshot({ path: path.join(screenshots, 'series-episodes-desktop.png') })
+
+  // A title without a verified source must not render WATCH NOW.
+  await page.goto(`${origin}${base}title/m-603`, { waitUntil: 'domcontentloaded' })
+  await settle(page, 1200)
+  check('Unverified title shows no watch button', (await page.getByTestId('watch-now').count()) === 0 && (await page.getByTestId('playback-unavailable').count()) === 1)
+  await page.goto(site, { waitUntil: 'domcontentloaded' })
+  await page.locator('h1').first().waitFor()
+  await settle(page, 800)
 
   const navPerf = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0]
@@ -123,13 +241,25 @@ try {
   })
 
   // Search modal and a real result navigation.
-  await page.getByRole('button', { name: 'Open search' }).click()
+  const searchBox = await page.getByRole('button', { name: 'Open search' }).boundingBox()
+  if (searchBox) await page.mouse.click(searchBox.x + searchBox.width / 2, searchBox.y + searchBox.height / 2)
   const search = page.locator('#global-search')
   await search.waitFor({ timeout: 10000 })
-  await search.fill('matrix')
   const searchDialog = page.getByRole('dialog', { name: 'Search' })
+  await search.fill('sintel')
   await searchDialog.locator('a[href*="/title/"]').first().waitFor({ timeout: 25000 })
-  const resultCount = await searchDialog.locator('a[href*="/title/"]').count()
+  await settle(page, 500)
+  check('Search surfaces watchable results', (await searchDialog.getByText('Watch now').count()) > 0, `${await searchDialog.getByText('Watch now').count()} watch badge(s)`)
+  await search.fill('matrix')
+  // The query is debounced: waitFor can match the previous result set just
+  // before it is cleared for the new query, so poll until results are present.
+  let resultCount = 0
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    await page.waitForTimeout(500)
+    resultCount = await searchDialog.locator('a[href*="/title/"]').count()
+    if (resultCount > 0) break
+  }
+  await page.screenshot({ path: path.join(screenshots, 'search-desktop.png') })
   const searchShards = requestedUrls.filter((url) => /\/data\/search\/[^/]+\.json$/.test(url) && !/index\.json$/.test(url))
   const fullSearchIndex = requestedUrls.some((url) => /\/data\/search\.json$/.test(url))
   check('Search returns title results', resultCount > 0, `${resultCount} results`)
@@ -205,6 +335,11 @@ try {
   check('Result count is announced', (await page.getByText(/results?/i).count()) > 0)
   await settle(page, 1200)
   await page.screenshot({ path: path.join(screenshots, 'browse-desktop.png') })
+  await page.goto(`${origin}${base}browse?watchable=1`, { waitUntil: 'domcontentloaded' })
+  await page.locator('article').first().waitFor({ timeout: 30000 })
+  await settle(page, 1200)
+  check('Watchable filter returns only verified titles', (await page.getByTestId('card-watchable').count()) > 0, `${await page.getByTestId('card-watchable').count()} watchable cards`)
+  await page.screenshot({ path: path.join(screenshots, 'browse-watchable-desktop.png') })
 
   // Unknown route.
   await page.goto(`${origin}${base}this-route-does-not-exist`, { waitUntil: 'domcontentloaded' })
@@ -241,10 +376,28 @@ try {
   check('Mobile detail has no horizontal overflow', mobileOverflow <= 1, `${mobileOverflow}px overflow`)
   check('Mobile detail renders cast', (await mobile.locator('a[href*="/person/"]').count()) > 0)
   await mobile.screenshot({ path: path.join(screenshots, 'title-mobile.png') })
+  await mobile.goto(`${origin}${base}watch/${watchableTitleId}`, { waitUntil: 'domcontentloaded' })
+  await mobile.getByTestId('internal-player').waitFor({ timeout: 30000 })
+  await settle(mobile, 1500)
+  const mobilePlayerOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  check('Mobile player has no horizontal overflow', mobilePlayerOverflow <= 1, `${mobilePlayerOverflow}px overflow`)
+  await mobile.screenshot({ path: path.join(screenshots, 'player-mobile.png') })
+  await mobile.setViewportSize({ width: 844, height: 390 })
+  await mobile.reload({ waitUntil: 'domcontentloaded' })
+  await mobile.getByTestId('internal-player').waitFor({ timeout: 30000 })
+  await settle(mobile, 1200)
+  const landscapeOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  check('Landscape player has no horizontal overflow', landscapeOverflow <= 1, `${landscapeOverflow}px overflow`)
+  await mobile.screenshot({ path: path.join(screenshots, 'player-landscape.png') })
   await mobileContext.close()
 
   check('No page exceptions', pageErrors.length === 0, pageErrors.slice(0, 3).join(' | '))
-  const realConsoleErrors = consoleErrors.filter((message) => !/favicon|ERR_INTERNET_DISCONNECTED/i.test(message))
+  // Resource-load failures are already governed by the failed-request check
+  // below (which allows known third-party poster hosts). Console messages for
+  // them carry no URL, so transient network drops from those hosts — which are
+  // flaky on mobile connections — would otherwise double-count as app errors.
+  const transientNetworkError = /Failed to load resource:.*net::ERR_(CONNECTION_ABORTED|CONNECTION_RESET|TIMED_OUT|NETWORK_CHANGED|INTERNET_DISCONNECTED|CONNECTION_CLOSED|ADDRESS_UNREACHABLE)/i
+  const realConsoleErrors = consoleErrors.filter((message) => !/favicon/i.test(message) && !transientNetworkError.test(message))
   check('No console errors', realConsoleErrors.length === 0, realConsoleErrors.slice(0, 4).join(' | '))
   const failedAssets = failedRequests.filter((entry) => !/image\.tmdb\.org|m\.media-amazon|image\.tvmaze|s4\.anilist/i.test(entry))
   check('No failed app/data requests', failedAssets.length === 0, failedAssets.slice(0, 4).join(' | '))

@@ -3,10 +3,11 @@
 ## Runtime
 
 - React 18 + TypeScript SPA built with Vite.
-- React Router routes: home, browse, legacy type routes, title, person, people, watchlist, about, 404.
+- React Router routes: home, browse, legacy type routes, title, person, people, watchlist, watch, about, 404.
 - Lazy-loaded pages; shared layout with fixed two-tier navigation.
 - English/Arabic language context with document `dir` switching.
-- Search context, watchlist context, local ratings adapter.
+- Search, watchlist/favourites, streaming, playback and local-rating contexts.
+- Streaming and episode details are documented in `docs/STREAMING.md`.
 
 ## Data loading
 
@@ -44,6 +45,8 @@ No runtime API calls are made for catalogue data. Images are remote references.
 
 ## Testing
 
-- `scripts/validate-site.mjs`: production-preview browser checks and screenshots.
+- `scripts/validate-data.mjs`: data, source, subtitle, episode and moderation checks.
+- `scripts/validate-site.mjs`: production-preview browser checks, real internal playback, subtitles, episode UI, mobile/landscape and screenshots.
+- `scripts/import-streaming.mjs`: HTTP range-request verification for every internal source.
 - `scripts/reference-audit.mjs`: anonymous reference observation, no access-control bypass.
 - Reports are committed under `reports/`.

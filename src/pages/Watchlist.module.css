@@ -76,3 +76,10 @@ html[dir='rtl'] .empty h2 { font-family: var(--font-arabic); font-size: 24px; }
   max-width: 52ch;
 }
 .empty :global(.btn) { margin-top: 24px; }
+
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: 10px; letter-spacing: .05em; }
+.tab:hover { color: var(--accent); border-color: var(--accent-muted); }
+.tabActive { color: var(--accent); border-color: var(--accent); background: rgba(214, 183, 122, .08); }
+html[dir='rtl'] .tab { font-family: var(--font-arabic); font-size: 11px; letter-spacing: 0; }

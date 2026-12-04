@@ -372,3 +372,20 @@ html[dir='rtl'] .slideProgress {
     height: 32px;
   }
 }
+
+.watchNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+html[dir='rtl'] .watchNote {
+  letter-spacing: 0;
+  font-family: var(--font-arabic);
+  text-transform: none;
+  font-size: 10px;
+}

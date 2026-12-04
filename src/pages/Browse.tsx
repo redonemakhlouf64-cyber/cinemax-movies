@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2, SlidersHorizontal, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import { useStreaming } from '../context/StreamingContext'
 import { useAsync, useDebouncedValue } from '../hooks/useAsync'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getBrowseIndex, getManifest, normalize } from '../services/data'
 import type { BrowseEntry, MediaType, SortKey } from '../types'
-import { genreLabel, languageName } from '../i18n'
+import { formatNumber, genreLabel, languageName } from '../i18n'
 import { TitleCard } from '../components/title/TitleCard'
 import { MovieGrid } from '../components/title/MovieGrid'
 import styles from './Browse.module.css'
@@ -21,6 +22,7 @@ function copyOf(params: URLSearchParams) {
 
 export default function Browse({ presetType }: { presetType?: 'all' | MediaType }) {
   const { t, lang } = useLanguage()
+  const streaming = useStreaming()
   const [params, setParams] = useSearchParams()
   const [filtersOpen, setFiltersOpen] = useState(false)
   const resultsRef = useRef<HTMLDivElement>(null)
@@ -36,6 +38,11 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
   const sort = (SORTS.includes(params.get('sort') as SortKey) ? params.get('sort') : 'popular') as SortKey
   const page = Math.max(1, Number(params.get('page') ?? 1))
   const q = params.get('q') ?? ''
+  const watchableOnly = params.get('watchable') === '1'
+  const publicDomainOnly = params.get('public_domain') === '1'
+  const subtitleLanguage = params.get('subtitles') ?? ''
+  const yearFrom = params.get('year_from') ?? ''
+  const yearTo = params.get('year_to') ?? ''
 
   const [query, setQuery] = useState(q)
   const debounced = useDebouncedValue(query, 280)
@@ -73,6 +80,14 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
         const start = Number(decade)
         if (!entry.year || entry.year < start || entry.year > start + 9) return false
       }
+      if (yearFrom && (!entry.year || entry.year < Number(yearFrom))) return false
+      if (yearTo && (!entry.year || entry.year > Number(yearTo))) return false
+      if (watchableOnly && !streaming.isWatchable(entry.id)) return false
+      if (publicDomainOnly && !streaming.isWatchable(entry.id)) return false
+      if (subtitleLanguage) {
+        const playback = streaming.getTitlePlayback(entry.id)
+        if (!playback?.subtitleLanguages.includes(subtitleLanguage)) return false
+      }
       if (needle) {
         const haystack = normalize(
           [entry.title, entry.originalTitle, entry.year, entry.genres.join(' '), entry.credits ?? ''].filter(Boolean).join(' '),
@@ -99,7 +114,7 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
       }
     })
     return sorted
-  }, [data, q, genre, language, country, year, minRating, decade, sort, lang])
+  }, [data, q, genre, language, country, year, minRating, decade, sort, lang, watchableOnly, publicDomainOnly, subtitleLanguage, yearFrom, yearTo, streaming])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const currentPage = Math.min(page, totalPages)
@@ -135,7 +150,17 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
     setQuery('')
   }
 
-  const activeCount = [genre, language, country, year, minRating > 0 ? String(minRating) : '', decade].filter(Boolean).length
+  const toggleFlag = (key: string) => {
+    const next = copyOf(params)
+    if (next.get(key) === '1') next.delete(key)
+    else next.set(key, '1')
+    next.delete('page')
+    setParams(next)
+  }
+
+  const subtitleOptions = streaming.catalog?.stats.subtitleLanguages ?? []
+
+  const activeCount = [genre, language, country, year, minRating > 0 ? String(minRating) : '', decade, watchableOnly ? '1' : '', publicDomainOnly ? '1' : '', subtitleLanguage, yearFrom, yearTo].filter(Boolean).length
 
   const goPage = (nextPage: number) => {
     const next = copyOf(params)
@@ -268,6 +293,45 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
             </select>
           </label>
 
+          <div className={styles.toggleGroup}>
+            <button
+              type="button"
+              className={`${styles.filterToggleChip} ${watchableOnly ? styles.filterToggleActive : ''}`}
+              onClick={() => toggleFlag('watchable')}
+              aria-pressed={watchableOnly}
+              data-testid="filter-watchable"
+            >
+              {t('browse.watchableFilter')}
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterToggleChip} ${publicDomainOnly ? styles.filterToggleActive : ''}`}
+              onClick={() => toggleFlag('public_domain')}
+              aria-pressed={publicDomainOnly}
+            >
+              {t('browse.publicDomainFilter')}
+            </button>
+          </div>
+
+          <label className={styles.field}>
+            <span>{t('browse.subtitleFilter')}</span>
+            <select value={subtitleLanguage} onChange={(e) => update('subtitles', e.target.value)}>
+              <option value="">{t('browse.allSubtitles')}</option>
+              {subtitleOptions.map((code) => (
+                <option key={code} value={code}>{languageName(code, lang)}</option>
+              ))}
+            </select>
+          </label>
+
+          <div className={styles.field}>
+            <span>{t('browse.yearRange')}</span>
+            <div className={styles.rangeFields}>
+              <input inputMode="numeric" placeholder="1900" value={yearFrom} onChange={(e) => update('year_from', e.target.value.replace(/\D/g, '').slice(0, 4))} aria-label={t('browse.yearFrom')} />
+              <span>—</span>
+              <input inputMode="numeric" placeholder="2026" value={yearTo} onChange={(e) => update('year_to', e.target.value.replace(/\D/g, '').slice(0, 4))} aria-label={t('browse.yearTo')} />
+            </div>
+          </div>
+
           <label className={styles.field}>
             <span>{t('browse.ratingFilter')}</span>
             <select value={String(minRating)} onChange={(e) => update('rating', e.target.value)}>
@@ -303,6 +367,10 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
         </aside>
 
         <div className={styles.main} ref={resultsRef}>
+          <div className={styles.resultSummary}>
+            <span>{formatNumber(filtered.length, lang)} {t('browse.results')}</span>
+            {watchableOnly ? <strong>{t('player.watch')}</strong> : null}
+          </div>
           <div className={styles.toolbar}>
             <label className={styles.searchBox}>
               <span className="sr-only">{t('browse.searchLabel')}</span>

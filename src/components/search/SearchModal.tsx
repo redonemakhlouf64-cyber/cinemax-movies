@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Loader2, Search, X } from 'lucide-react'
 import { useSearch } from '../../context/SearchContext'
 import { useLanguage } from '../../context/LanguageContext'
+import { useStreaming } from '../../context/StreamingContext'
 import { useDebouncedValue } from '../../hooks/useAsync'
 import { formatRating, genreLabel, languageName } from '../../i18n'
 import {
@@ -25,11 +26,15 @@ const quick = [
   { label: 'Science Fiction', to: '/browse?genre=Science%20Fiction' },
   { label: '2024', to: '/browse?decade=2020' },
   { label: 'Top rated', to: '/browse?sort=rating' },
+  { label: 'Watch inside CINEMAX', to: '/browse?watchable=1' },
+  { label: 'Public domain', to: '/browse?public_domain=1' },
+  { label: 'Subtitled', to: '/browse?subtitles=ar' },
 ]
 
 export function SearchModal() {
   const { open, closeSearch } = useSearch()
   const { t, lang } = useLanguage()
+  const { isWatchable } = useStreaming()
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -230,7 +235,10 @@ export function SearchModal() {
                                 .join(' · ')}
                             </span>
                           </span>
-                          {entry.r ? <span className={styles.resultRating}>{formatRating(entry.r)}</span> : null}
+                          <span className={styles.resultRight}>
+                            {entry.r ? <span className={styles.resultRating}>{formatRating(entry.r)}</span> : null}
+                            {isWatchable(entry.i) ? <span className={styles.watchBadge}>{t('player.watchNow')}</span> : null}
+                          </span>
                         </Link>
                       </li>
                     ))}

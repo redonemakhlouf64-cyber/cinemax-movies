@@ -1,19 +1,19 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-04T15:43:29.104Z
+Generated: 2026-12-04T20:28:03.014Z
 
-Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
+Target: `http://127.0.0.1:4175/` (base path `/`)
 
 Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
 
-Result: **35/35 checks passed**.
+Result: **52/52 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
 | PASS | Homepage HTTP 200 | 200 |
 | PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
-| PASS | Hero heading is present | Talk to Me |
-| PASS | Homepage has 10+ content sections | 14 h2 headings |
+| PASS | Hero heading is present | Fast X |
+| PASS | Homepage has 24+ content sections | 30 h2 headings |
 | PASS | Home navigation is visible | — |
 | PASS | Nav item: Movies | — |
 | PASS | Nav item: Television | — |
@@ -21,15 +21,29 @@ Result: **35/35 checks passed**.
 | PASS | Nav item: People | — |
 | PASS | Nav item: Top rated | — |
 | PASS | Account menu states the local-only boundary | — |
-| PASS | Homepage renders poster links | 180 poster images |
+| PASS | Homepage renders poster links | 469 poster images |
 | PASS | No broken visible images on homepage | — |
-| PASS | Search returns title results | 5 results |
-| PASS | Search loads segmented shards, not the full index | 1 shard request(s) |
+| PASS | Homepage marks verified watchable titles | 41 visible watchable badges |
+| PASS | Watch route renders the internal player | m-45745 |
+| PASS | Player uses a verified HTTPS media host | https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 |
+| PASS | Verified source actually plays | playing at 0.24s |
+| PASS | Keyboard seek advances the internal player | 0.3s → 5.3s |
+| PASS | Subtitle menu exposes verified languages | 16 choices |
+| PASS | Arabic subtitle renders with RTL direction | هذا النصل يملك ماضى مظلم |
+| PASS | Series shows real episode rows | 20 episodes in the selected season |
+| PASS | Series exposes a season selector | 1 season tab(s) |
+| PASS | Unplayable series explicitly says so | — |
+| PASS | Season selector changes the real episode list | 13 rows / 13 rows, titles changed: true |
+| PASS | Episode search filters the selected season | 1 row(s) |
+| PASS | Unverified title shows no watch button | — |
+| PASS | Search surfaces watchable results | 1 watch badge(s) |
+| PASS | Search returns title results | 1 results |
+| PASS | Search loads segmented shards, not the full index | 2 shard request(s) |
 | PASS | Search navigates to title detail | The Matrix |
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T15:42:59.893Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-04T20:27:17.427Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -37,21 +51,24 @@ Result: **35/35 checks passed**.
 | PASS | Country filter exists | — |
 | PASS | Country filter changes results | 24 → 24 visible cards |
 | PASS | Result count is announced | — |
+| PASS | Watchable filter returns only verified titles | 24 watchable cards |
 | PASS | Unknown route renders 404 state | — |
 | PASS | Mobile has no horizontal overflow | 0px overflow |
 | PASS | Mobile menu opens with navigation | — |
 | PASS | Mobile detail has no horizontal overflow | 0px overflow |
 | PASS | Mobile detail renders cast | — |
+| PASS | Mobile player has no horizontal overflow | 0px overflow |
+| PASS | Landscape player has no horizontal overflow | 0px overflow |
 | PASS | No page exceptions | — |
 | PASS | No console errors | — |
 | PASS | No failed app/data requests | — |
 
 ## Performance snapshot
 
-- DOMContentLoaded: 374 ms
-- Load event: 374 ms
-- Requests observed: 35
-- Transfer (resource timing): 906 kB
+- DOMContentLoaded: 172 ms
+- Load event: 173 ms
+- Requests observed: 38
+- Transfer (resource timing): 6 kB
 
 Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.
 

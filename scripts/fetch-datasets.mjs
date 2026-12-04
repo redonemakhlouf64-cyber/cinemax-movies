@@ -33,6 +33,16 @@ const files = [
     url: 'https://huggingface.co/datasets/LeData/media-metadata-tvmaze-shows/resolve/main/data/train-00000-of-00001.parquet',
     minBytes: 20_000_000,
   },
+  {
+    name: 'title.episode.tsv.gz',
+    url: 'https://datasets.imdbws.com/title.episode.tsv.gz',
+    minBytes: 40_000_000,
+  },
+  {
+    name: 'title.basics.tsv.gz',
+    url: 'https://datasets.imdbws.com/title.basics.tsv.gz',
+    minBytes: 180_000_000,
+  },
 ]
 
 async function existsWithSize(file, minBytes) {

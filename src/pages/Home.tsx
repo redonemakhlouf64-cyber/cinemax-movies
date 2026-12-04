@@ -6,16 +6,22 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { getHome, getPeopleIndex } from '../services/data'
 import { formatNumber } from '../i18n'
 import { Hero } from '../components/home/Hero'
+import { ContinueWatching } from '../components/home/ContinueWatching'
+import { RecentlyViewed } from '../components/home/RecentlyViewed'
 import { Carousel } from '../components/home/Carousel'
 import { GenreGrid } from '../components/home/GenreGrid'
 import { PeopleStrip } from '../components/home/PeopleStrip'
 import { SectionHeader } from '../components/ui/SectionHeader'
+import { usePlayback } from '../context/PlaybackContext'
+import { useStreaming } from '../context/StreamingContext'
 import { TitleCard } from '../components/title/TitleCard'
 import { MovieGrid } from '../components/title/MovieGrid'
 import styles from './Home.module.css'
 
 export default function Home() {
   const { t, lang } = useLanguage()
+  const { continueWatching, recentlyViewed } = usePlayback()
+  const { catalog } = useStreaming()
   usePageMeta({
     title: t('seo.home'),
     description: t('about.lede'),
@@ -73,16 +79,35 @@ export default function Home() {
               { value: home.stats.series, label: t('stats.series') },
               { value: home.stats.anime, label: t('stats.anime') },
               { value: home.stats.people, label: t('stats.people') },
+              { value: catalog?.stats.verifiedTitles ?? 0, label: t('stats.playable'), accent: true },
             ].map((stat) => (
               <div key={stat.label} className={styles.stat}>
                 <span className={styles.statValue}>{formatNumber(stat.value, lang)}</span>
-                <span className={styles.statLabel}>{stat.label}</span>
+                <span className={`${styles.statLabel} ${'accent' in stat && stat.accent ? styles.statAccent : ''}`}>{stat.label}</span>
               </div>
             ))}
           </div>
           <p className={styles.statsNote}>{t('stats.noFabrication')}</p>
         </div>
       </section>
+
+      {continueWatching.length ? (
+        <section className="section" data-testid="continue-watching">
+          <div className="container">
+            <SectionHeader eyebrowKey="player.continueEyebrow" titleKey="player.continue" viewAllTo="/browse?watchable=1" />
+            <ContinueWatching />
+          </div>
+        </section>
+      ) : null}
+
+      {recentlyViewed.length ? (
+        <section className="section" data-testid="recently-viewed">
+          <div className="container">
+            <SectionHeader eyebrowKey="player.recentEyebrow" titleKey="player.recentlyViewed" />
+            <RecentlyViewed />
+          </div>
+        </section>
+      ) : null}
 
       {home.sections.map((section) => {
         if (section.key === 'genres') {
@@ -95,6 +120,7 @@ export default function Home() {
             </section>
           )
         }
+        if (!section.items.length) return null
         if (section.key === 'people') {
           return (
             <section key={section.key} className="section section--tight">
@@ -110,7 +136,7 @@ export default function Home() {
             <div className="container">
               <SectionHeader
                 eyebrowKey={section.eyebrowKey ?? 'section.trending.eyebrow'}
-                titleKey={section.titleKey}
+                titleKey={section.titleKey ?? 'section.trending'}
                 viewAllTo={section.viewAllTo}
               />
               {section.layout === 'carousel' || section.layout === 'ranked' ? (

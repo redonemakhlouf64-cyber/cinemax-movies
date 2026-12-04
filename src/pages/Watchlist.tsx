@@ -1,4 +1,5 @@
-import { Bookmark, Trash2 } from 'lucide-react'
+import { Bookmark, Heart, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { useWatchlist } from '../context/WatchlistContext'
@@ -9,40 +10,51 @@ import styles from './Watchlist.module.css'
 
 export default function Watchlist() {
   const { t } = useLanguage()
-  const { items, clear } = useWatchlist()
-  usePageMeta({ title: `${t('watchlist.title')} — CINEMAX`, description: t('watchlist.lede'), noindex: true })
+  const { items, favorites, clear, clearFavorites } = useWatchlist()
+  const [tab, setTab] = useState<'watchlist' | 'favorites'>('watchlist')
+  const active = tab === 'watchlist' ? items : favorites
+  const activeClear = tab === 'watchlist' ? clear : clearFavorites
+  usePageMeta({ title: `${tab === 'watchlist' ? t('watchlist.title') : t('favorites.title')} — CINEMAX`, description: t('watchlist.lede'), noindex: true })
 
   return (
     <div className="container page">
       <header className={styles.head}>
-        <span className="eyebrow">CINEMAX · {t('nav.watchlist')}</span>
-        <h1>{t('watchlist.title')}</h1>
-        <p>{t('watchlist.lede')}</p>
-        {items.length ? (
+        <span className="eyebrow">CINEMAX · {t('nav.account')}</span>
+        <h1>{tab === 'watchlist' ? t('watchlist.title') : t('favorites.title')}</h1>
+        <p>{tab === 'watchlist' ? t('watchlist.lede') : t('favorites.lede')}</p>
+        <div className={styles.tabs} role="tablist">
+          <button type="button" role="tab" aria-selected={tab === 'watchlist'} className={`${styles.tab} ${tab === 'watchlist' ? styles.tabActive : ''}`} onClick={() => setTab('watchlist')}>
+            <Bookmark size={13} aria-hidden="true" /> {t('watchlist.title')} · {items.length}
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'favorites'} className={`${styles.tab} ${tab === 'favorites' ? styles.tabActive : ''}`} onClick={() => setTab('favorites')}>
+            <Heart size={13} aria-hidden="true" /> {t('favorites.title')} · {favorites.length}
+          </button>
+        </div>
+        {active.length ? (
           <div className={styles.toolbar}>
             <span className={styles.count}>
-              <Bookmark size={13} aria-hidden="true" /> {items.length} {t('watchlist.count')}
+              {tab === 'watchlist' ? <Bookmark size={13} aria-hidden="true" /> : <Heart size={13} aria-hidden="true" />} {active.length} {t('watchlist.count')}
             </span>
-            <button type="button" className="btn btn--quiet" onClick={clear}>
-              <Trash2 size={14} aria-hidden="true" /> {t('watchlist.clear')}
+            <button type="button" className="btn btn--quiet" onClick={activeClear}>
+              <Trash2 size={14} aria-hidden="true" /> {tab === 'watchlist' ? t('watchlist.clear') : t('favorites.clear')}
             </button>
           </div>
         ) : null}
       </header>
 
-      {items.length ? (
+      {active.length ? (
         <MovieGrid>
-          {items.map((item, index) => (
+          {active.map((item, index) => (
             <TitleCard key={item.id} item={item} eager={index < 6} />
           ))}
         </MovieGrid>
       ) : (
         <div className={styles.empty}>
           <div className={styles.emptyMark} aria-hidden="true">
-            <Bookmark size={30} strokeWidth={1.3} />
+            {tab === 'watchlist' ? <Bookmark size={30} strokeWidth={1.3} /> : <Heart size={30} strokeWidth={1.3} />}
           </div>
-          <h2>{t('watchlist.empty.title')}</h2>
-          <p>{t('watchlist.empty.body')}</p>
+          <h2>{tab === 'watchlist' ? t('watchlist.empty.title') : t('favorites.empty.title')}</h2>
+          <p>{tab === 'watchlist' ? t('watchlist.empty.body') : t('favorites.empty.body')}</p>
           <Link to="/browse" className="btn btn--gold">
             {t('nav.discover')}
           </Link>

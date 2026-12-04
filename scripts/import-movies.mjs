@@ -573,9 +573,109 @@ const animeSection = [...anime].sort((a, b) => (b.popularity ?? 0) - (a.populari
 const seriesSection = [...series].sort((a, b) => scorePopularity(b) - scorePopularity(a)).slice(0, 18)
 const spotlight = [...topRated].slice(0, 4)
 
+// Streaming availability comes from the verified source manifest, not from a
+// title's popularity or a trailer. Keep the watchable rows strictly separate
+// from the catalogue counts.
+let verifiedPlaybackIds = []
+let creativeCommonsIds = new Set()
+let episodeSummary = {}
+try {
+  const streamingConfig = JSON.parse(await readFile(path.resolve('config/public-domain-films.json'), 'utf8'))
+  verifiedPlaybackIds = streamingConfig.films.map((film) => film.titleId)
+  creativeCommonsIds = new Set(streamingConfig.films.filter((film) => /^CC BY/.test(film.license ?? '')).map((film) => film.titleId))
+} catch {
+  verifiedPlaybackIds = []
+}
+try {
+  episodeSummary = JSON.parse(await readFile(path.join(OUT, 'episodes/summary.json'), 'utf8'))
+} catch {
+  episodeSummary = {}
+}
+const titleById = new Map(allTitles.map((title) => [title.id, title]))
+const watchableTitles = verifiedPlaybackIds.map((id) => titleById.get(id)).filter(Boolean)
+const publicDomainTitles = watchableTitles
+  .filter((title) => !creativeCommonsIds.has(title.id))
+  .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
+const recentSubtitles = watchableTitles.filter((title) => title.id === 'm-45745')
+const newMovies = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 0) >= 2018)
+  .sort((a, b) => (b.releaseDate ?? `${b.year}`).localeCompare(a.releaseDate ?? `${a.year}`) || scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const newEpisodes = [...series]
+  .map((show) => ({ show, latest: episodeSummary[show.id]?.lastYear ?? 0 }))
+  .filter((entry) => entry.latest > 0)
+  .sort((a, b) => b.latest - a.latest || scorePopularity(b.show) - scorePopularity(a.show))
+  .slice(0, 18)
+  .map((entry) => entry.show)
+const classic = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 9999) < 1970 && (movie.votes ?? 0) >= 100)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const silent = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 9999) < 1930)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const period1900 = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 0) >= 1900 && (movie.year ?? 0) < 1950)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const period1950 = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 0) >= 1950 && (movie.year ?? 0) < 1980)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const period1980 = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 0) >= 1980 && (movie.year ?? 0) < 2000)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const period2000 = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 0) >= 2000 && (movie.year ?? 0) < 2010)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const modern = [...dedupedMovies]
+  .filter((movie) => (movie.year ?? 0) >= 2010)
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const korean = [...series]
+  .filter((show) => (show.countries ?? []).includes('KR') || show.language === 'korean')
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const turkish = [...series]
+  .filter((show) => (show.countries ?? []).includes('TR') || show.language === 'turkish')
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const chinese = [...series]
+  .filter((show) => (show.countries ?? []).some((country) => ['CN', 'TW', 'HK'].includes(country)) || ['chinese', 'mandarin', 'cantonese'].includes(show.language))
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const documentaries = [...dedupedMovies]
+  .filter((movie) => movie.genres.includes('Documentary'))
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+const cartoons = [...animationSection]
+  .filter((item) => item.type !== 'anime')
+  .sort((a, b) => scorePopularity(b) - scorePopularity(a))
+  .slice(0, 18)
+
 const home = {
   hero,
   sections: [
+    { key: 'watchable', titleKey: 'section.watchable', eyebrowKey: 'section.watchable.eyebrow', layout: 'carousel', viewAllTo: '/browse?watchable=1', items: refs(watchableTitles, 18) },
+    { key: 'public_domain', titleKey: 'section.publicDomain', eyebrowKey: 'section.publicDomain.eyebrow', layout: 'carousel', viewAllTo: '/browse?watchable=1', items: refs(publicDomainTitles, 18) },
+    { key: 'new_movies', titleKey: 'section.newMovies', eyebrowKey: 'section.newMovies.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=movie&sort=newest', items: refs(newMovies, 18) },
+    { key: 'new_episodes', titleKey: 'section.newEpisodes', eyebrowKey: 'section.newEpisodes.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=series&sort=newest', items: refs(newEpisodes, 18) },
+    { key: 'classic', titleKey: 'section.classic', eyebrowKey: 'section.classic.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=rating', items: refs(classic, 18) },
+    { key: 'silent', titleKey: 'section.silent', eyebrowKey: 'section.silent.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=rating', items: refs(silent, 18) },
+    { key: 'period_1900', titleKey: 'section.period1900', eyebrowKey: 'section.period1900.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=rating', items: refs(period1900, 18) },
+    { key: 'period_1950', titleKey: 'section.period1950', eyebrowKey: 'section.period1950.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=rating', items: refs(period1950, 18) },
+    { key: 'period_1980', titleKey: 'section.period1980', eyebrowKey: 'section.period1980.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=rating', items: refs(period1980, 18) },
+    { key: 'period_2000', titleKey: 'section.period2000', eyebrowKey: 'section.period2000.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=rating', items: refs(period2000, 18) },
+    { key: 'modern', titleKey: 'section.modern', eyebrowKey: 'section.modern.eyebrow', layout: 'carousel', viewAllTo: '/browse?sort=newest', items: refs(modern, 18) },
+    { key: 'korean', titleKey: 'section.korean', eyebrowKey: 'section.korean.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=series&country=KR', items: refs(korean, 18) },
+    { key: 'turkish', titleKey: 'section.turkish', eyebrowKey: 'section.turkish.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=series&country=TR', items: refs(turkish, 18) },
+    { key: 'chinese', titleKey: 'section.chinese', eyebrowKey: 'section.chinese.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=series&country=CN', items: refs(chinese, 18) },
+    { key: 'documentaries', titleKey: 'section.documentaries', eyebrowKey: 'section.documentaries.eyebrow', layout: 'grid', viewAllTo: '/browse?genre=Documentary', items: refs(documentaries, 18) },
+    { key: 'cartoons', titleKey: 'section.cartoons', eyebrowKey: 'section.cartoons.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation', items: refs(cartoons, 18) },
+    { key: 'recent_subtitles', titleKey: 'section.recentSubtitles', eyebrowKey: 'section.recentSubtitles.eyebrow', layout: 'carousel', viewAllTo: '/browse?subtitles=1', items: refs(recentSubtitles, 18) },
     { key: 'trending', titleKey: 'section.trending', eyebrowKey: 'section.trending.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=movie&sort=popular', items: refs(trending, 18) },
     { key: 'popular_tv', titleKey: 'section.popularTv', eyebrowKey: 'section.popularTv.eyebrow', layout: 'grid', viewAllTo: '/browse?type=series&sort=popular', items: refs(seriesSection, 18) },
     { key: 'top_movies', titleKey: 'section.topMovies', eyebrowKey: 'section.topMovies.eyebrow', layout: 'ranked', viewAllTo: '/browse?type=movie&sort=rating', items: refs(topMovies, 18) },
@@ -664,7 +764,7 @@ const manifest = {
     animeRejected: animeAudit.counts.REJECTED ?? 0,
     people: peopleRecords.length,
     titles: allTitles.length,
-    episodes: series.reduce((sum, item) => sum + (item.episodes ?? 0), 0),
+    episodes: Object.values(episodeSummary).reduce((sum, item) => sum + (item.episodes ?? 0), 0) || series.reduce((sum, item) => sum + (item.episodes ?? 0), 0),
     genres: genreList.length,
   },
   sources: registry.sources.map((source) => ({

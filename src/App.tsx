@@ -5,6 +5,8 @@ import { Layout } from './components/layout/Layout'
 import { LanguageProvider } from './context/LanguageContext'
 import { SearchProvider } from './context/SearchContext'
 import { WatchlistProvider } from './context/WatchlistContext'
+import { StreamingProvider } from './context/StreamingContext'
+import { PlaybackProvider } from './context/PlaybackContext'
 import styles from './App.module.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -14,6 +16,7 @@ const Watchlist = lazy(() => import('./pages/Watchlist'))
 const TitleDetails = lazy(() => import('./pages/TitleDetails'))
 const PersonDetails = lazy(() => import('./pages/PersonDetails'))
 const About = lazy(() => import('./pages/About'))
+const Watch = lazy(() => import('./pages/Watch'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function Loading() {
@@ -31,6 +34,8 @@ export default function App() {
       <LanguageProvider>
         <SearchProvider>
           <WatchlistProvider>
+            <StreamingProvider>
+            <PlaybackProvider>
             <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
             <ScrollToTop />
             <Suspense fallback={<Loading />}>
@@ -44,6 +49,7 @@ export default function App() {
                   <Route path="people" element={<People />} />
                   <Route path="watchlist" element={<Watchlist />} />
                   <Route path="title/:id" element={<TitleDetails />} />
+                  <Route path="watch/:id" element={<Watch />} />
                   <Route path="person/:id" element={<PersonDetails />} />
                   <Route path="about" element={<About />} />
                   <Route path="*" element={<NotFound />} />
@@ -51,6 +57,8 @@ export default function App() {
               </Routes>
               </Suspense>
             </BrowserRouter>
+            </PlaybackProvider>
+            </StreamingProvider>
           </WatchlistProvider>
         </SearchProvider>
       </LanguageProvider>

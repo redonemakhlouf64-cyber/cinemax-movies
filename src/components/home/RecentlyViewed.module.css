@@ -1,0 +1,10 @@
+.row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+.item { flex: 0 0 168px; scroll-snap-align: start; }
+@media (max-width: 560px) { .item { flex-basis: 142px; } }

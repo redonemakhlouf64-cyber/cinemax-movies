@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { Bookmark, Star } from 'lucide-react'
+import { Bookmark, Play, Star } from 'lucide-react'
 import type { TitleSummary } from '../../types'
 import { formatNumber, formatRating, genreLabel } from '../../i18n'
 import { useLanguage } from '../../context/LanguageContext'
 import { useWatchlist } from '../../context/WatchlistContext'
+import { useStreaming } from '../../context/StreamingContext'
 import { SmartImage } from '../ui/SmartImage'
 import styles from './TitleCard.module.css'
 
@@ -17,7 +18,9 @@ interface TitleCardProps {
 export function TitleCard({ item, rank, eager = false, size = 'default' }: TitleCardProps) {
   const { lang, t } = useLanguage()
   const { has, toggle } = useWatchlist()
+  const { isWatchable } = useStreaming()
   const saved = has(item.id)
+  const watchable = isWatchable(item.id)
   const typeLabel = t(`card.${item.type}`)
   const genre = item.genres[0] ? genreLabel(item.genres[0], lang) : ''
   const meta = [item.year, genre].filter(Boolean).join(' · ')
@@ -43,6 +46,11 @@ export function TitleCard({ item, rank, eager = false, size = 'default' }: Title
             </span>
           ) : null}
           <span className={styles.type}>{typeLabel}</span>
+          {watchable ? (
+            <span className={styles.watchable} data-testid="card-watchable">
+              <Play size={9} fill="currentColor" aria-hidden="true" /> {t('player.watchNow')}
+            </span>
+          ) : null}
             <span className={styles.hoverLabel}>
               {t('card.view')}
               <span aria-hidden="true">→</span>

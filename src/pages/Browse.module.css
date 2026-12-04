@@ -479,3 +479,15 @@ html[dir='rtl'] .errorState h2 {
     font-size: clamp(38px, 11vw, 56px);
   }
 }
+
+.toggleGroup { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.filterToggleChip { padding: 8px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: 9px; letter-spacing: .04em; line-height: 1.35; text-align: start; }
+.filterToggleChip:hover { color: var(--accent); border-color: var(--accent-muted); }
+.filterToggleActive { color: var(--accent); border-color: var(--accent); background: rgba(214, 183, 122, .08); }
+html[dir='rtl'] .filterToggleChip { font-family: var(--font-arabic); font-size: 10px; letter-spacing: 0; }
+.rangeFields { display: flex; align-items: center; gap: 6px; }
+.rangeFields input { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text-primary); font-size: 11px; }
+.rangeFields span { color: var(--text-tertiary); }
+.resultSummary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--text-tertiary); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.resultSummary strong { color: var(--accent); font-size: 9px; font-weight: 500; }
+html[dir='rtl'] .resultSummary { letter-spacing: 0; font-family: var(--font-arabic); text-transform: none; font-size: 11px; }

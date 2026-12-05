@@ -241,10 +241,17 @@ try {
   })
 
   // Search modal and a real result navigation.
-  const searchBox = await page.getByRole('button', { name: 'Open search' }).boundingBox()
+  // The homepage renders many rails, so the navbar can still be laying out when
+  // this step runs. boundingBox() returns null for a not-yet-visible element,
+  // and silently skipping the click then fails the next waitFor — wait for the
+  // button to be visible first so the click is never dropped.
+  const searchButton = page.getByRole('button', { name: 'Open search' })
+  await searchButton.waitFor({ state: 'visible', timeout: 20000 })
+  const searchBox = await searchButton.boundingBox()
   if (searchBox) await page.mouse.click(searchBox.x + searchBox.width / 2, searchBox.y + searchBox.height / 2)
+  else await searchButton.click()
   const search = page.locator('#global-search')
-  await search.waitFor({ timeout: 10000 })
+  await search.waitFor({ timeout: 15000 })
   const searchDialog = page.getByRole('dialog', { name: 'Search' })
   await search.fill('sintel')
   await searchDialog.locator('a[href*="/title/"]').first().waitFor({ timeout: 25000 })

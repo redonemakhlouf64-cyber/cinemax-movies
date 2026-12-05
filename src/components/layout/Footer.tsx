@@ -26,7 +26,7 @@ export function Footer() {
           </div>
 
           <nav className={styles.linkCol} aria-label={t('footer.nav')}>
-            <h3>{t('footer.nav')}</h3>
+            <h2>{t('footer.nav')}</h2>
             <Link to="/">{t('nav.home')}</Link>
             <Link to="/browse">{t('nav.discover')}</Link>
             <Link to="/browse?type=movie">{t('nav.movies')}</Link>
@@ -36,7 +36,7 @@ export function Footer() {
           </nav>
 
           <nav className={styles.linkCol} aria-label={t('footer.catalogue')}>
-            <h3>{t('footer.catalogue')}</h3>
+            <h2>{t('footer.catalogue')}</h2>
             <Link to="/browse?genre=Action">Action</Link>
             <Link to="/browse?genre=Drama">Drama</Link>
             <Link to="/browse?genre=Comedy">Comedy</Link>
@@ -46,7 +46,7 @@ export function Footer() {
           </nav>
 
           <div className={styles.linkCol}>
-            <h3>{t('footer.sources')}</h3>
+            <h2>{t('footer.sources')}</h2>
             <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer noopener">
               TMDB <ArrowUpRight size={12} aria-hidden="true" />
             </a>
@@ -64,7 +64,7 @@ export function Footer() {
 
         <div className={styles.legal}>
           <div>
-            <h4>{t('footer.legal')}</h4>
+            <h3>{t('footer.legal')}</h3>
             <p>{t('footer.dataBody')}</p>
             <p>{t('footer.disclaimer')}</p>
           </div>

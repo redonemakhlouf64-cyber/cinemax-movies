@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T16:54:16Z",
+  "generatedAt": "2026-12-05T11:26:40.506Z",
   "source": "IMDb public episode and title datasets",
-  "seriesTotal": 10567,
-  "seriesWithEpisodes": 10562,
+  "seriesTotal": 10252,
+  "seriesWithEpisodes": 10247,
   "seriesWithoutEpisodeMetadata": 5,
-  "episodeTotal": 1013466
+  "episodeTotal": 835947
 }

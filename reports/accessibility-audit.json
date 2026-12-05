@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-05T11:41:12.114Z",
+  "target": "http://127.0.0.1:4180/cinemax-movies/",
+  "totalIssues": 0,
+  "routes": [
+    {
+      "route": "home",
+      "url": "http://127.0.0.1:4180/cinemax-movies/",
+      "issues": []
+    },
+    {
+      "route": "browse",
+      "url": "http://127.0.0.1:4180/cinemax-movies/browse",
+      "issues": []
+    },
+    {
+      "route": "movies",
+      "url": "http://127.0.0.1:4180/cinemax-movies/movies",
+      "issues": []
+    },
+    {
+      "route": "anime",
+      "url": "http://127.0.0.1:4180/cinemax-movies/anime",
+      "issues": []
+    },
+    {
+      "route": "people",
+      "url": "http://127.0.0.1:4180/cinemax-movies/people",
+      "issues": []
+    },
+    {
+      "route": "about",
+      "url": "http://127.0.0.1:4180/cinemax-movies/about",
+      "issues": []
+    },
+    {
+      "route": "title",
+      "url": "http://127.0.0.1:4180/cinemax-movies/title/m-128",
+      "issues": []
+    },
+    {
+      "route": "person",
+      "url": "http://127.0.0.1:4180/cinemax-movies/person/p-8635",
+      "issues": []
+    },
+    {
+      "route": "watch",
+      "url": "http://127.0.0.1:4180/cinemax-movies/watch/m-45745",
+      "issues": []
+    },
+    {
+      "route": "not-found",
+      "url": "http://127.0.0.1:4180/cinemax-movies/this-route-does-not-exist",
+      "issues": []
+    },
+    {
+      "route": "search-dialog",
+      "url": "http://127.0.0.1:4180/cinemax-movies/",
+      "issues": []
+    }
+  ],
+  "consoleErrors": []
+}

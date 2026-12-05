@@ -1,5 +1,6 @@
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
+import { REQUIRED_MODERATION_FIELDS, CONTENT_POLICY_VERSION, HIDDEN_STATUSES } from './lib/moderation.mjs'
 
 const OUT = path.resolve('public/data')
 const errors = []
@@ -229,6 +230,120 @@ if (episodeNumberingErrors > 0) errors.push(`${episodeNumberingErrors} invalid o
 if (duplicateEpisodeIds > 0) errors.push(`${duplicateEpisodeIds} duplicate episode IDs within series`)
 if (episodeOrphanSeries > 0) errors.push(`${episodeOrphanSeries} episode files point to missing series`)
 
+// ── filmmap enrichment (additive; catalogue packs must stay untouched) ─────
+const titleIds = new Set(titles.map((title) => title.id))
+const titleImdbIds = new Set(titles.map((title) => title.imdbId).filter(Boolean))
+const enrichmentStats = { present: false, enriched: 0, staged: 0, verifiedPlaces: 0 }
+
+async function readOptional(file) {
+  try {
+    return JSON.parse(await readFile(path.join(OUT, 'enrichment', file), 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+const locationsFile = await readOptional('locations.json')
+const newTitlesFile = await readOptional('new-titles.json')
+
+if (locationsFile) {
+  enrichmentStats.present = true
+  enrichmentStats.enriched = locationsFile.records?.length ?? 0
+  if (locationsFile.license !== 'CC0-1.0') {
+    errors.push(`Enrichment licence is not CC0-1.0: ${locationsFile.license}`)
+  }
+  if (!locationsFile.source?.url) errors.push('Enrichment missing source URL')
+  const seen = new Set()
+  for (const record of locationsFile.records ?? []) {
+    if (!titleIds.has(record.id)) errors.push(`Enrichment references unknown title: ${record.id}`)
+    if (seen.has(record.id)) errors.push(`Duplicate enrichment record: ${record.id}`)
+    seen.add(record.id)
+    if (!record.wikidataId || !/^Q\d+$/.test(record.wikidataId)) {
+      errors.push(`Enrichment record ${record.id} has no valid Wikidata QID`)
+    }
+    if (!record.source?.license) errors.push(`Enrichment record ${record.id} missing licence`)
+    if (record.hostTitleModerationUnchanged !== true) {
+      errors.push(`Enrichment record ${record.id} must declare hostTitleModerationUnchanged`)
+    }
+    for (const field of REQUIRED_MODERATION_FIELDS) {
+      if (record[field] === undefined || record[field] === null || record[field] === '') {
+        errors.push(`Enrichment record ${record.id} missing required moderation field: ${field}`)
+      }
+    }
+    if (record.contentPolicyVersion !== CONTENT_POLICY_VERSION) {
+      errors.push(`Enrichment record ${record.id} has stale policy ${record.contentPolicyVersion}`)
+    }
+    if (record.placeTier === 'verified') enrichmentStats.verifiedPlaces += 1
+    if (record.placeTier === 'verified' && !(record.placeSources ?? []).length) {
+      errors.push(`Verified locations without a source URL: ${record.id}`)
+    }
+    if (record.countriesSource && record.countriesSource !== 'filmmap-dataset') {
+      errors.push(`Unexpected countries source on ${record.id}: ${record.countriesSource}`)
+    }
+  }
+}
+
+if (newTitlesFile) {
+  enrichmentStats.present = true
+  enrichmentStats.staged = newTitlesFile.records?.length ?? 0
+  enrichmentStats.stagedByStatus = {}
+  for (const record of newTitlesFile.records ?? []) {
+    if (titleImdbIds.has(record.imdbId)) {
+      errors.push(`Staged new title already exists in catalogue: ${record.imdbId} (${record.wikidataId})`)
+    }
+    if (record.status !== 'STAGED_NOT_IN_CATALOGUE') {
+      errors.push(`Staged title ${record.wikidataId} has unexpected status ${record.status}`)
+    }
+    for (const field of REQUIRED_MODERATION_FIELDS) {
+      if (record[field] === undefined || record[field] === null || record[field] === '') {
+        errors.push(`Staged title ${record.wikidataId} missing required moderation field: ${field}`)
+      }
+    }
+    if (record.contentPolicyVersion !== CONTENT_POLICY_VERSION) {
+      errors.push(`Staged title ${record.wikidataId} has stale policy ${record.contentPolicyVersion}`)
+    }
+    const status = record.moderationStatus
+    enrichmentStats.stagedByStatus[status] = (enrichmentStats.stagedByStatus[status] ?? 0) + 1
+    // A staged record is never published, so it must never be SAFE by default.
+    if (status === 'SAFE') {
+      warnings.push(`Staged title ${record.wikidataId} classified SAFE — must not be published without artwork and evidence review`)
+    }
+    if (!HIDDEN_STATUSES.has(status) && status !== 'SAFE') {
+      errors.push(`Staged title ${record.wikidataId} has unknown moderation status: ${status}`)
+    }
+  }
+  enrichmentStats.stagedHidden = (enrichmentStats.stagedByStatus.REVIEW ?? 0)
+    + (enrichmentStats.stagedByStatus.REJECTED ?? 0)
+}
+
+// The whole point of the policy gate is that only SAFE records are published.
+// The absolute count is intentionally NOT asserted here: the catalogue is
+// expected to grow as sources are added, and pinning it would either block
+// legitimate expansion or hide an unintended wipe. What must never change is
+// that nothing unsafe is public.
+const unsafePublished = titles.filter(
+  (title) => title.moderationStatus && title.moderationStatus !== 'SAFE',
+)
+if (unsafePublished.length > 0) {
+  errors.push(`${unsafePublished.length} non-SAFE titles published, e.g. ${unsafePublished.slice(0, 3).map((t) => `${t.id}:${t.moderationStatus}`).join(', ')}`)
+}
+const unclassified = titles.filter((title) => !title.moderationStatus)
+if (unclassified.length > 0) {
+  errors.push(`${unclassified.length} published titles carry no moderation verdict`)
+}
+if (titles.length < 1000) errors.push(`Catalogue unexpectedly small: ${titles.length}`)
+stats.policyVersion = CONTENT_POLICY_VERSION
+stats.unsafePublished = unsafePublished.length
+stats.unclassified = unclassified.length
+
+if (enrichmentStats.present) {
+  stats.enrichmentEnriched = enrichmentStats.enriched
+  stats.enrichmentStaged = enrichmentStats.staged
+  stats.enrichmentVerifiedPlaces = enrichmentStats.verifiedPlaces
+  stats.enrichmentStagedHidden = enrichmentStats.stagedHidden ?? 0
+  stats.enrichmentStagedByStatus = JSON.stringify(enrichmentStats.stagedByStatus ?? {})
+}
+
 await mkdir(path.resolve('reports'), { recursive: true })
 const report = `# Data validation
 
@@ -266,6 +381,11 @@ Generated: ${new Date().toISOString()}
 | Duplicate episode IDs | ${stats.duplicateEpisodeIds} |
 | Anime REVIEW withheld | ${moderation.counts.REVIEW} |
 | Anime REJECTED excluded | ${moderation.counts.REJECTED} |
+| Filmmap enriched titles | ${stats.enrichmentEnriched ?? '—'} |
+| Filmmap staged (not in catalogue) | ${stats.enrichmentStaged ?? '—'} |
+| Staged held (REVIEW/REJECTED) | ${stats.enrichmentStagedHidden ?? '—'} |
+| Evidence-verified locations | ${stats.enrichmentVerifiedPlaces ?? '—'} |
+| Content policy version | ${CONTENT_POLICY_VERSION} |
 
 ## Errors
 

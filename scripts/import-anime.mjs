@@ -1,34 +1,31 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { cleanOverview, parseGenres, stripHtml, yearFromDate } from './lib/util.mjs'
+import { classifyRecord, screenArtwork, CONTENT_POLICY_VERSION } from './lib/moderation.mjs'
 
 const CACHE = path.resolve('.data-cache')
 const raw = JSON.parse(await readFile(path.join(CACHE, 'anilist.json'), 'utf8'))
 
-const HARD_TAGS = new Set(['Hentai', 'Ecchi', 'Lolicon', 'Shotacon', 'Sexual Abuse', 'Explicit Sex', 'BDSM', 'Incest', 'Prostitution', 'Fetish', 'Erotica', 'Rape'])
-const SOFT_TAGS = new Set(['Nudity', 'Sexual Content', 'Large Breasts', 'Sadomasochism', 'Voyeur', 'Promiscuity', 'Sexual Humor', 'Female Pervert', 'Male Pervert', 'Gore'])
-const EXPLICIT_TEXT = /\b(hentai|pornograph|explicit sex|sexual intercourse|genitals|incest|orgasm|masturbat|prostitut|lolicon|shotacon|rape)\b/i
-
+// Classification is delegated to the single shared policy module so that the
+// same rules govern anime, movies, TV and every future source. Anything else
+// would let two rule sets drift apart.
 function classify(media) {
-  const reasons = []
-  if (media.isAdult) reasons.push('Marked adult by AniList')
   const genres = (media.genres ?? []).map((g) => String(g))
-  if (genres.some((g) => /hentai|ecchi/i.test(g))) reasons.push('Explicit or sexualised genre')
   const tags = (media.tags ?? []).map((tag) => tag.name)
-  for (const tag of tags) {
-    if (HARD_TAGS.has(tag)) reasons.push(`Prohibited tag: ${tag}`)
-  }
-  const titleText = [media.title?.english, media.title?.romaji, media.title?.native].filter(Boolean).join(' ')
-  const description = stripHtml(media.description ?? '')
-  if (EXPLICIT_TEXT.test(titleText) || EXPLICIT_TEXT.test(description)) reasons.push('Explicit wording in metadata')
-  if (reasons.length) return { status: 'REJECTED', reasons: [...new Set(reasons)] }
-
-  const review = []
-  for (const tag of tags) if (SOFT_TAGS.has(tag)) review.push(`Sensitive tag: ${tag}`)
-  if (!description || description.length < 40) review.push('Insufficient description for classification')
-  if (!genres.length) review.push('Missing genre metadata')
-  if (review.length) return { status: 'REVIEW', reasons: [...new Set(review)] }
-  return { status: 'SAFE', reasons: ['Passed conservative metadata classification'] }
+  const title = [media.title?.english, media.title?.romaji, media.title?.native].filter(Boolean).join(' ')
+  const poster = media.coverImage?.extraLarge ?? media.coverImage?.large ?? ''
+  const result = classifyRecord({
+    title,
+    description: stripHtml(media.description ?? ''),
+    genres,
+    tags,
+    isAdult: Boolean(media.isAdult),
+    poster,
+    artworkStatus: screenArtwork({ url: poster }),
+    kind: 'anime',
+    source: 'anilist',
+  })
+  return { status: result.moderationStatus, reasons: result.reasons }
 }
 
 const approved = []
@@ -128,13 +125,13 @@ await writeFile(
   path.resolve('data-sources/cinemax-anime-data/moderation-log.json'),
   JSON.stringify(
     {
-      policyVersion: '2.0',
+      policyVersion: CONTENT_POLICY_VERSION,
       generatedAt: new Date().toISOString(),
       counts,
       policy: {
-        safe: 'No adult flag, no prohibited genre or tag, adequate description and genre metadata.',
-        review: 'Sensitive (non-explicit) tag, missing description or insufficient metadata. Excluded from all public results.',
-        rejected: 'Adult flag, hentai/ecchi genre, prohibited sexual tag, or explicit wording in metadata. Never published.',
+        safe: 'No adult flag, no prohibited genre or tag, no explicit wording in the title, artwork present and unflagged, adequate description and genre metadata.',
+        review: 'Sensitive (non-explicit) tag, mention of sensitive wording in the synopsis, missing description, missing artwork or insufficient metadata. Excluded from all public results.',
+        rejected: 'Adult flag, hentai/ecchi/erotic genre or tag, explicit wording in the title, or artwork violating the visual policy. Never published.',
       },
       entries: audit,
     },

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-04T20:28:03.014Z",
-  "site": "http://127.0.0.1:4175/",
-  "base": "/",
+  "generatedAt": "2026-12-05T12:56:15.570Z",
+  "site": "http://127.0.0.1:4175/cinemax-movies/",
+  "base": "/cinemax-movies/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 172,
-    "load": 173,
-    "resources": 38,
+    "domContentLoaded": 233,
+    "load": 234,
+    "resources": 63,
     "transferKb": 6
   },
   "checks": [
@@ -23,12 +23,12 @@
     {
       "name": "Hero heading is present",
       "passed": true,
-      "detail": "Fast X"
+      "detail": "Talk to Me"
     },
     {
       "name": "Homepage has 24+ content sections",
       "passed": true,
-      "detail": "30 h2 headings"
+      "detail": "38 h2 headings"
     },
     {
       "name": "Home navigation is visible",
@@ -68,7 +68,7 @@
     {
       "name": "Homepage renders poster links",
       "passed": true,
-      "detail": "469 poster images"
+      "detail": "613 poster images"
     },
     {
       "name": "No broken visible images on homepage",
@@ -93,7 +93,7 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.24s"
+      "detail": "playing at 0.23s"
     },
     {
       "name": "Keyboard seek advances the internal player",
@@ -148,7 +148,7 @@
     {
       "name": "Search returns title results",
       "passed": true,
-      "detail": "1 results"
+      "detail": "6 results"
     },
     {
       "name": "Search loads segmented shards, not the full index",
@@ -178,7 +178,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-04T20:27:17.427Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-05T12:55:27.208Z\"}"
     },
     {
       "name": "Community data is not fabricated",

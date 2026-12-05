@@ -18,6 +18,39 @@ import {
   tmdbPoster,
   yearFromDate,
 } from './lib/util.mjs'
+import { classifyRecord, screenArtwork, CONTENT_POLICY_VERSION } from './lib/moderation.mjs'
+
+/**
+ * Screens one catalogue record against the global content policy (v2.1) and
+ * stamps the six mandatory moderation fields onto it.
+ *
+ * Only SAFE records may reach the published packs, search index, homepage
+ * rails or recommendation buckets — so this is applied BEFORE a record enters
+ * `allTitles`, not after.
+ */
+function moderate(record) {
+  const result = classifyRecord({
+    title: record.title ?? '',
+    description: record.overview ?? '',
+    genres: record.genres ?? [],
+    tags: [],
+    isAdult: false,
+    poster: record.poster ?? '',
+    artworkStatus: screenArtwork({ url: record.poster ?? '' }),
+    kind: record.type ?? 'movie',
+    source: record.provenance?.sourceName ?? 'unknown',
+  })
+  record.moderationStatus = result.moderationStatus
+  record.moderationReason = result.moderationReason
+  record.moderationSource = result.moderationSource
+  record.moderationConfidence = result.moderationConfidence
+  record.contentPolicyVersion = result.contentPolicyVersion
+  record.lastModerationCheck = result.lastModerationCheck
+  return result.moderationStatus
+}
+
+const moderationTally = { SAFE: 0, REVIEW: 0, REJECTED: 0 }
+const moderationHeld = []
 
 const CACHE = path.resolve('.data-cache')
 const OUT = path.resolve('public/data')
@@ -107,7 +140,7 @@ await new Promise((resolve, reject) => {
       const votes = Number(row.vote_count) || 0
       if (
         !id || !title || row.adult === 'True' || row.status !== 'Released' ||
-        !row.poster_path || overview.length < 30 || !year || year < 1900 || year > 2026 || votes < 50
+        !row.poster_path || overview.length < 40 || !year || year < 1900 || year > 2026 || votes < 10
       ) {
         rejected += 1
         return
@@ -440,7 +473,46 @@ const peopleIndex = peopleRecords.map((person) => ({
 }))
 console.log(`  published people: ${peopleRecords.length.toLocaleString()}`)
 
-logStep('Computing genre-adjacent recommendations')
+logStep('Screening catalogue against content policy v2.1')
+
+// Every record must be classified BEFORE it can reach the published packs,
+// the search index, the homepage rails or the recommendation buckets. REVIEW
+// and REJECTED records are dropped here, so no later step can surface them —
+// including through a cached search shard or a direct title URL.
+// Every record is screened by the same shared module, including anime whose
+// `safety` verdict came from import-anime.mjs — re-screening here is
+// deliberate, so a record cannot reach the published packs on a stale verdict.
+function screenPool(pool, label) {
+  const kept = []
+  for (const record of pool) {
+    const status = moderate(record)
+    moderationTally[status] = (moderationTally[status] ?? 0) + 1
+    if (status === 'SAFE') kept.push(record)
+    else if (moderationHeld.length < 200) moderationHeld.push({ id: record.id, title: record.title, status })
+  }
+  console.log(`  ${label}: ${pool.length.toLocaleString()} screened → ${kept.length.toLocaleString()} SAFE, ${(pool.length - kept.length).toLocaleString()} held`)
+  return kept
+}
+
+const safeMovies = screenPool(dedupedMovies, 'movies')
+const safeSeries = screenPool(series, 'series')
+const safeAnime = screenPool(anime, 'anime')
+
+console.log(`  moderation tally: ${JSON.stringify(moderationTally)}`)
+console.log(`  content policy  : ${CONTENT_POLICY_VERSION}`)
+
+// Replace the contents of the original arrays in place. Every downstream
+// consumer — homepage rails, browse shards, manifest counts, recommendation
+// buckets — reads these same arrays, so this single step guarantees no held
+// record can leak into a public surface later.
+function replaceContents(target, source) {
+  target.length = 0
+  for (const item of source) target.push(item)
+}
+replaceContents(dedupedMovies, safeMovies)
+replaceContents(series, safeSeries)
+replaceContents(anime, safeAnime)
+
 const allTitles = [...dedupedMovies, ...series, ...anime]
 // Only link credits to people that are actually published. Anime staff IDs from
 // AniList are retained as names but must not become dead person links.
@@ -591,6 +663,30 @@ try {
 } catch {
   episodeSummary = {}
 }
+
+// Reconcile each series' episode/season claim with the verified episode file.
+// The catalogue's `episodes` figure came from a different source than the
+// episode index, and the two disagreed for 930 series (e.g. a show claiming
+// 2 episodes while listing 293). The per-series episode file is the artefact
+// a visitor actually sees rendered, so it wins — and when there is no verified
+// file the claim is dropped rather than left to overstate what exists.
+let episodesReconciled = 0
+let episodesClaimDropped = 0
+for (const show of series) {
+  const verified = episodeSummary[show.id]
+  if (verified) {
+    if (show.episodes !== verified.episodes || show.seasons !== verified.seasons) episodesReconciled += 1
+    show.episodes = verified.episodes
+    show.seasons = verified.seasons
+  } else if (show.episodes != null) {
+    show.episodes = undefined
+    show.seasons = undefined
+    episodesClaimDropped += 1
+  }
+}
+console.log(`  episode claims reconciled with verified files: ${episodesReconciled.toLocaleString()}`)
+console.log(`  unverifiable episode claims dropped         : ${episodesClaimDropped.toLocaleString()}`)
+
 const titleById = new Map(allTitles.map((title) => [title.id, title]))
 const watchableTitles = verifiedPlaybackIds.map((id) => titleById.get(id)).filter(Boolean)
 const publicDomainTitles = watchableTitles
@@ -656,6 +752,49 @@ const cartoons = [...animationSection]
   .sort((a, b) => scorePopularity(b) - scorePopularity(a))
   .slice(0, 18)
 
+// ── CINEMAX Classic Animation collection ──────────────────────────────────
+// Built from the full Animation pool rather than the already-sliced rail, so
+// each collection filters the whole catalogue instead of re-filtering 18 items.
+// Every era boundary is a stated cut, not a claim about art history: the
+// report records exactly which titles each rail contains.
+const animatedAll = allTitles.filter((title) => title.genres.includes('Animation'))
+const yearOf = (title) => title.year ?? 9999
+const rankByPopularity = (list) =>
+  [...list].sort((a, b) => scorePopularity(b) - scorePopularity(a)).slice(0, 18)
+
+const classicCartoons = rankByPopularity(
+  animatedAll.filter((title) => title.type !== 'anime' && yearOf(title) < 1970),
+)
+const goldenAgeAnimation = rankByPopularity(
+  animatedAll.filter((title) => yearOf(title) <= 1959),
+)
+const vintageAnimation = rankByPopularity(
+  animatedAll.filter((title) => yearOf(title) >= 1930 && yearOf(title) <= 1969),
+)
+const historicalAnimation = rankByPopularity(
+  animatedAll.filter((title) => yearOf(title) < 1940),
+)
+const classicAnimatedSeries = rankByPopularity(
+  animatedAll.filter((title) => title.type === 'series' && yearOf(title) < 1990),
+)
+const familyAnimation = rankByPopularity(
+  animatedAll.filter((title) => title.genres.includes('Family')),
+)
+const modernAnimation = rankByPopularity(
+  animatedAll.filter((title) => yearOf(title) >= 2010),
+)
+const animatedMovies = rankByPopularity(
+  animatedAll.filter((title) => title.type === 'movie'),
+)
+
+console.log(`  classic animation collections:`)
+for (const [name, list] of Object.entries({
+  classicCartoons, goldenAgeAnimation, vintageAnimation, historicalAnimation,
+  classicAnimatedSeries, familyAnimation, modernAnimation, animatedMovies,
+})) {
+  console.log(`    ${name.padEnd(22)} pool ${String(list.length).padStart(3)}`)
+}
+
 const home = {
   hero,
   sections: [
@@ -675,6 +814,14 @@ const home = {
     { key: 'chinese', titleKey: 'section.chinese', eyebrowKey: 'section.chinese.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=series&country=CN', items: refs(chinese, 18) },
     { key: 'documentaries', titleKey: 'section.documentaries', eyebrowKey: 'section.documentaries.eyebrow', layout: 'grid', viewAllTo: '/browse?genre=Documentary', items: refs(documentaries, 18) },
     { key: 'cartoons', titleKey: 'section.cartoons', eyebrowKey: 'section.cartoons.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation', items: refs(cartoons, 18) },
+    { key: 'classic_cartoons', titleKey: 'section.classicCartoons', eyebrowKey: 'section.classicCartoons.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation&decade=1900', items: refs(classicCartoons, 18) },
+    { key: 'golden_age_animation', titleKey: 'section.goldenAgeAnimation', eyebrowKey: 'section.goldenAgeAnimation.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation&decade=1900', items: refs(goldenAgeAnimation, 18) },
+    { key: 'vintage_animation', titleKey: 'section.vintageAnimation', eyebrowKey: 'section.vintageAnimation.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation&decade=1930', items: refs(vintageAnimation, 18) },
+    { key: 'historical_animation', titleKey: 'section.historicalAnimation', eyebrowKey: 'section.historicalAnimation.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation&decade=1900', items: refs(historicalAnimation, 18) },
+    { key: 'classic_animated_series', titleKey: 'section.classicAnimatedSeries', eyebrowKey: 'section.classicAnimatedSeries.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=series&genre=Animation', items: refs(classicAnimatedSeries, 18) },
+    { key: 'family_animation', titleKey: 'section.familyAnimation', eyebrowKey: 'section.familyAnimation.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Family', items: refs(familyAnimation, 18) },
+    { key: 'modern_animation', titleKey: 'section.modernAnimation', eyebrowKey: 'section.modernAnimation.eyebrow', layout: 'carousel', viewAllTo: '/browse?genre=Animation&decade=2010', items: refs(modernAnimation, 18) },
+    { key: 'animated_movies', titleKey: 'section.animatedMovies', eyebrowKey: 'section.animatedMovies.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=movie&genre=Animation', items: refs(animatedMovies, 18) },
     { key: 'recent_subtitles', titleKey: 'section.recentSubtitles', eyebrowKey: 'section.recentSubtitles.eyebrow', layout: 'carousel', viewAllTo: '/browse?subtitles=1', items: refs(recentSubtitles, 18) },
     { key: 'trending', titleKey: 'section.trending', eyebrowKey: 'section.trending.eyebrow', layout: 'carousel', viewAllTo: '/browse?type=movie&sort=popular', items: refs(trending, 18) },
     { key: 'popular_tv', titleKey: 'section.popularTv', eyebrowKey: 'section.popularTv.eyebrow', layout: 'grid', viewAllTo: '/browse?type=series&sort=popular', items: refs(seriesSection, 18) },
@@ -784,7 +931,7 @@ const manifest = {
 
 const moderationSummary = {
   generatedAt: GENERATED_AT,
-  policyVersion: '2.0',
+  policyVersion: CONTENT_POLICY_VERSION,
   counts: animeAudit.counts,
   policy: {
     safe: 'Published. No adult flag, prohibited genre/tag, adequate metadata.',

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T17:48:02.899Z",
-  "policyVersion": "2.0",
+  "generatedAt": "2026-12-05T12:12:07.718Z",
+  "policyVersion": "2.1",
   "counts": {
-    "REVIEW": 616,
-    "SAFE": 1838,
-    "REJECTED": 546
+    "REVIEW": 620,
+    "SAFE": 1836,
+    "REJECTED": 544
   },
   "policy": {
     "safe": "Published. No adult flag, prohibited genre/tag, adequate metadata.",

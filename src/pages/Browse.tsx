@@ -367,6 +367,7 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
         </aside>
 
         <div className={styles.main} ref={resultsRef}>
+          <h2 className="sr-only">{t('browse.results')}</h2>
           <div className={styles.resultSummary}>
             <span>{formatNumber(filtered.length, lang)} {t('browse.results')}</span>
             {watchableOnly ? <strong>{t('player.watch')}</strong> : null}

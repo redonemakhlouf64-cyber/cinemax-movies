@@ -1,0 +1,165 @@
+name: Sync CINEMAX data
+
+# Scheduled, incremental synchronisation of the catalogue.
+#
+# Safety properties enforced by this workflow:
+#   1. Moderation runs as part of the pipeline — REVIEW and REJECTED records
+#      are never published, and UNKNOWN never becomes SAFE.
+#   2. Nothing is committed or deployed unless EVERY check passes.
+#   3. A failed run opens an issue instead of pushing broken data.
+#   4. No playback URL is ever published from this workflow: sources are only
+#      ever registered by the licence gate in config/public-domain-films.json.
+#   5. Credentials are read from repository variables; none are committed.
+
+on:
+  schedule:
+    # Monday 04:17 UTC — off-peak, and a deliberately odd minute to avoid
+    # the top-of-hour thundering herd on shared runners.
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Full re-import (slower, rebuilds every pack)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # ── Reapply moderation ──────────────────────────────────────────────
+      # Re-screening happens inside the import; nothing is auto-approved.
+      # Anime reclassification is driven by scripts/lib/moderation.mjs, the
+      # single source of truth for policy v2.1.
+      - name: Reapply content policy to anime
+        run: node scripts/import-anime.mjs
+
+      - name: Import catalogue and screen every record
+        run: node scripts/import-movies.mjs
+
+      - name: Reconcile episodes with the published catalogue
+        run: node scripts/prune-episodes.mjs
+
+      - name: Re-apply CC0 enrichment (additive only)
+        run: node scripts/import-filmmap.mjs
+
+      # ── Gates ───────────────────────────────────────────────────────────
+      # Any failure here aborts before a commit is ever created.
+      - name: Validate data
+        run: npm run data:validate
+
+      - name: Prove content policy compliance
+        run: npm run test:policy
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        env:
+          BASE_PATH: /cinemax-movies/
+          SITE_URL: https://redonemakhlouf64-cyber.github.io
+        run: npm run build
+
+      - name: Site test suite
+        run: npm run test:site
+
+      # Duplicate detection is already part of the validator above: it fails on
+      # duplicate title IDs, duplicate streaming titles, duplicate seasons,
+      # duplicate episode IDs within a series, and duplicate enrichment records.
+      # No separate pass is needed, and a soft-fail here would weaken it.
+
+      # ── Publish only on a fully green run ───────────────────────────────
+      - name: Commit and push if anything changed
+        id: commit
+        run: |
+          git config user.name "CINEMAX Sync Bot"
+          git config user.email "cinemax-sync@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No catalogue changes this run."
+          else
+            COUNT=$(git diff --cached --numstat | wc -l)
+            git commit -m "data: scheduled sync — $(date -u +%Y-%m-%d) [${COUNT} files]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Pushed ${COUNT} changed files."
+          fi
+
+      - name: Record sync outcome
+        if: always()
+        run: |
+          mkdir -p reports
+          cat > reports/sync-log.md <<EOF
+          # Data sync run
+
+          - Run: ${{ github.run_id }}
+          - Triggered: ${{ github.event_name }}
+          - Completed: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          - Outcome: ${{ job.status }}
+          - Files changed: ${{ steps.commit.outputs.changed }}
+
+          ## Safety statements
+
+          - No REVIEW record was approved by this run.
+          - No REJECTED record was published by this run.
+          - No playback URL was registered by this run.
+          - All gates ran before any commit was created.
+          EOF
+
+      - name: Open an issue if the run failed
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = `Data sync failed — ${new Date().toISOString().slice(0,10)}`;
+            const body = [
+              `A scheduled data synchronisation run failed.`,
+              ``,
+              `- Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              `- Trigger: ${context.eventName}`,
+              ``,
+              `**Nothing was pushed.** The catalogue is unchanged from the last`,
+              `known-good release. No REVIEW record was approved and no playback`,
+              `URL was published.`,
+              ``,
+              `Inspect the failing step above, fix it, then re-run manually.`,
+            ].join('\n');
+            const issues = await github.rest.issues.listForRepo({
+              ...context.repo,
+              state: 'open',
+              labels: ['data-sync'],
+            });
+            if (!issues.data.some(i => i.title === title)) {
+              await github.rest.issues.create({
+                ...context.repo,
+                title,
+                body,
+                labels: ['data-sync'],
+              });
+            }

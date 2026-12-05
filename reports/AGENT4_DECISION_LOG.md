@@ -21,7 +21,7 @@ device. The CSS feature defers off-screen layout while keeping every card
 reachable, and degrades harmlessly in browsers that do not support it.
 
 **Evidence:** Hero readiness fell to 6.05 s and CLS stayed 0 on home in the main
-worktree measurement; browser suite 53/53 on this branch. The base accessibility
+worktree measurement; browser suite 52/52 on this branch. The base accessibility
 sampler reports 4 pre-existing timing warnings; the improved main-worktree audit
 reports 17/17. Do not present the base sampler as a zero-issue pass.
 
@@ -78,3 +78,17 @@ uncommitted Agent 2 work. Accessibility and performance audits must be reported
 honestly: unavailable or warning-producing scripts are not described as clean
 passes. Production is not “verified” until the deployed URL is opened and tested
 after the Pages deployment completes.
+
+## D-009 — The hero must not depend on below-the-fold data
+
+**Decision:** Load `home.json` and `people/index.json` independently. The hero
+renders from the home payload alone; the people strip appears when its own
+request resolves, and is omitted rather than blocking the page if it fails.
+
+**Reason:** The live cold-load h1 appeared at 53.5 s after `d85db22`. Browser
+tracing showed the page was waiting on the 2.7 MB people index because both
+payloads shared one `Promise.all`. A delayed-people test now renders the h1 at
+6.97 s while the people request is still paused, so the hero is independent.
+
+**Guardrail:** Do not add another blocking `Promise.all` to the homepage
+above-the-fold path. Defer below-the-fold data or render it progressively.

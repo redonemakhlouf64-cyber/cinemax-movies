@@ -2,18 +2,24 @@
 
 Updated: 2026-12-05
 
-## Immediate (this branch)
+## Immediate (`agent4/hero-split`)
 
-1. Run the release gates on `agent4/first-paint`:
-   `npm run typecheck`, `npm run lint`, `npm run test:units`,
-   `npm run data:validate`, `npm run test:policy`, `npm run build`,
-   `npm run test:site`, `npm run audit:a11y`, `npm run audit:perf`.
-2. Commit only the branch files: `.gitignore`, `src/styles/global.css` and
-   `reports/AGENT4_*`.
-3. Push the branch and open a PR.
-4. Confirm the GitHub Actions build. Merge only after it is green.
-5. Verify the live Pages deployment with `npm run verify:live` and a manual
-   route/player check.
+1. Land `src/pages/Home.tsx`: the hero must render from `home.json` alone and
+   must not wait for `people/index.json`.
+2. Run typecheck, lint, data validation, policy proofs, build and the browser
+   suite. Targeted proof: delay `people/index.json` by 8 s and confirm the h1
+   renders before the delayed request resumes.
+3. Push the branch, open a PR, merge after the local gates and deploy.
+4. Re-run `npm run verify:live` on the new deployment. If the 30 s h1 wait still
+   fails, record the measured live timing and treat cold-network latency as the
+   remaining blocker.
+5. Perform the manual route/player check on the live site.
+
+## Completed in the previous cycle
+
+- `agent4/first-paint` merged as `d85db22`; Pages run `47569744188` succeeded.
+- `.gitignore`, `content-visibility` CSS and the AGENT4 records are on `main`.
+- Live debugging found the people-index dependency and the 53.5 s cold h1.
 
 ## Integration (when the main worktree owner finishes)
 

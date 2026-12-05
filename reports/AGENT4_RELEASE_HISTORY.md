@@ -16,24 +16,35 @@ Updated: 2026-12-05
 
 | Run | Commit | Result | Time |
 | --- | --- | --- | --- |
+| `47569744188` | `d85db22` — defer off-screen homepage section layout (#1) | success | 2026-12-05 21:12 UTC |
 | `47523775259` | `e3b556a` — expand catalogue to 87,227 | success | 2026-12-05 13:12 UTC |
 | `47429956061` | `f0706e8` — internal streaming platform | success | 2026-12-04 21:34 UTC |
 | `47368239565` | `af2d308` — deployment verification | success | 2026-12-04 15:45 UTC |
 | `47366786092` | `43827b7` — producer credits | success | 2026-12-04 15:37 UTC |
 | `47363787162` | `7f0763a` — enable GitHub Pages | success | 2026-12-04 15:20 UTC |
 
-## This branch
+## `agent4/first-paint`
 
-No deployment yet. The branch must pass the local gates, be pushed, pass the
-GitHub Actions build, merge to `main`, and then be verified against the live
-URL. A green Pages workflow is not proof of production correctness; the live
-site must be opened and tested.
+Merged as `d85db22` through PR #1 and deployed by run `47569744188`. The live
+HTML is `200` with title `CINEMAX — Cinema, television and anime, curated`, and
+the deployed CSS contains `content-visibility:auto;contain-intrinsic-size:auto
+900px`.
 
-## Verification checklist after deployment
+The stock `npm run verify:live` did **not** pass: on this Android/network the
+live h1 took 53.5 s, beyond the script’s 30 s wait. Debugging showed the hero was
+waiting for the 2.7 MB people index. That finding created `agent4/hero-split`.
 
-- [ ] Pages run completes successfully.
-- [ ] Homepage HTTP 200 and title correct.
-- [ ] Homepage hero renders; measured improvement is visible.
+## `agent4/hero-split`
+
+Splits `home.json` and `people/index.json` into independent requests so the hero
+paints as soon as the home payload arrives. Local gates pass. Deployment and a
+fresh live verification are pending at the time of this entry.
+
+## Verification checklist after the next deployment
+
+- [x] Pages run `47569744188` completed successfully.
+- [x] Homepage HTTP 200 and title correct.
+- [ ] Homepage hero renders within the 30 s live gate (pending hero split).
 - [ ] `/browse`, `/title/:id`, `/watch/:id`, `/person/:id`, `/watchlist` load.
 - [ ] A verified player still plays and captions still render.
 - [ ] Mobile 390×844 has no horizontal overflow.

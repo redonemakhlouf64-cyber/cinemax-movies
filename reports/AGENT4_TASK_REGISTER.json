@@ -22,21 +22,21 @@
       "id": "A4-003",
       "owner": "Agent 4",
       "scope": "Fix homepage first-paint cost without changing architecture",
-      "status": "READY_TO_MERGE",
-      "evidence": "content-visibility on .section; hero readiness 22,847 ms -> 6,052 ms measured in main worktree; 53/53 browser checks on branch; base accessibility sampler reports 4 pre-existing timing warnings"
+      "status": "COMPLETED",
+      "evidence": "Merged as d85db22; hero readiness 22,847 ms -> 6,052 ms measured in main worktree; 52/52 browser checks on branch; base accessibility sampler reports 4 pre-existing timing warnings"
     },
     {
       "id": "A4-004",
       "owner": "Agent 4",
       "scope": "Prevent generated audit output from entering data-sync commits",
-      "status": "READY_TO_MERGE",
+      "status": "COMPLETED",
       "evidence": ".gitignore additions for dist-a11y, dist-perf, dist-test, playwright-report, test-results"
     },
     {
       "id": "A4-005",
       "owner": "Agent 4",
       "scope": "Create persistent AGENT4 status, task, decision, blocker and release records",
-      "status": "READY_TO_MERGE",
+      "status": "COMPLETED",
       "evidence": "reports/AGENT4_*.md and AGENT4_TASK_REGISTER.json"
     },
     {
@@ -44,7 +44,7 @@
       "owner": "Agent 4",
       "scope": "Run release gates on the isolated branch and publish via PR + Pages",
       "status": "IN_PROGRESS",
-      "evidence": "Branch gates pass: typecheck, lint, data:validate, test:policy, build, 53/53 site. Unit and performance scripts are not in base e3b556a; base a11y sampler reports 4 pre-existing timing warnings. Branch commit/push/PR/merge pending"
+      "evidence": "Branch gates pass: typecheck, lint, data:validate, test:policy, build, 52/52 site. Unit and performance scripts are not in base e3b556a; base a11y sampler reports 4 pre-existing timing warnings. agent4/first-paint merged and deployed; agent4/hero-split pending"
     },
     {
       "id": "A4-007",
@@ -101,6 +101,20 @@
       "scope": "Review discovered repositories and approve only small, licensed integrations",
       "status": "RESEARCHING",
       "evidence": "reports/CINEMAX_2K_4K_RESEARCH.md and AGENT4_REPOSITORY_DISCOVERY.md"
+    },
+    {
+      "id": "A4-015",
+      "owner": "Agent 4",
+      "scope": "Paint the homepage hero without waiting for the 2.7 MB people index",
+      "status": "IN_PROGRESS",
+      "evidence": "Live cold h1 at 53.5 s after d85db22; src/pages/Home.tsx split into independent useAsync requests; 52/52 site checks and delayed-people proof pass locally; deploy pending"
+    },
+    {
+      "id": "A4-016",
+      "owner": "Agent 4",
+      "scope": "Re-run live verification after the hero split and record cold-load timing",
+      "status": "PENDING",
+      "evidence": "Agent4/first-paint deploy run 47569744188 succeeded, but stock verify:live failed its 30 s h1 wait; live debug showed h1 at 53.5 s"
     }
   ]
 }

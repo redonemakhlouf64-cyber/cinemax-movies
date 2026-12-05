@@ -24,7 +24,7 @@ above have stored credentials in this environment.
 | --- | --- | --- |
 | Coordinator / implementation | Current session (`opencode/deepseek-v4.1-flash-free`) | Repository audit, content-visibility fix, gitignore, release records |
 | Independent review | `general` subagent | Read-only review of the main worktree’s uncommitted playback/data diff |
-| Verification | Local Node 22 + Chromium via Playwright | Typecheck, lint, 60 unit tests, 53/53 browser checks, a11y, perf |
+| Verification | Local Node 22 + Chromium via Playwright | Typecheck, lint, 60 unit tests, 52/52 browser checks, a11y, perf |
 | Data / research | Existing Agent 2 and Agent 3 sessions | Playback modules, portrait pruning, series/subtitle discovery |
 
 No model was given permission to publish independently. This session remains

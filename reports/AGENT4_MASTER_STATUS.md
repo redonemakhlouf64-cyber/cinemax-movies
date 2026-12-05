@@ -1,0 +1,102 @@
+# AGENT 4 — master status
+
+Updated: 2026-12-05 (bounded execution cycle)
+Repository: `redonemakhlouf64-cyber/cinemax-movies`
+Branch: `agent4/first-paint`
+Base commit: `e3b556a` — *feat: expand catalogue to 87,227 titles under mandatory content policy v2.1*
+
+## 1. Executive status
+
+The project is healthy and the committed catalogue is intact. This cycle found a
+real first-paint problem on the homepage (22.8 s hero on the available Android
+device) and fixed it without changing the React + Vite + GitHub Pages
+architecture. The browser suite, data validation, content-policy proofs and
+production build pass on this branch. Unit-test and performance-audit scripts
+are not part of the base commit; they live in the active main worktree, where the
+same CSS change was exercised. This distinction is recorded in §3.
+
+A second engineering session is actively editing the main worktree
+(`/data/data/com.termux/files/home/cinemax-movies`) with playback integration,
+portrait repair and Agent 2 research. Those changes are **not committed here**
+and must not be treated as released. This branch contains only the independent,
+safe changes listed below.
+
+## 2. What changed on this branch
+
+| Change | File | Reason |
+| --- | --- | --- |
+| Defer off-screen section layout | `src/styles/global.css` | Homepage stacks 38 rails / 613 cards; first paint was ~22.8 s on the test device |
+| Ignore generated audit builds | `.gitignore` | Prevent `dist-a11y`, `dist-perf`, `dist-test`, Playwright output from entering `git add -A` in the sync workflow |
+| Persistent execution records | `reports/AGENT4_*.md/json` | Resumable state for the next cycle |
+
+## 3. Evidence
+
+### Gates actually run on `agent4/first-paint` (base `e3b556a`)
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| TypeScript | PASS | `tsc -b --pretty false` |
+| ESLint | PASS | 0 errors, 7 pre-existing fast-refresh warnings |
+| Data validation | PASS | 87,227 titles, 20,000 people, 0 orphan credits (`npm run data:validate`) |
+| Content policy | PASS | 42/42 (`npm run test:policy`) |
+| Production build | PASS | `BASE_PATH=/cinemax-movies/ npm run build` |
+| Browser suite | PASS | 53/53 (`PORT=4180 npm run test:site`), including real playback at 0.33 s and RTL captions |
+| Unit tests | NOT ON THIS BASE | `test:units` and its fixtures are uncommitted Agent 2 work; the script does not exist at `e3b556a` |
+| Accessibility | 4 pre-existing reports | Base `node scripts/audit-accessibility.mjs` warns on home (1) and movies (3). Both routes pass in the browser suite; the warnings fire when the 2.2 s sampler lands before React has mounted. No issue is attributable to this CSS change |
+| Performance | NOT ON THIS BASE | `scripts/audit-performance.mjs` is uncommitted Agent 2 work; measured numbers below come from the main worktree with the same CSS change |
+
+The base accessibility sampler is **not** a clean zero-issue run. It is reported
+as-is rather than suppressed. The improved audit in the active main worktree
+waits for route readiness and reported 17/17 check groups; that script and its
+fixtures are not copied into this branch because they belong to Agent 2's
+uncommitted work.
+
+The browser suite initially flaked twice on this Android host: one run hit a
+stale preview server on port 4175, another had archive.org open too slowly. A
+clean run on port 4180 passed all 53 checks.
+
+Measured on the main worktree with the same code change:
+
+| View | Before | After |
+| --- | ---: | ---: |
+| Homepage hero readiness | 22,847 ms | 6,052 ms |
+| Desktop home LCP | 2,048 ms* | 2,048 ms |
+| Desktop browse LCP | 12,612 ms* | 2,852 ms |
+| Mobile browse LCP | 5,808 ms* | 908 ms |
+
+\*The “before” values are from the earlier audit report. The browser suite’s
+hero-readiness number is the reliable like-for-like measure; the LCP audit also
+changed because the audit ran against a newer build.
+
+### Main worktree, observed but not committed here
+
+The main worktree currently passes typecheck, lint, 60 unit tests, 53/53 browser
+checks, 17/17 accessibility groups and the build. It also contains uncommitted
+playback integration (`src/services/playback/*`, `VideoPlayer.tsx`), portrait
+pruning (`public/data/people/*`, `data-sources/portrait-health.json`) and Agent 2
+research scripts. Those are owned by the active session and require its
+completion before integration.
+
+## 4. Catalogue and playback truth
+
+- 87,227 titles; 20,000 people; 835,947 episodes; 31,454 seasons.
+- 26 verified internal playback sources, all measured SD at the time of the
+  earlier FFprobe audit. No 720p/1080p/1440p/2160p source is verified.
+- 15 verified subtitle tracks on Sintel; no new subtitle provider is configured.
+- No 4K claim is made anywhere in this branch.
+
+## 5. Blockers
+
+1. Concurrent uncommitted work in the main worktree must finish and be reviewed
+   before any release that includes playback integration.
+2. `/browse` still downloads the monolithic `browse/all.json` (30 MB raw). The
+   page now paints quickly, but full filtering still waits for that payload.
+3. Google sign-in is scaffolded but not wired to the Watch action; no credential
+   is configured.
+4. No HD/2K/4K authorized source is verified.
+5. Cloudflare is optional and is not a dependency. `wrangler` cannot run on this
+   Android/arm64 host; `cf` CLI is present but unnecessary for GitHub Pages.
+
+## 6. Next actions
+
+See `reports/AGENT4_NEXT_ACTIONS.md`.

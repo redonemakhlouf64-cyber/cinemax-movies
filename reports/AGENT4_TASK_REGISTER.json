@@ -1,0 +1,106 @@
+{
+  "updatedAt": "2026-12-05T16:50:00Z",
+  "repository": "redonemakhlouf64-cyber/cinemax-movies",
+  "branch": "agent4/first-paint",
+  "baseCommit": "e3b556a",
+  "tasks": [
+    {
+      "id": "A4-001",
+      "owner": "Agent 4",
+      "scope": "Inspect repository, Git state, GitHub auth, OpenCode models/tools, Cloudflare availability",
+      "status": "COMPLETED",
+      "evidence": "git log/status, gh auth status, opencode models/auth/mcp list, cf/wrangler probes"
+    },
+    {
+      "id": "A4-002",
+      "owner": "Agent 4",
+      "scope": "Audit the existing uncommitted work and identify ownership conflicts",
+      "status": "COMPLETED",
+      "evidence": "Diff inspection; Agent 2 playback/portrait work and Agent 3 subtitle work identified in separate worktrees/main"
+    },
+    {
+      "id": "A4-003",
+      "owner": "Agent 4",
+      "scope": "Fix homepage first-paint cost without changing architecture",
+      "status": "READY_TO_MERGE",
+      "evidence": "content-visibility on .section; hero readiness 22,847 ms -> 6,052 ms measured in main worktree; 53/53 browser checks on branch; base accessibility sampler reports 4 pre-existing timing warnings"
+    },
+    {
+      "id": "A4-004",
+      "owner": "Agent 4",
+      "scope": "Prevent generated audit output from entering data-sync commits",
+      "status": "READY_TO_MERGE",
+      "evidence": ".gitignore additions for dist-a11y, dist-perf, dist-test, playwright-report, test-results"
+    },
+    {
+      "id": "A4-005",
+      "owner": "Agent 4",
+      "scope": "Create persistent AGENT4 status, task, decision, blocker and release records",
+      "status": "READY_TO_MERGE",
+      "evidence": "reports/AGENT4_*.md and AGENT4_TASK_REGISTER.json"
+    },
+    {
+      "id": "A4-006",
+      "owner": "Agent 4",
+      "scope": "Run release gates on the isolated branch and publish via PR + Pages",
+      "status": "IN_PROGRESS",
+      "evidence": "Branch gates pass: typecheck, lint, data:validate, test:policy, build, 53/53 site. Unit and performance scripts are not in base e3b556a; base a11y sampler reports 4 pre-existing timing warnings. Branch commit/push/PR/merge pending"
+    },
+    {
+      "id": "A4-007",
+      "owner": "Agent 2",
+      "scope": "Integrate measured-resolution, subtitle-validation and resume-progress modules into VideoPlayer",
+      "status": "REVIEW_REQUIRED",
+      "evidence": "Main worktree diff; typecheck/lint/unit/site pass locally but not committed. Independent review found 7 issues (F-001..F-007), including a live-verification false pass and Dutch subtitle regression. See AGENT4_REVIEW_FINDINGS.md"
+    },
+    {
+      "id": "A4-008",
+      "owner": "Agent 2",
+      "scope": "Prune dead TMDB portrait URLs and preserve metadata",
+      "status": "REVIEW_REQUIRED",
+      "evidence": "data-sources/portrait-health.json: 17,143 URLs, 14,463 dead (sampled HEAD 404); 542 people packs changed"
+    },
+    {
+      "id": "A4-009",
+      "owner": "Agent 3",
+      "scope": "Subtitle/series discovery and player changes",
+      "status": "REVIEW_REQUIRED",
+      "evidence": "Separate worktree cinemax-agent3 has uncommitted player/subtitle changes"
+    },
+    {
+      "id": "A4-010",
+      "owner": "Agent 4",
+      "scope": "Shard or paginate the 30 MB browse/all.json payload",
+      "status": "BACKLOG",
+      "evidence": "public/data/browse/all.json is 30 MB; Browse.tsx filters client-side after full fetch"
+    },
+    {
+      "id": "A4-011",
+      "owner": "Agent 1 / Agent 3",
+      "scope": "Wire Google sign-in to Watch/Play Episode/Continue Watching",
+      "status": "BLOCKED",
+      "evidence": "Auth scaffold exists; no Google client credential; Watch renders player directly"
+    },
+    {
+      "id": "A4-012",
+      "owner": "Agent 2",
+      "scope": "Add a verified HD/2K/4K authorized source with measured renditions",
+      "status": "BLOCKED",
+      "evidence": "No authorized 720p+ source verified; 26 existing sources are SD"
+    },
+    {
+      "id": "A4-013",
+      "owner": "Agent 3",
+      "scope": "Expand verified subtitle coverage beyond Sintel",
+      "status": "BLOCKED",
+      "evidence": "15 verified tracks only; no subtitle-provider credential configured"
+    },
+    {
+      "id": "A4-014",
+      "owner": "Agent 4",
+      "scope": "Review discovered repositories and approve only small, licensed integrations",
+      "status": "RESEARCHING",
+      "evidence": "reports/CINEMAX_2K_4K_RESEARCH.md and AGENT4_REPOSITORY_DISCOVERY.md"
+    }
+  ]
+}

@@ -33,7 +33,7 @@ Observed behavior:
   multi-rendition source.
 
 Local evidence from the main worktree: typecheck pass, lint 0 errors, 60/60
-unit tests, 53/53 browser checks, a11y 17/17, build pass.
+unit tests, 52/52 browser checks, a11y 17/17, build pass.
 
 **Status:** REVIEW_REQUIRED. It must be committed by its owner or handed over
 explicitly before release.

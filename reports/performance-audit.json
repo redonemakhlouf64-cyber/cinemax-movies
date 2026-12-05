@@ -1,0 +1,348 @@
+{
+  "generatedAt": "2026-12-05T16:38:31.121Z",
+  "target": "http://127.0.0.1:4182/cinemax-movies/",
+  "results": [
+    {
+      "mode": "desktop",
+      "route": "home",
+      "url": "http://127.0.0.1:4182/cinemax-movies/",
+      "nodes": 14396,
+      "timing": {
+        "domContentLoaded": 672,
+        "load": 673,
+        "responseStart": 59
+      },
+      "lcp": 2048,
+      "cls": 0,
+      "longTasks": 8,
+      "longTaskMs": 6143,
+      "resources": 21,
+      "totalBytes": 662477,
+      "scriptBytes": 34545,
+      "imageBytes": 0,
+      "images": {
+        "visible": 622,
+        "lazy": 621,
+        "withSrcset": 405,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 1,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 26355
+        },
+        {
+          "name": "Home-Do1I7bsY.js",
+          "bytes": 5161
+        },
+        {
+          "name": "MovieGrid-D6E0_WNT.js",
+          "bytes": 1313
+        },
+        {
+          "name": "SmartImage-BUcnfOXh.js",
+          "bytes": 982
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 734
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "route": "browse",
+      "url": "http://127.0.0.1:4182/cinemax-movies/browse",
+      "nodes": 256,
+      "timing": {
+        "domContentLoaded": 1448,
+        "load": 1449,
+        "responseStart": 44
+      },
+      "lcp": 2852,
+      "cls": 0,
+      "longTasks": 7,
+      "longTaskMs": 1304,
+      "resources": 16,
+      "totalBytes": 112819,
+      "scriptBytes": 33588,
+      "imageBytes": 0,
+      "images": {
+        "visible": 0,
+        "lazy": 0,
+        "withSrcset": 0,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 0,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 26355
+        },
+        {
+          "name": "Browse-B2wcOseq.js",
+          "bytes": 4204
+        },
+        {
+          "name": "MovieGrid-D6E0_WNT.js",
+          "bytes": 1313
+        },
+        {
+          "name": "SmartImage-BUcnfOXh.js",
+          "bytes": 982
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 734
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "route": "title",
+      "url": "http://127.0.0.1:4182/cinemax-movies/title/m-128",
+      "nodes": 516,
+      "timing": {
+        "domContentLoaded": 3284,
+        "load": 3284,
+        "responseStart": 276
+      },
+      "lcp": 4484,
+      "cls": 0.089,
+      "longTasks": 6,
+      "longTaskMs": 707,
+      "resources": 19,
+      "totalBytes": 178920,
+      "scriptBytes": 7828,
+      "imageBytes": 0,
+      "images": {
+        "visible": 19,
+        "lazy": 18,
+        "withSrcset": 7,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 1,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "TitleDetails-Cqszo0s9.js",
+          "bytes": 7828
+        },
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 300
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 300
+        },
+        {
+          "name": "SmartImage-BUcnfOXh.js",
+          "bytes": 300
+        },
+        {
+          "name": "MovieGrid-D6E0_WNT.js",
+          "bytes": 300
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "route": "watch",
+      "url": "http://127.0.0.1:4182/cinemax-movies/watch/m-45745",
+      "nodes": 255,
+      "timing": {
+        "domContentLoaded": 501,
+        "load": 501,
+        "responseStart": 47
+      },
+      "lcp": 1976,
+      "cls": 0,
+      "longTasks": 5,
+      "longTaskMs": 411,
+      "resources": 17,
+      "totalBytes": 180865,
+      "scriptBytes": 9674,
+      "imageBytes": 0,
+      "images": {
+        "visible": 0,
+        "lazy": 0,
+        "withSrcset": 0,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 0,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "Watch-BAE9RjaM.js",
+          "bytes": 9674
+        },
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 300
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 300
+        }
+      ]
+    },
+    {
+      "mode": "mobile",
+      "route": "home",
+      "url": "http://127.0.0.1:4182/cinemax-movies/",
+      "nodes": 14396,
+      "timing": {
+        "domContentLoaded": 438,
+        "load": 438,
+        "responseStart": 47
+      },
+      "lcp": 672,
+      "cls": 0,
+      "longTasks": 6,
+      "longTaskMs": 6546,
+      "resources": 21,
+      "totalBytes": 662477,
+      "scriptBytes": 34545,
+      "imageBytes": 0,
+      "images": {
+        "visible": 622,
+        "lazy": 621,
+        "withSrcset": 405,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 1,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 26355
+        },
+        {
+          "name": "Home-Do1I7bsY.js",
+          "bytes": 5161
+        },
+        {
+          "name": "MovieGrid-D6E0_WNT.js",
+          "bytes": 1313
+        },
+        {
+          "name": "SmartImage-BUcnfOXh.js",
+          "bytes": 982
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 734
+        }
+      ]
+    },
+    {
+      "mode": "mobile",
+      "route": "browse",
+      "url": "http://127.0.0.1:4182/cinemax-movies/browse",
+      "nodes": 256,
+      "timing": {
+        "domContentLoaded": 763,
+        "load": 764,
+        "responseStart": 97
+      },
+      "lcp": 908,
+      "cls": 0,
+      "longTasks": 3,
+      "longTaskMs": 248,
+      "resources": 16,
+      "totalBytes": 112819,
+      "scriptBytes": 33588,
+      "imageBytes": 0,
+      "images": {
+        "visible": 0,
+        "lazy": 0,
+        "withSrcset": 0,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 0,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 26355
+        },
+        {
+          "name": "Browse-B2wcOseq.js",
+          "bytes": 4204
+        },
+        {
+          "name": "MovieGrid-D6E0_WNT.js",
+          "bytes": 1313
+        },
+        {
+          "name": "SmartImage-BUcnfOXh.js",
+          "bytes": 982
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 734
+        }
+      ]
+    },
+    {
+      "mode": "mobile",
+      "route": "title",
+      "url": "http://127.0.0.1:4182/cinemax-movies/title/m-128",
+      "nodes": 516,
+      "timing": {
+        "domContentLoaded": 272,
+        "load": 283,
+        "responseStart": 68
+      },
+      "lcp": 1304,
+      "cls": 0,
+      "longTasks": 4,
+      "longTaskMs": 280,
+      "resources": 19,
+      "totalBytes": 178920,
+      "scriptBytes": 7828,
+      "imageBytes": 0,
+      "images": {
+        "visible": 19,
+        "lazy": 18,
+        "withSrcset": 7,
+        "withDimensions": 0,
+        "broken": 0,
+        "eagerAboveFold": 1,
+        "largest": []
+      },
+      "largestScripts": [
+        {
+          "name": "TitleDetails-Cqszo0s9.js",
+          "bytes": 7828
+        },
+        {
+          "name": "index-DfNDhMK7.js",
+          "bytes": 300
+        },
+        {
+          "name": "usePageMeta-DmxlvV0s.js",
+          "bytes": 300
+        },
+        {
+          "name": "SmartImage-BUcnfOXh.js",
+          "bytes": 300
+        },
+        {
+          "name": "MovieGrid-D6E0_WNT.js",
+          "bytes": 300
+        }
+      ]
+    }
+  ]
+}

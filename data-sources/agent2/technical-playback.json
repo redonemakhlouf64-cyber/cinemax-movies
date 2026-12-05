@@ -1,0 +1,219 @@
+{
+  "generatedAt": "2026-12-05T16:47:49.375Z",
+  "method": "FFprobe against the actual URL plus Chromium loadedmetadata/canplay/play test; HTTP HEAD/Range for content type and range support.",
+  "measurements": [
+    {
+      "source_asset_identifier": "big_buck_bunny_1080p_stereo.ia.mp4",
+      "title_id": "m-10378",
+      "url": "https://archive.org/download/big_buck_bunny_1080p_stereo/big_buck_bunny_1080p_stereo.ia.mp4",
+      "measured_width": 1920,
+      "measured_height": 1080,
+      "duration_seconds": 596.458333,
+      "audio_tracks": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "channelLayout": "stereo",
+          "verified": true
+        }
+      ],
+      "playback_test_status": "NEEDS_HUMAN_REVIEW",
+      "ffprobe": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "frameRate": 24,
+        "bitRate": 4330442
+      },
+      "browser": {
+        "played": true,
+        "width": 1920,
+        "height": 1080,
+        "duration": 596.458333,
+        "error": null,
+        "readyState": 3
+      },
+      "http": {
+        "status": 206,
+        "contentType": "video/mp4",
+        "acceptRanges": "bytes",
+        "cors": "*"
+      },
+      "note": "Native 1080p, AAC stereo, Chromium playback confirmed. Not imported."
+    },
+    {
+      "source_asset_identifier": "bbb_sunflower_2160p_60fps_normal.ia.mp4",
+      "title_id": "m-10378",
+      "url": "https://archive.org/download/bbb_sunflower_2160p_60fps_normal/bbb_sunflower_2160p_60fps_normal.ia.mp4",
+      "measured_width": 3840,
+      "measured_height": 2160,
+      "duration_seconds": 634.566333,
+      "audio_tracks": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "channelLayout": "stereo",
+          "verified": true
+        }
+      ],
+      "playback_test_status": "NEEDS_HUMAN_REVIEW",
+      "ffprobe": {
+        "codec": "h264",
+        "width": 3840,
+        "height": 2160,
+        "frameRate": 60,
+        "bitRate": 8002648
+      },
+      "browser": {
+        "played": true,
+        "width": 3840,
+        "height": 2160,
+        "duration": 634.566333,
+        "error": null,
+        "readyState": 3
+      },
+      "http": {
+        "status": 206,
+        "contentType": "video/mp4",
+        "acceptRanges": "bytes",
+        "cors": "*"
+      },
+      "note": "Native 2160p, AAC stereo, Chromium playback confirmed. Not imported."
+    },
+    {
+      "source_asset_identifier": "Sintel.2010.1080p.mkv",
+      "title_id": "m-45745",
+      "url": "https://download.blender.org/demo/movies/Sintel.2010.1080p.mkv",
+      "measured_width": 1920,
+      "measured_height": 818,
+      "duration_seconds": 888.032,
+      "audio_tracks": [
+        {
+          "codec": "ac3",
+          "channels": 6,
+          "channelLayout": "5.1(side)",
+          "verified": true
+        }
+      ],
+      "playback_test_status": "AUTHORIZED_SOURCE_NEEDS_TECHNICAL_TEST",
+      "ffprobe": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 818,
+        "frameRate": 24,
+        "bitRate": 10562035
+      },
+      "browser": {
+        "played": true,
+        "width": 1920,
+        "height": 818,
+        "duration": 888.032,
+        "error": null,
+        "readyState": 3
+      },
+      "http": {
+        "status": 206,
+        "contentType": "application/octet-stream",
+        "acceptRanges": "bytes",
+        "cors": null
+      },
+      "note": "Video plays in Chromium, but the only audio is AC-3 5.1, which Chromium does not decode. A remux with AAC/Opus is required before importing as a complete movie."
+    },
+    {
+      "source_asset_identifier": "tears_of_steel_1080p.mp4",
+      "title_id": "m-133701",
+      "url": "https://archive.org/download/Tears-of-Steel/tears_of_steel_1080p.mp4",
+      "measured_width": 864,
+      "measured_height": 360,
+      "duration_seconds": 734.121451,
+      "audio_tracks": [],
+      "playback_test_status": "BROKEN_SOURCE",
+      "ffprobe": {
+        "codec": "h264",
+        "width": 864,
+        "height": 360,
+        "frameRate": 24,
+        "bitRate": 696942
+      },
+      "browser": {
+        "played": false,
+        "width": 0,
+        "height": 0,
+        "duration": null,
+        "error": 4,
+        "readyState": 0
+      },
+      "http": {
+        "status": 206,
+        "contentType": "video/mp4",
+        "acceptRanges": "bytes",
+        "cors": "*"
+      },
+      "note": "Not HD despite the filename; browser playback failed in this test. Not imported."
+    },
+    {
+      "source_asset_identifier": "Sintel.2010.1080p.mp4 (satplus-sintel)",
+      "title_id": "m-45745",
+      "url": "https://archive.org/download/satplus-sintel/Sintel.2010.1080p.mp4",
+      "measured_width": 1126,
+      "measured_height": 480,
+      "duration_seconds": 888.032,
+      "audio_tracks": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "channelLayout": "stereo",
+          "verified": true
+        }
+      ],
+      "playback_test_status": "INTERNAL_HOSTING_AUTHORIZED_NOT_IMPORTED",
+      "ffprobe": {
+        "codec": "h264",
+        "width": 1126,
+        "height": 480,
+        "frameRate": 24,
+        "bitRate": 681102
+      },
+      "browser": null,
+      "http": {
+        "status": null,
+        "contentType": null,
+        "acceptRanges": null,
+        "cors": null
+      },
+      "note": "Accessible and correctly licensed, but not an HD rendition despite its name. Browser playback was not separately retested; not imported."
+    }
+  ],
+  "existingMeasurements": [
+    {
+      "title_id": "m-45745",
+      "width": 564,
+      "height": 240,
+      "codec": "h264",
+      "frameRate": 24,
+      "bitRate": 504179,
+      "durationSeconds": 888.064,
+      "note": "FFprobe 2026-12-05. The catalogue label is “standard”; the measured frame is SD."
+    },
+    {
+      "title_id": "m-15856",
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "frameRate": 29.97,
+      "bitRate": 1437488,
+      "durationSeconds": 4483.21655,
+      "note": "FFprobe 2026-12-05. The catalogue label is “high”; the measured frame is SD."
+    },
+    {
+      "title_id": "m-20246",
+      "width": 640,
+      "height": 480,
+      "codec": "h264",
+      "frameRate": null,
+      "bitRate": null,
+      "durationSeconds": null,
+      "note": "Measured 640x480 during the earlier audit. The 2026-12-05 retry timed out; no new inference was made."
+    }
+  ]
+}

@@ -15,6 +15,11 @@
     "data:validate": "node scripts/validate-data.mjs",
     "data:all": "npm run data:fetch && npm run data:anime && npm run data:import && npm run data:validate",
     "test:site": "node scripts/validate-site.mjs",
+    "test:units": "node --experimental-strip-types --import ./scripts/test/register.mjs --test scripts/test/streaming.test.mjs scripts/test/playback.test.mjs",
+    "audit:a11y": "node scripts/audit-accessibility.mjs",
+    "audit:a11y:strict": "node scripts/audit-accessibility.mjs --strict",
+    "audit:perf": "node scripts/audit-performance.mjs",
+    "quality": "npm run typecheck && npm run lint && npm run test:units",
     "test:policy": "node scripts/test-content-policy.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "audit:reference": "node scripts/reference-audit.mjs"

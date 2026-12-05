@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-05T16:47:49.375Z",
+  "generator": "scripts/agent2-audit.mjs",
+  "policy": "Only INTERNAL_PLAYBACK_VERIFIED records may be presented as playable. No resolution is inferred from a filename or label.",
+  "existingCatalogue": {
+    "titleEntries": 26,
+    "sources": 26,
+    "statuses": {
+      "INTERNAL_PLAYBACK_VERIFIED": 26
+    }
+  },
+  "newCandidates": 5,
+  "statusCounts": {
+    "INTERNAL_PLAYBACK_VERIFIED": 26,
+    "NEEDS_HUMAN_REVIEW": 2,
+    "AUTHORIZED_SOURCE_NEEDS_TECHNICAL_TEST": 1,
+    "BROKEN_SOURCE": 1,
+    "INTERNAL_HOSTING_AUTHORIZED_NOT_IMPORTED": 1
+  },
+  "candidateBrowserVideoPlayed": 3,
+  "candidateBrowserFullyPlayable": 2,
+  "candidateNative1080pOrHigher": 3,
+  "audioUnsupportedCandidates": 1,
+  "importedNew": 0,
+  "inAppPlayable": 26,
+  "caveat": "Two new Big Buck Bunny renditions are technically native 1080p/2160p and browser-playable, but the Internet Archive mirror has no item-level licence metadata. They remain out of the catalogue pending provenance review. Sintel 1080p has AC-3 audio that Chromium cannot decode. No authorised, clean, directly streamable 1440p source was found."
+}

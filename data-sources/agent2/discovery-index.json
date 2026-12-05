@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-05T16:27:06.072Z",
+  "generator": "scripts/agent2-discover.mjs",
+  "source": {
+    "file": ".data-cache/tmdb_full.csv",
+    "provider": "TMDB snapshot via cinemax-movies-data",
+    "license": "TMDB API Terms of Use",
+    "note": "Discovery metadata only. No video asset or playback permission is inferred."
+  },
+  "scanned": 1142342,
+  "animationRows": 57457,
+  "duplicateRows": 7763,
+  "candidatesBeforeLimit": 45863,
+  "selected": 30000,
+  "limit": 30000,
+  "shardSize": 1000,
+  "shardCount": 30,
+  "categories": {
+    "animation": 30000,
+    "short": 21589,
+    "anime": 3093,
+    "family": 3746,
+    "fantasy": 2097,
+    "adventure": 1773,
+    "science-fiction": 1506,
+    "classic-cartoon": 6125,
+    "documentary": 1036
+  },
+  "playbackStatusCounts": {
+    "NO_SOURCE_FOUND": 30000
+  },
+  "existingCatalogue": 87227,
+  "existingTitleYears": 86787,
+  "existingImdbIds": 84990,
+  "shards": [
+    {
+      "file": "shard-000.json",
+      "count": 1000,
+      "first_title_id": "m-836466",
+      "last_title_id": "m-204677"
+    },
+    {
+      "file": "shard-001.json",
+      "count": 1000,
+      "first_title_id": "m-206590",
+      "last_title_id": "m-318671"
+    },
+    {
+      "file": "shard-002.json",
+      "count": 1000,
+      "first_title_id": "m-346903",
+      "last_title_id": "m-319125"
+    },
+    {
+      "file": "shard-003.json",
+      "count": 1000,
+      "first_title_id": "m-319196",
+      "last_title_id": "m-243165"
+    },
+    {
+      "file": "shard-004.json",
+      "count": 1000,
+      "first_title_id": "m-243418",
+      "last_title_id": "m-757018"
+    },
+    {
+      "file": "shard-005.json",
+      "count": 1000,
+      "first_title_id": "m-468656",
+      "last_title_id": "m-83432"
+    },
+    {
+      "file": "shard-006.json",
+      "count": 1000,
+      "first_title_id": "m-843252",
+      "last_title_id": "m-317135"
+    },
+    {
+      "file": "shard-007.json",
+      "count": 1000,
+      "first_title_id": "m-363113",
+      "last_title_id": "m-500483"
+    },
+    {
+      "file": "shard-008.json",
+      "count": 1000,
+      "first_title_id": "m-50175",
+      "last_title_id": "m-445204"
+    },
+    {
+      "file": "shard-009.json",
+      "count": 1000,
+      "first_title_id": "m-154109",
+      "last_title_id": "m-1099651"
+    },
+    {
+      "file": "shard-010.json",
+      "count": 1000,
+      "first_title_id": "m-235969",
+      "last_title_id": "m-1091671"
+    },
+    {
+      "file": "shard-011.json",
+      "count": 1000,
+      "first_title_id": "m-1092248",
+      "last_title_id": "m-373085"
+    },
+    {
+      "file": "shard-012.json",
+      "count": 1000,
+      "first_title_id": "m-373088",
+      "last_title_id": "m-547434"
+    },
+    {
+      "file": "shard-013.json",
+      "count": 1000,
+      "first_title_id": "m-547468",
+      "last_title_id": "m-782038"
+    },
+    {
+      "file": "shard-014.json",
+      "count": 1000,
+      "first_title_id": "m-782186",
+      "last_title_id": "m-1182900"
+    },
+    {
+      "file": "shard-015.json",
+      "count": 1000,
+      "first_title_id": "m-383331",
+      "last_title_id": "m-1397503"
+    },
+    {
+      "file": "shard-016.json",
+      "count": 1000,
+      "first_title_id": "m-145955",
+      "last_title_id": "m-253868"
+    },
+    {
+      "file": "shard-017.json",
+      "count": 1000,
+      "first_title_id": "m-1118481",
+      "last_title_id": "m-609707"
+    },
+    {
+      "file": "shard-018.json",
+      "count": 1000,
+      "first_title_id": "m-669450",
+      "last_title_id": "m-206230"
+    },
+    {
+      "file": "shard-019.json",
+      "count": 1000,
+      "first_title_id": "m-223445",
+      "last_title_id": "m-374510"
+    },
+    {
+      "file": "shard-020.json",
+      "count": 1000,
+      "first_title_id": "m-481398",
+      "last_title_id": "m-1030397"
+    },
+    {
+      "file": "shard-021.json",
+      "count": 1000,
+      "first_title_id": "m-1030420",
+      "last_title_id": "m-1057327"
+    },
+    {
+      "file": "shard-022.json",
+      "count": 1000,
+      "first_title_id": "m-1057331",
+      "last_title_id": "m-1097567"
+    },
+    {
+      "file": "shard-023.json",
+      "count": 1000,
+      "first_title_id": "m-1097570",
+      "last_title_id": "m-1136659"
+    },
+    {
+      "file": "shard-024.json",
+      "count": 1000,
+      "first_title_id": "m-1136675",
+      "last_title_id": "m-1174192"
+    },
+    {
+      "file": "shard-025.json",
+      "count": 1000,
+      "first_title_id": "m-1174372",
+      "last_title_id": "m-1257834"
+    },
+    {
+      "file": "shard-026.json",
+      "count": 1000,
+      "first_title_id": "m-1258193",
+      "last_title_id": "m-144984"
+    },
+    {
+      "file": "shard-027.json",
+      "count": 1000,
+      "first_title_id": "m-145802",
+      "last_title_id": "m-280673"
+    },
+    {
+      "file": "shard-028.json",
+      "count": 1000,
+      "first_title_id": "m-280719",
+      "last_title_id": "m-351318"
+    },
+    {
+      "file": "shard-029.json",
+      "count": 1000,
+      "first_title_id": "m-351320",
+      "last_title_id": "m-400398"
+    }
+  ]
+}

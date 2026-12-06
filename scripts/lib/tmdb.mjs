@@ -1,5 +1,11 @@
 const DEFAULT_BASE_URL = 'https://api.themoviedb.org/3'
 
+function positiveId(value) {
+  const id = Number(value)
+  if (!Number.isSafeInteger(id) || id <= 0) throw new Error('TMDB id must be a positive integer.')
+  return id
+}
+
 export class TmdbApiError extends Error {
   constructor(status, endpoint) {
     super(`TMDB request failed (${status}) for ${endpoint}`)
@@ -69,6 +75,14 @@ export function createTmdbClient({ readAccessToken, apiKey, baseUrl, language = 
   return {
     request,
     configuration: () => request('/configuration'),
+    videos: (mediaType, id, options = {}) => {
+      if (mediaType !== 'movie' && mediaType !== 'tv') throw new Error('TMDB videos media type must be movie or tv.')
+      return request(`/${mediaType}/${positiveId(id)}/videos`, options)
+    },
+    watchProviders: (mediaType, id, options = {}) => {
+      if (mediaType !== 'movie' && mediaType !== 'tv') throw new Error('TMDB watch-provider media type must be movie or tv.')
+      return request(`/${mediaType}/${positiveId(id)}/watch/providers`, options)
+    },
     movie: (id, { appendToResponse = ['credits', 'videos', 'external_ids', 'release_dates', 'alternative_titles'], ...rest } = {}) =>
       request(`/movie/${id}`, { ...rest, params: { ...rest.params, append_to_response: appendToResponse.join(',') } }),
     tv: (id, { appendToResponse = ['credits', 'videos', 'external_ids', 'alternative_titles'], ...rest } = {}) =>
@@ -97,4 +111,103 @@ export function createTmdbClient({ readAccessToken, apiKey, baseUrl, language = 
         params: { ...options.params, append_to_response: 'combined_credits,external_ids' },
       }),
   }
+}
+
+const YOUTUBE_KEY = /^[A-Za-z0-9_-]{11}$/
+const WATCH_HOSTS = new Set(['www.themoviedb.org', 'themoviedb.org', 'www.justwatch.com', 'justwatch.com'])
+
+export function isYouTubeKey(value) {
+  return typeof value === 'string' && YOUTUBE_KEY.test(value)
+}
+
+export function youtubeTrailerUrl(key) {
+  return isYouTubeKey(key) ? `https://www.youtube.com/watch?v=${key}` : null
+}
+
+/** Returns a safe TMDB/JustWatch watch page, or null. Never invents a deep link. */
+export function safeWatchLink(value) {
+  if (typeof value !== 'string') return null
+  try {
+    const url = new URL(value)
+    if (url.protocol !== 'https:') return null
+    if (!WATCH_HOSTS.has(url.hostname.toLowerCase())) return null
+    return url.toString()
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Selects an official YouTube trailer from TMDB's /videos response. A teaser,
+ * clip, featurette or non-official upload is not substituted for a trailer.
+ */
+export function pickOfficialTrailer(videos, preferredLanguage = 'en') {
+  const list = Array.isArray(videos) ? videos : []
+  const candidates = list.filter((video) =>
+    video &&
+    String(video.site ?? '').toLowerCase() === 'youtube' &&
+    String(video.type ?? '').toLowerCase() === 'trailer' &&
+    video.official === true &&
+    isYouTubeKey(video.key),
+  )
+  if (!candidates.length) return null
+  const preferred = candidates.find((video) => String(video.iso_639_1 ?? '').toLowerCase() === preferredLanguage.toLowerCase())
+  const chosen = preferred ?? candidates[0]
+  return {
+    key: chosen.key,
+    name: typeof chosen.name === 'string' && chosen.name.trim() ? chosen.name.trim() : 'Official trailer',
+    language: typeof chosen.iso_639_1 === 'string' ? chosen.iso_639_1 : undefined,
+  }
+}
+
+function providerList(value) {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((provider) => {
+      if (!provider || !Number.isSafeInteger(provider.provider_id) || provider.provider_id <= 0) return null
+      const name = typeof provider.provider_name === 'string' ? provider.provider_name.trim() : ''
+      if (!name) return null
+      const logoPath = typeof provider.logo_path === 'string' && /^\/[A-Za-z0-9._/-]+\.(?:jpg|jpeg|png|webp)$/i.test(provider.logo_path)
+        ? provider.logo_path
+        : undefined
+      return {
+        id: provider.provider_id,
+        name,
+        ...(logoPath ? { logoPath } : {}),
+      }
+    })
+    .filter(Boolean)
+}
+
+/**
+ * Normalises TMDB /watch/providers results for the requested ISO-3166-1
+ * regions. Provider names are real TMDB values; nothing is added when TMDB
+ * returns no availability for a region.
+ */
+export function normalizeWatchProviders(payload, regions) {
+  const results = payload?.results
+  if (!results || typeof results !== 'object') return {}
+  const wanted = Array.isArray(regions) && regions.length ? regions : Object.keys(results)
+  const watch = {}
+  for (const region of wanted) {
+    const code = String(region ?? '').toUpperCase()
+    if (!/^[A-Z]{2}$/.test(code)) continue
+    const entry = results[code]
+    if (!entry || typeof entry !== 'object') continue
+    const groups = {
+      flatrate: providerList(entry.flatrate),
+      free: providerList(entry.free),
+      ads: providerList(entry.ads),
+      rent: providerList(entry.rent),
+      buy: providerList(entry.buy),
+    }
+    const link = safeWatchLink(entry.link)
+    const hasProviders = Object.values(groups).some((list) => list.length > 0)
+    if (!link && !hasProviders) continue
+    watch[code] = {
+      ...(link ? { link } : {}),
+      ...Object.fromEntries(Object.entries(groups).filter(([, list]) => list.length > 0)),
+    }
+  }
+  return watch
 }

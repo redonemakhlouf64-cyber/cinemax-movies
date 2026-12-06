@@ -9,6 +9,7 @@ import {
   Heart,
   Check,
   Clock,
+  ExternalLink,
   Film,
   Globe2,
   Layers,
@@ -29,6 +30,7 @@ import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
 import { resolveTitleTmdbId, isExternalPlaybackEligible } from '../services/providers/tmdb/id-map'
+import { loadTitleExtras, providerLogoUrl } from '../services/providers/title-extras'
 import { formatDate, formatNumber, formatRating, genreLabel, languageName } from '../i18n'
 import { SmartImage } from '../components/ui/SmartImage'
 import { TitleCard } from '../components/title/TitleCard'
@@ -36,6 +38,18 @@ import { MovieGrid } from '../components/title/MovieGrid'
 import { RatingWidget } from '../components/title/RatingWidget'
 import { SignInModal } from '../components/auth/SignInModal'
 import styles from './TitleDetails.module.css'
+
+const REGION_LABELS: Record<string, { en: string; ar: string }> = {
+  US: { en: 'United States', ar: 'الولايات المتحدة' },
+  GB: { en: 'United Kingdom', ar: 'المملكة المتحدة' },
+  EG: { en: 'Egypt', ar: 'مصر' },
+  SA: { en: 'Saudi Arabia', ar: 'السعودية' },
+  AE: { en: 'United Arab Emirates', ar: 'الإمارات' },
+}
+
+function regionLabel(code: string, lang: 'en' | 'ar'): string {
+  return REGION_LABELS[code]?.[lang] ?? code
+}
 
 export default function TitleDetails() {
   const { id = '' } = useParams()
@@ -52,6 +66,10 @@ export default function TitleDetails() {
   )
   const resolved = useMemo(() => (item ? resolve(item.id) : null), [item, resolve])
   const nexStream = useNexStream()
+  const { data: extras } = useAsync(
+    () => (item ? loadTitleExtras(item) : Promise.resolve(null)),
+    [item?.id, item?.type],
+  )
   const [season, setSeason] = useState(1)
   const [episodeQuery, setEpisodeQuery] = useState('')
   const [copied, setCopied] = useState(false)
@@ -198,6 +216,9 @@ export default function TitleDetails() {
       ? `${Math.floor(item.runtime / 60)} ${t('common.hours')} ${item.runtime % 60} ${t('common.min')}`
       : `${item.runtime} ${t('details.minutes')}`
     : ''
+  const trailer = extras?.trailer ?? null
+  const watch = extras?.watch ?? null
+  const watchRegion = watch ? regionLabel(watch.region, lang) : ''
 
   return (
     <div className={`page ${styles.page}`}>
@@ -313,6 +334,19 @@ export default function TitleDetails() {
                       {t('player.notAvailable')}
                     </span>
                   )}
+                  {trailer ? (
+                    <a
+                      href={trailer.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="btn btn--quiet"
+                      data-testid="watch-trailer"
+                      title={trailer.source === 'TMDB' ? t('details.trailerViaTmdb') : t('details.trailerViaAniList')}
+                    >
+                      <Play size={14} aria-hidden="true" />
+                      {t('details.trailer')}
+                    </a>
+                  ) : null}
                   <button
                     type="button"
                     className={`btn ${has(item.id) ? 'btn--gold' : 'btn--quiet'}`}
@@ -572,6 +606,36 @@ export default function TitleDetails() {
               </>
             )}
           </div>
+          {watch ? (
+            <div className={`${styles.infoCard} ${styles.watchCard}`} data-testid="watch-providers">
+              <h2 className={styles.infoTitle}>{t('details.whereToWatch')}</h2>
+              <p className={styles.watchRegion}>{watchRegion}</p>
+              <div className={styles.watchGroups}>
+                {watch.groups.map((group) => (
+                  <div key={group.key} className={styles.watchGroup}>
+                    <span className={styles.watchGroupLabel}>{t(`details.watch.${group.key}`)}</span>
+                    <div className={styles.providerChips}>
+                      {group.providers.map((provider) => {
+                        const logo = providerLogoUrl(provider.logoPath)
+                        return (
+                          <span key={provider.id} className={styles.providerChip} title={provider.name}>
+                            {logo ? <img src={logo} alt="" width={20} height={20} loading="lazy" /> : null}
+                            <span>{provider.name}</span>
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {watch.link ? (
+                <a href={watch.link} target="_blank" rel="noreferrer noopener" className={styles.watchLink}>
+                  {t('details.availabilityOnTmdb')} <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              ) : null}
+              <p className={styles.watchAttribution}>{t('details.availabilityAttribution')}</p>
+            </div>
+          ) : null}
           <div className={styles.infoCard}>
             <h2 className={styles.infoTitle}>{t('details.details')}</h2>
             <dl className={styles.infoList}>

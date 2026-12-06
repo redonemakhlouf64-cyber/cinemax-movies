@@ -1,0 +1,16 @@
+[
+  {
+    "titleId": "m-597",
+    "label": "Titanic (1997)",
+    "mediaType": "movie",
+    "tmdbId": 597
+  },
+  {
+    "titleId": "t-82",
+    "label": "Game of Thrones — S1 E1",
+    "mediaType": "tv",
+    "tmdbId": 1399,
+    "season": 1,
+    "episode": 1
+  }
+]

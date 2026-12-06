@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T11:14:47.889Z",
+  "provider": "nexstream-codespecter",
+  "configured": false,
+  "browserVerified": false,
+  "records": [],
+  "note": "NEXSTREAM_API_KEY was not present. No URL was generated and no playback claim was made."
+}

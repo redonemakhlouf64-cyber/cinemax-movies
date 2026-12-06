@@ -36,6 +36,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Provider unit tests
+        run: npm run test:providers:unit
+
       # Data gates run before anything is published. A push that carries a
       # broken catalogue, duplicate ids, or a REVIEW/REJECTED record must not
       # reach Pages even if the author forgot to run these locally.
@@ -59,6 +62,8 @@ jobs:
         env:
           BASE_PATH: /cinemax-movies/
           SITE_URL: https://redonemakhlouf64-cyber.github.io
+          NEXSTREAM_API_KEY: ${{ secrets.NEXSTREAM_API_KEY }}
+          NEXSTREAM_BASE_URL: ${{ vars.NEXSTREAM_BASE_URL }}
         run: npm run build
 
       - name: Configure Pages

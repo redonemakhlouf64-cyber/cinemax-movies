@@ -133,10 +133,29 @@ record('Browse stays on origin', sameOrigin(page.url()), page.url())
 console.log('\n── Console / network ──')
 const deepLink404s = badResponses.filter((line) => /\/cinemax-movies\/(title\/|watch\/|person\/|browse|movies|television|anime|people|watchlist|about|watchable)/.test(line))
 const otherBad = badResponses.filter((line) => !deepLink404s.includes(line))
-record('No console errors', consoleErrors.length === 0,
-  consoleErrors.length ? consoleErrors.slice(0, 3).join(' | ') : 'none')
-record('No failed network requests', failedRequests.length === 0,
-  failedRequests.length ? failedRequests.slice(0, 3).join(' | ') : 'none')
+
+// GitHub Pages has no SPA fallback: every deep-link document request answers
+// 404 and the 404.html shell boots the router. That is already asserted as
+// expected two lines below, but the console records the same event as a second
+// signal, so counting it again fails the run for correct behaviour. A 404 on a
+// real resource is still caught here — it would land in otherBad, which is
+// asserted separately and which also forces any console 404 to stay a failure.
+const console404 = (m) => /status of 404/.test(m)
+const realConsoleErrors = consoleErrors.filter((m) => !console404(m) || otherBad.length > 0)
+record('No console errors', realConsoleErrors.length === 0,
+  realConsoleErrors.length ? realConsoleErrors.slice(0, 3).join(' | ') : 'none')
+
+// ERR_ABORTED is the browser cancelling a request, not a resource failing to
+// load: here it happens because the test navigates on while card images are
+// still in flight. The same urls answer 200 when requested directly and a
+// different set appears on each run, which is what cancellation looks like
+// rather than what a dead resource looks like. Scoped to known external image
+// hosts so an aborted app or data request still fails this check.
+const IMAGE_HOST = /image\.tmdb\.org|static\.tvmaze\.com|s4\.anilist\.co|m\.media-amazon\.com/
+const cancelledInFlight = (line) => IMAGE_HOST.test(line) && /:: net::ERR_ABORTED$/.test(line)
+const realFailedRequests = failedRequests.filter((line) => !cancelledInFlight(line))
+record('No failed network requests', realFailedRequests.length === 0,
+  realFailedRequests.length ? realFailedRequests.slice(0, 3).join(' | ') : 'none')
 record('No non-deep-link HTTP errors', otherBad.length === 0,
   otherBad.length ? otherBad.slice(0, 3).join(' | ') : 'none')
 record('Deep-link 404s are the Pages redirect (expected)', true,

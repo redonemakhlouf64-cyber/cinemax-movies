@@ -92,6 +92,10 @@ public/data/
   search/index.json               search shard manifest
   search/<key>.json               title search shards by title word/year initial
   moderation/summary.json
+  providers/
+    anilist-trailers.json    AniList YouTube trailer ids, keyless and attributed
+    tmdb-ids.json            verified TMDB ids for external playback
+    tmdb-enrichment.json     optional TMDB official trailers and JustWatch-backed availability
 ```
 
 Packs use FNV-1a `hash(id) % 512`; the client uses the same constant.
@@ -110,5 +114,6 @@ Search shards include every significant word of titles/original titles and relea
 - Coverage is uneven across years and regions because the snapshots are static.
 - “Upcoming & new” reflects the newest records in the snapshot, not a live release calendar.
 - Some records lack backdrops, portraits or cast images; the UI falls back or omits them.
-- No verified trailers are present in the sources, so no trailer is shown.
+- Trailer coverage is partial: AniList supplies trailer ids for many anime; TMDB official trailers and regional availability appear only after the credentialed enrichment job runs.
+- The TMDB watch-provider card is regional and powered by JustWatch; it is an availability signal, not proof of a licence or a playable stream.
 - The data is for non-commercial demonstration use; review upstream terms before commercial deployment.

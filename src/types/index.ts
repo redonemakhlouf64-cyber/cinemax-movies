@@ -35,6 +35,8 @@ export interface TitleSummary {
   episodes?: number
   animeFormat?: string
   safety?: SafetyStatus
+  moderationStatus?: SafetyStatus
+  imdbId?: string
   country?: string
 }
 

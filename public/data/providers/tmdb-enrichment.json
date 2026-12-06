@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T12:43:03.564Z",
+  "method": "Not run: no TMDB credential was available. This file only describes the supported shape and contains no invented availability.",
+  "regions": [
+    "US",
+    "GB",
+    "EG",
+    "SA",
+    "AE"
+  ],
+  "attribution": {
+    "tmdb": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+    "justwatch": "Streaming availability data is powered by JustWatch and supplied through TMDB."
+  },
+  "titles": {}
+}

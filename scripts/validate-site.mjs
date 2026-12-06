@@ -315,10 +315,20 @@ try {
   check('Episode search filters the selected season', (await page.getByTestId('episode-row').count()) === 1, `${await page.getByTestId('episode-row').count()} row(s)`)
   await capture(page, { path: path.join(screenshots, 'series-episodes-desktop.png') })
 
-  // A title without a verified source must not render WATCH NOW.
+  // A title without an internal verified source must never claim internal
+  // playback. It may show a clearly separate external-provider action when the
+  // build has a provider key, or an honest unavailable state when it does not.
   await page.goto(`${origin}${base}title/m-603`, { waitUntil: 'domcontentloaded' })
-  await settle(page, 1200)
-  check('Unverified title shows no watch button', (await page.getByTestId('watch-now').count()) === 0 && (await page.getByTestId('playback-unavailable').count()) === 1)
+  await page.waitForSelector('[data-testid="external-watch-now"], [data-testid="playback-unavailable"]', { timeout: 20_000 })
+  await settle(page, 300)
+  const internalWatch = await page.getByTestId('watch-now').count()
+  const externalWatch = await page.getByTestId('external-watch-now').count()
+  const unavailable = await page.getByTestId('playback-unavailable').count()
+  check(
+    'Unverified title never claims internal playback',
+    internalWatch === 0 && (externalWatch === 1 || unavailable === 1),
+    `internal=${internalWatch} external=${externalWatch} unavailable=${unavailable}`,
+  )
   await page.goto(site, { waitUntil: 'domcontentloaded' })
   await waitForHero(page)
   await settle(page, 800)

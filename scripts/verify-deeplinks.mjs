@@ -3,6 +3,8 @@
 // Deliberately does NOT treat HTTP 200 as success — it asserts the React route
 // actually restored and rendered the expected content.
 import { launchBrowser } from './lib/browser.mjs'
+import { writeFile } from 'node:fs/promises'
+import path from 'node:path'
 
 const SITE = 'https://redonemakhlouf64-cyber.github.io/cinemax-movies/'
 const results = []
@@ -162,6 +164,45 @@ record('Deep-link 404s are the Pages redirect (expected)', true,
   `${deepLink404s.length} deep-link 404 response(s), redirect recovered each time`)
 
 const passed = results.filter((r) => r.passed).length
+
+// Persist the evidence alongside the other verification reports, so the result
+// survives the terminal and can be diffed between runs.
+const reports = path.resolve('reports')
+const summary = {
+  site: SITE,
+  generatedAt: new Date().toISOString(),
+  checks: results.length,
+  passed,
+  failed: results.length - passed,
+  results
+}
+const lines = [
+  '# Deep-link production verification',
+  '',
+  `- Site: ${SITE}`,
+  `- Generated: ${summary.generatedAt}`,
+  `- Result: **${passed}/${results.length} checks passed**`,
+  '',
+  'Asserts the React route actually restored and rendered the expected',
+  'content — a plain HTTP 200 is not treated as success.',
+  '',
+  '| Status | Check | Detail |',
+  '| --- | --- | --- |',
+  ...results.map((entry) => `| ${entry.passed ? 'PASS' : 'FAIL'} | ${entry.name} | ${(entry.detail || '').replace(/\|/g, '\\|')} |`),
+  '',
+  '## Console errors seen (after filtering expected Pages 404s)',
+  '',
+  realConsoleErrors.length ? realConsoleErrors.slice(0, 10).map((entry) => `- ${entry}`).join('\n') : '- None.',
+  '',
+  '## Failed requests seen (after filtering in-flight cancellations)',
+  '',
+  realFailedRequests.length ? realFailedRequests.slice(0, 10).map((entry) => `- ${entry}`).join('\n') : '- None.',
+  '',
+]
+await writeFile(path.join(reports, 'deep-link-verification.md'), `${lines.join('\n')}\n`)
+await writeFile(path.join(reports, 'deep-link-verification.json'), `${JSON.stringify(summary, null, 2)}\n`)
+
 console.log(`\n${passed}/${results.length} checks passed`)
+console.log('Reports: reports/deep-link-verification.md, reports/deep-link-verification.json')
 await browser.close()
 process.exit(passed === results.length ? 0 : 1)

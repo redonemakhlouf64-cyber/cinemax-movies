@@ -1,0 +1,134 @@
+{
+  "site": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/",
+  "generatedAt": "2026-12-06T09:48:32.130Z",
+  "checks": 25,
+  "passed": 25,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Title deep link restores React route",
+      "passed": true,
+      "detail": "h1=\"Sintel\""
+    },
+    {
+      "name": "Title deep link stays on CINEMAX origin",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-45745"
+    },
+    {
+      "name": "Title deep link exposes watch route",
+      "passed": true,
+      "detail": "/cinemax-movies/watch/m-45745"
+    },
+    {
+      "name": "Refresh of title URL re-renders the title",
+      "passed": true,
+      "detail": "h1=\"Sintel\""
+    },
+    {
+      "name": "Refresh stays on CINEMAX origin",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-45745"
+    },
+    {
+      "name": "Series deep link restores React route",
+      "passed": true,
+      "detail": "h1=\"Stalker\""
+    },
+    {
+      "name": "Series renders episode rows",
+      "passed": true,
+      "detail": "20 rows"
+    },
+    {
+      "name": "Series stays on CINEMAX origin",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/t-86"
+    },
+    {
+      "name": "Refresh of series URL keeps episodes",
+      "passed": true,
+      "detail": "20 rows, h1=\"Stalker\""
+    },
+    {
+      "name": "Back navigation restores previous route",
+      "passed": true,
+      "detail": "url=https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-45745 h1=\"Sintel\""
+    },
+    {
+      "name": "Back navigation stays on origin",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-45745"
+    },
+    {
+      "name": "Forward navigation restores next route",
+      "passed": true,
+      "detail": "url=https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/t-86 h1=\"Stalker\""
+    },
+    {
+      "name": "Forward navigation stays on origin",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/t-86"
+    },
+    {
+      "name": "Person page renders (no portrait)",
+      "passed": true,
+      "detail": "h1=\"Buster Keaton\""
+    },
+    {
+      "name": "Person page stays on origin (no portrait)",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/person/p-8635"
+    },
+    {
+      "name": "Person page renders (live portrait)",
+      "passed": true,
+      "detail": "h1=\"Famke Janssen\""
+    },
+    {
+      "name": "Person page stays on origin (live portrait)",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/person/p-10696"
+    },
+    {
+      "name": "No dead image requests on person pages",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "Browse watchable filter returns results",
+      "passed": true,
+      "detail": "48 cards after 4463ms"
+    },
+    {
+      "name": "Browse watchable filter shows verified titles",
+      "passed": true,
+      "detail": "24 badge(s)"
+    },
+    {
+      "name": "Browse stays on origin",
+      "passed": true,
+      "detail": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/browse?watchable=1"
+    },
+    {
+      "name": "No console errors",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "No failed network requests",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "No non-deep-link HTTP errors",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "Deep-link 404s are the Pages redirect (expected)",
+      "passed": true,
+      "detail": "9 deep-link 404 response(s), redirect recovered each time"
+    }
+  ]
+}

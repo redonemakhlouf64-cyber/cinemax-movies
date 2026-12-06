@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:23:37.601Z",
+  "generatedAt": "2026-12-06T09:28:13.925Z",
   "site": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/",
   "base": "/cinemax-movies/",
   "viewport": "1440x900 desktop / 390x844 mobile / 844x390 landscape",
@@ -17,7 +17,7 @@
     {
       "name": "Live hero heading present",
       "passed": true,
-      "detail": "Fast X"
+      "detail": "Talk to Me"
     },
     {
       "name": "Live homepage has 24+ sections",
@@ -35,14 +35,109 @@
       "detail": "622 images"
     },
     {
-      "name": "Live verification completed",
-      "passed": false,
-      "detail": "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+      "name": "Live watchable filter returns results",
+      "passed": true,
+      "detail": "48 title links after 1037ms"
+    },
+    {
+      "name": "Live watchable filter shows verified titles",
+      "passed": true,
+      "detail": "24 watchable badge(s)"
+    },
+    {
+      "name": "Live detail offers internal watch route",
+      "passed": true,
+      "detail": "/cinemax-movies/watch/m-45745"
+    },
+    {
+      "name": "Live detail shows the title",
+      "passed": true,
+      "detail": "Sintel"
+    },
+    {
+      "name": "Live player uses verified HTTPS media host",
+      "passed": true,
+      "detail": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"
+    },
+    {
+      "name": "Live verified source actually plays",
+      "passed": true,
+      "detail": "playing at 0.29s"
+    },
+    {
+      "name": "Live subtitle menu exposes verified languages",
+      "passed": true,
+      "detail": "16 choices"
+    },
+    {
+      "name": "Live Arabic subtitle renders with RTL direction",
+      "passed": true,
+      "detail": "هذا النصل يملك ماضى مظلم"
+    },
+    {
+      "name": "Live series exposes episode rows",
+      "passed": true,
+      "detail": "26 rows"
+    },
+    {
+      "name": "Live unplayable series states the boundary",
+      "passed": true,
+      "detail": "22 notice(s)"
+    },
+    {
+      "name": "Live mobile has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
+      "name": "Live mobile player has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
+      "name": "Live landscape player has no horizontal overflow",
+      "passed": true,
+      "detail": "0px overflow"
+    },
+    {
+      "name": "Live has no page exceptions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Live has no console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Live has no failed app/data requests",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Deep-link 404s are the Pages redirect",
+      "passed": true,
+      "detail": "4 expected redirect response(s)"
+    },
+    {
+      "name": "Live media request reached the verified host",
+      "passed": true,
+      "detail": "302 https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 | 206 https://dn601208.us.archive.org/0/items/Sintel/sintel-2048-stereo_512kb.mp4"
     }
   ],
-  "passed": 6,
-  "total": 7,
-  "consoleErrors": [],
+  "passed": 24,
+  "total": 24,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
   "pageErrors": [],
-  "failedRequests": []
+  "failedRequests": [
+    "404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/browse?watchable=1",
+    "404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-45745",
+    "404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/watch/m-45745",
+    "404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/t-86"
+  ]
 }

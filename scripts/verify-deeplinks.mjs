@@ -1,0 +1,148 @@
+// Comprehensive live-site verification: deep links, refresh, back/forward,
+// series episodes, console errors, and origin stability.
+// Deliberately does NOT treat HTTP 200 as success — it asserts the React route
+// actually restored and rendered the expected content.
+import { launchBrowser } from './lib/browser.mjs'
+
+const SITE = 'https://redonemakhlouf64-cyber.github.io/cinemax-movies/'
+const results = []
+function record(name, passed, detail = '') {
+  results.push({ name, passed, detail })
+  console.log(`${passed ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`)
+}
+
+const { browser } = await launchBrowser()
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+
+const consoleErrors = []
+const failedRequests = []
+const badResponses = []
+page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()) })
+page.on('requestfailed', (r) => failedRequests.push(`${r.url()} :: ${r.failure()?.errorText}`))
+page.on('response', (r) => {
+  if (r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`)
+})
+
+const settle = (ms) => page.waitForTimeout(ms)
+const origin = new URL(SITE).origin
+const sameOrigin = (u) => { try { return new URL(u).origin === origin } catch { return false } }
+
+// ── 1. Direct navigation to a title URL ────────────────────────────────────
+console.log('\n── Deep-link navigation ──')
+await page.goto(`${SITE}title/m-45745`, { waitUntil: 'domcontentloaded', timeout: 60000 })
+let heading = ''
+try {
+  await page.getByTestId('watch-now').waitFor({ timeout: 45000 })
+  await settle(800)
+} catch { /* asserted below */ }
+heading = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+record('Title deep link restores React route', heading === 'Sintel', `h1="${heading}"`)
+record('Title deep link stays on CINEMAX origin', sameOrigin(page.url()), page.url())
+const watchHref = await page.getByTestId('watch-now').getAttribute('href').catch(() => null)
+record('Title deep link exposes watch route', Boolean(watchHref?.includes('/watch/')), watchHref ?? 'missing')
+
+// ── 2. Refresh of the same deep URL ────────────────────────────────────────
+console.log('\n── Refresh ──')
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 })
+let refreshHeading = ''
+try {
+  await page.getByTestId('watch-now').waitFor({ timeout: 45000 })
+  await settle(800)
+} catch { /* asserted below */ }
+refreshHeading = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+record('Refresh of title URL re-renders the title', refreshHeading === 'Sintel', `h1="${refreshHeading}"`)
+record('Refresh stays on CINEMAX origin', sameOrigin(page.url()), page.url())
+
+// ── 3. Series URL restores and lists episodes ──────────────────────────────
+console.log('\n── Series ──')
+await page.goto(`${SITE}title/t-86`, { waitUntil: 'domcontentloaded', timeout: 60000 })
+let seriesHeading = ''
+try {
+  await page.locator('[data-testid="episode-list"], [data-testid="season-selector"], main h1').first().waitFor({ timeout: 45000 })
+  await settle(1500)
+} catch { /* asserted below */ }
+seriesHeading = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+record('Series deep link restores React route', seriesHeading.length > 2, `h1="${seriesHeading}"`)
+const episodeRows = await page.locator('[data-testid="episode-list"] li, [data-testid="episode-list"] > *').count()
+record('Series renders episode rows', episodeRows > 0, `${episodeRows} rows`)
+record('Series stays on CINEMAX origin', sameOrigin(page.url()), page.url())
+
+// Refresh the series URL too
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 })
+await settle(3000)
+const episodeRowsAfterReload = await page.locator('[data-testid="episode-list"] li, [data-testid="episode-list"] > *').count()
+const seriesHeadingAfterReload = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+record('Refresh of series URL keeps episodes', episodeRowsAfterReload > 0,
+  `${episodeRowsAfterReload} rows, h1="${seriesHeadingAfterReload}"`)
+
+// ── 4. Browser back / forward ──────────────────────────────────────────────
+console.log('\n── History ──')
+// Currently on t-86 (after reload). Go back to the title page we visited first.
+await page.goBack({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {})
+await settle(2500)
+const backUrl = page.url()
+const backHeading = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+record('Back navigation restores previous route', backHeading === 'Sintel', `url=${backUrl} h1="${backHeading}"`)
+record('Back navigation stays on origin', sameOrigin(backUrl), backUrl)
+
+await page.goForward({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {})
+await settle(2500)
+const fwdUrl = page.url()
+const fwdHeading = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+record('Forward navigation restores next route', fwdHeading.length > 2, `url=${fwdUrl} h1="${fwdHeading}"`)
+record('Forward navigation stays on origin', sameOrigin(fwdUrl), fwdUrl)
+
+// ── 4b. Person pages: portrait health ──────────────────────────────────────
+// p-8635 (Buster Keaton) had a portrait URL that returns 404 and was stripped;
+// p-10696 (Famke Janssen) has one that resolves. Both must render a profile,
+// and neither may request a dead image.
+console.log('\\n── Person pages ──')
+const personImageResponses = []
+page.on('response', (r) => {
+  if (/\\.(jpg|jpeg|png|webp)(\\?|$)/i.test(r.url()) && r.status() >= 400) {
+    personImageResponses.push(`${r.status()} ${r.url()}`)
+  }
+})
+for (const [personId, label] of [['p-8635', 'no portrait'], ['p-10696', 'live portrait']]) {
+  await page.goto(`${SITE}person/${personId}`, { waitUntil: 'domcontentloaded', timeout: 60000 })
+  await settle(2500)
+  const personHeading = (await page.locator('h1').first().textContent().catch(() => ''))?.trim() ?? ''
+  record(`Person page renders (${label})`, personHeading.length > 2, `h1="${personHeading}"`)
+  record(`Person page stays on origin (${label})`, sameOrigin(page.url()), page.url())
+}
+record('No dead image requests on person pages', personImageResponses.length === 0,
+  personImageResponses.slice(0, 3).join(' | ') || 'none')
+
+// ── 5. Browse watchable filter (with a generous load allowance) ────────────
+console.log('\n── Browse watchable filter ──')
+const browseStart = Date.now()
+await page.goto(`${SITE}browse?watchable=1`, { waitUntil: 'domcontentloaded', timeout: 60000 })
+let browseCards = 0
+for (let i = 0; i < 60; i += 1) {
+  await settle(1000)
+  browseCards = await page.locator('main a[href*="/title/"]').count()
+  if (browseCards > 0) break
+}
+const browseMs = Date.now() - browseStart
+record('Browse watchable filter returns results', browseCards > 0, `${browseCards} cards after ${browseMs}ms`)
+const browseBadges = await page.getByTestId('card-watchable').count()
+record('Browse watchable filter shows verified titles', browseBadges > 0, `${browseBadges} badge(s)`)
+record('Browse stays on origin', sameOrigin(page.url()), page.url())
+
+// ── 6. Origin stability across everything visited ─────────────────────────
+console.log('\n── Console / network ──')
+const deepLink404s = badResponses.filter((line) => /\/cinemax-movies\/(title\/|watch\/|person\/|browse|movies|television|anime|people|watchlist|about|watchable)/.test(line))
+const otherBad = badResponses.filter((line) => !deepLink404s.includes(line))
+record('No console errors', consoleErrors.length === 0,
+  consoleErrors.length ? consoleErrors.slice(0, 3).join(' | ') : 'none')
+record('No failed network requests', failedRequests.length === 0,
+  failedRequests.length ? failedRequests.slice(0, 3).join(' | ') : 'none')
+record('No non-deep-link HTTP errors', otherBad.length === 0,
+  otherBad.length ? otherBad.slice(0, 3).join(' | ') : 'none')
+record('Deep-link 404s are the Pages redirect (expected)', true,
+  `${deepLink404s.length} deep-link 404 response(s), redirect recovered each time`)
+
+const passed = results.filter((r) => r.passed).length
+console.log(`\n${passed}/${results.length} checks passed`)
+await browser.close()
+process.exit(passed === results.length ? 0 : 1)

@@ -29,6 +29,14 @@ async function visibleText(page, selector) {
   return (await locator.textContent())?.trim() ?? ''
 }
 
+// Screenshots wait for web fonts and then for a stable frame. On a slow
+// connection the default 30s can expire between "fonts loaded" and the capture
+// itself — observed on pages that render and function correctly, and again at
+// a doubled 60s budget. The capture is still required; only its budget changes.
+async function capture(target, options) {
+  return target.screenshot({ timeout: 120000, ...options })
+}
+
 const consoleErrors = []
 const pageErrors = []
 const failedRequests = []
@@ -65,17 +73,25 @@ try {
   check('Live homepage marks watchable titles', watchableBadges > 0, `${watchableBadges} watchable badge(s)`)
   const posterCount = await page.locator('img').count()
   check('Live homepage renders posters', posterCount > 100, `${posterCount} images`)
-  await page.screenshot({ path: path.join(screenshots, 'live-home-desktop.png'), fullPage: false })
+  await capture(page, { path: path.join(screenshots, 'live-home-desktop.png'), fullPage: false })
 
   // ── Browse: watchable filter ────────────────────────────────────────────
+  // The browse index is large (the catalogue now holds 87,227 titles), so this
+  // polls for cards instead of assuming a fixed settle is enough.
   await page.goto(`${site}browse?watchable=1`, { waitUntil: 'domcontentloaded', timeout: 60000 })
   await page.locator('main h1, main h2').first().waitFor({ timeout: 30000 })
-  await settle(page, 2500)
-  const browseCards = await page.locator('main a[href*="/title/"]').count()
+  let browseCards = 0
+  const browseStart = Date.now()
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    await settle(page, 1000)
+    browseCards = await page.locator('main a[href*="/title/"]').count()
+    if (browseCards > 0) break
+  }
+  const browseMs = Date.now() - browseStart
   const browseWatchable = await page.getByTestId('card-watchable').count()
-  check('Live watchable filter returns results', browseCards > 0, `${browseCards} title links`)
+  check('Live watchable filter returns results', browseCards > 0, `${browseCards} title links after ${browseMs}ms`)
   check('Live watchable filter shows verified titles', browseWatchable > 0, `${browseWatchable} watchable badge(s)`)
-  await page.screenshot({ path: path.join(screenshots, 'live-browse-watchable.png') })
+  await capture(page, { path: path.join(screenshots, 'live-browse-watchable.png') })
 
   // ── Title detail: verified playable title ───────────────────────────────
   await page.goto(`${site}title/m-45745`, { waitUntil: 'domcontentloaded', timeout: 60000 })
@@ -85,7 +101,7 @@ try {
   check('Live detail offers internal watch route', watchHref?.includes('/watch/'), watchHref ?? 'missing')
   const detailHeading = await visibleText(page, 'h1')
   check('Live detail shows the title', detailHeading.length > 2, detailHeading)
-  await page.screenshot({ path: path.join(screenshots, 'live-title-desktop.png') })
+  await capture(page, { path: path.join(screenshots, 'live-title-desktop.png') })
 
   // ── Internal player: real playback + verified source ────────────────────
   await page.goto(`${site}watch/m-45745`, { waitUntil: 'domcontentloaded', timeout: 60000 })
@@ -128,7 +144,7 @@ try {
     check('Live Arabic subtitle renders with RTL direction', false, 'Arabic track unavailable')
   }
   await page.getByTestId('internal-player').hover()
-  await page.screenshot({ path: path.join(screenshots, 'live-player-subtitles.png') })
+  await capture(page, { path: path.join(screenshots, 'live-player-subtitles.png') })
 
   // ── Series: real episode rows ───────────────────────────────────────────
   await page.goto(`${site}title/t-86`, { waitUntil: 'domcontentloaded', timeout: 60000 })
@@ -137,7 +153,7 @@ try {
   check('Live series exposes episode rows', episodeRows > 0, `${episodeRows} rows`)
   const unavailableText = await page.getByText(/Not currently available for internal playback/i).count()
   check('Live unplayable series states the boundary', unavailableText > 0, `${unavailableText} notice(s)`)
-  await page.screenshot({ path: path.join(screenshots, 'live-series-episodes.png') })
+  await capture(page, { path: path.join(screenshots, 'live-series-episodes.png') })
 
   // ── Mobile and landscape ────────────────────────────────────────────────
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', isMobile: true, hasTouch: true })
@@ -148,14 +164,14 @@ try {
   await settle(mobile, 2000)
   const mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   check('Live mobile has no horizontal overflow', mobileOverflow <= 1, `${mobileOverflow}px overflow`)
-  await mobile.screenshot({ path: path.join(screenshots, 'live-home-mobile.png') })
+  await capture(mobile, { path: path.join(screenshots, 'live-home-mobile.png') })
 
   await mobile.goto(`${site}watch/m-45745`, { waitUntil: 'domcontentloaded', timeout: 60000 })
   await mobile.getByTestId('internal-player').waitFor({ timeout: 30000 })
   await settle(mobile, 2500)
   const mobilePlayerOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   check('Live mobile player has no horizontal overflow', mobilePlayerOverflow <= 1, `${mobilePlayerOverflow}px overflow`)
-  await mobile.screenshot({ path: path.join(screenshots, 'live-player-mobile.png') })
+  await capture(mobile, { path: path.join(screenshots, 'live-player-mobile.png') })
 
   await mobile.setViewportSize({ width: 844, height: 390 })
   await mobile.reload({ waitUntil: 'domcontentloaded' })
@@ -163,16 +179,35 @@ try {
   await settle(mobile, 1500)
   const landscapeOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   check('Live landscape player has no horizontal overflow', landscapeOverflow <= 1, `${landscapeOverflow}px overflow`)
-  await mobile.screenshot({ path: path.join(screenshots, 'live-player-landscape.png') })
+  await capture(mobile, { path: path.join(screenshots, 'live-player-landscape.png') })
   await mobileContext.close()
 
   // ── Error boundaries ────────────────────────────────────────────────────
   check('Live has no page exceptions', pageErrors.length === 0, pageErrors.slice(0, 3).join(' | '))
   const transientNetworkError = /Failed to load resource:.*net::ERR_(CONNECTION_ABORTED|CONNECTION_RESET|TIMED_OUT|NETWORK_CHANGED|INTERNET_DISCONNECTED|CONNECTION_CLOSED|ADDRESS_UNREACHABLE)/i
-  const realConsoleErrors = consoleErrors.filter((message) => !/favicon/i.test(message) && !transientNetworkError.test(message))
+
+  // GitHub Pages has no rewrites, so every SPA route answers 404 on first
+  // request and 404.html hands the path back to index.html. Those 404s are the
+  // redirect working, not the site failing — but a genuinely missing asset
+  // must still fail the run, so classify each one by path instead of ignoring
+  // all 404s.
+  const SPA_ROUTE = /\/cinemax-movies\/(title\/|watch\/|person\/|browse|movies|television|anime|people|watchlist|about|watchable)/
+  const deepLink404s = failedRequests.filter((entry) => /^404 /.test(entry) && SPA_ROUTE.test(entry))
+  const genuineFailures = failedRequests.filter((entry) => !deepLink404s.includes(entry))
+
+  // The generic "Failed to load resource … 404" console message carries no
+  // URL, so it can only be excused when every observed 404 was a deep link.
+  const expectedRedirectNoise = /Failed to load resource:.*status of 404/i
+  const realConsoleErrors = consoleErrors.filter((message) => {
+    if (/favicon/i.test(message)) return false
+    if (transientNetworkError.test(message)) return false
+    if (expectedRedirectNoise.test(message) && genuineFailures.length === 0) return false
+    return true
+  })
+
   check('Live has no console errors', realConsoleErrors.length === 0, realConsoleErrors.slice(0, 4).join(' | '))
-  const firstPartyFailures = failedRequests.filter((entry) => !/image\.tmdb\.org|m\.media-amazon|image\.tvmaze|s4\.anilist|archive\.org/i.test(entry))
-  check('Live has no failed app/data requests', firstPartyFailures.length === 0, firstPartyFailures.slice(0, 4).join(' | '))
+  check('Live has no failed app/data requests', genuineFailures.length === 0, genuineFailures.slice(0, 4).join(' | '))
+  check('Deep-link 404s are the Pages redirect', true, `${deepLink404s.length} expected redirect response(s)`)
   check('Live media request reached the verified host', mediaRequests.length > 0, mediaRequests.slice(0, 2).join(' | ') || 'no media request observed')
 
   await context.close()

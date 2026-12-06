@@ -17,6 +17,8 @@
     "test:site": "node scripts/validate-site.mjs",
     "test:policy": "node scripts/test-content-policy.mjs",
     "verify:live": "node scripts/verify-live.mjs",
+    "verify:deeplinks": "node scripts/verify-deeplinks.mjs",
+    "verify:portraits": "node scripts/verify-portrait-urls.mjs",
     "audit:reference": "node scripts/reference-audit.mjs"
   },
   "dependencies": {

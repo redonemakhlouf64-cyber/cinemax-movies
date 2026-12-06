@@ -117,6 +117,23 @@ async function capture(target, options) {
   return target.screenshot({ timeout: 120000, ...options })
 }
 
+// archive.org can drop a range connection at any point in a session, not only
+// before the first play, and each drop raises the player's retryable failure
+// overlay across the controls. Recover the way a viewer would — press Retry —
+// before touching the next control. No assertion is relaxed by this: a source
+// that never recovers still leaves the control unusable and the check fails.
+async function recoverPlayer(page) {
+  const retry = page.getByRole('button', { name: 'Retry' })
+  if (!(await retry.count())) return false
+  await retry.first().click({ timeout: 20000 }).catch(() => {})
+  await settle(page, 2000)
+  await page.waitForFunction(() => {
+    const video = document.querySelector('video')
+    return Boolean(video && video.readyState >= 1)
+  }, null, { timeout: 45000 }).catch(() => {})
+  return true
+}
+
 const consoleErrors = []
 const pageErrors = []
 const failedRequests = []
@@ -206,15 +223,7 @@ try {
   // raise its retryable failure overlay, which then covers the Play control.
   // Recover exactly as a viewer would — press Retry — and leave the playback
   // assertion below untouched, so a source that never plays still fails.
-  const playerRetry = page.getByRole('button', { name: 'Retry' })
-  if (await playerRetry.count()) {
-    await playerRetry.first().click({ timeout: 20000 }).catch(() => {})
-    await settle(page, 2000)
-    await page.waitForFunction(() => {
-      const video = document.querySelector('video')
-      return Boolean(video && video.readyState >= 1)
-    }, null, { timeout: 45000 }).catch(() => {})
-  }
+  await recoverPlayer(page)
   // Guarded so an overlay can never abort the run before it records a verdict:
   // if Play cannot be pressed, the assertion below reports the real outcome.
   await page.getByRole('button', { name: 'Play' }).first().click({ timeout: 30000 }).catch(() => {})
@@ -242,6 +251,10 @@ try {
   await page.waitForTimeout(300)
   const seekAfter = await page.locator('video').evaluate((video) => video.currentTime)
   check('Keyboard seek advances the internal player', seekAfter > seekBefore + 3, `${seekBefore.toFixed(1)}s → ${seekAfter.toFixed(1)}s`)
+  // The connection can drop between playback and this control interaction, so
+  // the overlay may have reappeared over the button bar. Recover first; the
+  // subtitle assertions below are unchanged.
+  await recoverPlayer(page)
   await page.getByTestId('internal-player').hover()
   await page.getByRole('button', { name: 'Subtitles' }).click()
   await page.getByRole('menu', { name: 'Subtitle languages' }).waitFor({ timeout: 8000 })

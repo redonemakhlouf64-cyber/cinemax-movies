@@ -3,9 +3,11 @@
 - **Date:** 2026-12-06
 - **Live URL:** `https://redonemakhlouf64-cyber.github.io/cinemax-movies/`
 - **Branch under test:** `agent4/critical-product-repair`
+- **Review copy:** pushed as `origin/agent4/critical-product-repair`
+  ([compare/PR](https://github.com/redonemakhlouf64-cyber/cinemax-movies/pull/new/agent4/critical-product-repair))
 - **Result:** **NOT DEPLOYED — production is not verified.**
-  The live site is still the old build. No merge, push-to-pages or deployment was
-  performed, and no Supabase/Google credentials were supplied.
+  The live site is still the old build. No merge or deployment was performed,
+  and no Supabase/Google credentials were supplied.
 
 ## Honest status
 

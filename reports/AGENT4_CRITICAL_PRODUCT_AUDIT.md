@@ -81,7 +81,7 @@ and nothing was deployed.
 | Clicking Google issues a real Supabase authorize request with PKCE | **Verified (request shape)** | Authorize URL contains `provider=google`, `redirect_to=.../auth/callback`, `code_challenge_method=s256` |
 | Full Google login + token exchange | **Blocked** | No real Supabase project or Google OAuth client supplied |
 | Real user isolation / RLS enforcement | **Blocked** | Migration reviewed but not applied to a live project |
-| Production deployment of this branch | **Not done** | No push/deploy performed; live bundle is still the old one |
+| Production deployment of this branch | **Not done** | Branch pushed for review only; no merge/deploy. Live bundle is still the old one |
 
 ## Residual risks and follow-ups
 

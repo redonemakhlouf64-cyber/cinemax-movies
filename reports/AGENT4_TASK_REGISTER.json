@@ -114,14 +114,14 @@
       "owner": "Agent 4",
       "scope": "Re-run live verification after the hero split and record cold-load timing",
       "status": "COMPLETED",
-      "evidence": "Deploy 47574018401 succeeded; live h1 9.94 s; verify:live 19/23. Failures: browse 30 MB payload (100.4 s to first card) and expected SPA 404 accounting (F-001)"
+      "evidence": "Deploy 47574018401 succeeded; live h1 9.94 s; follow-up deploy 47620132823 reached 21/23. Only failures are expected SPA 404 accounting (F-001, issue #4)"
     },
     {
       "id": "A4-017",
       "owner": "Agent 4",
       "scope": "Use a compact verified-watchable browse index instead of the 30 MB all-titles payload",
-      "status": "IN_PROGRESS",
-      "evidence": "public/data/browse/watchable.json is 10 KB / 26 entries; Browse selects it for watchable/public-domain filters; targeted test requested only watchable.json and painted in 4,021 ms; deploy pending"
+      "status": "COMPLETED",
+      "evidence": "Merged as dcf932e, deploy 47620132823. public/data/browse/watchable.json is 10 KB / 26 entries; Browse selects it for watchable/public-domain filters; targeted test requested only watchable.json and painted in 4,021 ms; live filter returned 48 links / 24 badges"
     }
   ]
 }

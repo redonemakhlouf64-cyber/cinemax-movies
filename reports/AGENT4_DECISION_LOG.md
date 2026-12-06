@@ -101,7 +101,8 @@ and load it instead of `browse/all.json` whenever `watchable=1` or
 
 **Reason:** The live watchable view downloaded 31.3 MB decoded / 7.5 MB
 transferred to render 26 eligible titles; the first live card took 100.4 s. The
-compact index is 10 KB and the same view painted in 4,021 ms locally.
+compact index is 10 KB and the same view painted in 4,021 ms locally; live
+verification after deploy returned 48 title links and 24 watchable badges.
 
 **Guardrail:** This does not fix general catalogue browse. Do not describe the
 30 MB browse problem as solved until the all-titles path is sharded or

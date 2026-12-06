@@ -62,9 +62,12 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
   }, [debounced])
 
   const { data, loading, error, retry } = useAsync(async () => {
-    const [manifest, index] = await Promise.all([getManifest(), getBrowseIndex(validType)])
+    // Only verified titles can satisfy either filter, so never download the
+    // 30 MB all-titles index just to throw away all but 26 rows.
+    const indexType = watchableOnly || publicDomainOnly ? 'watchable' : validType
+    const [manifest, index] = await Promise.all([getManifest(), getBrowseIndex(indexType)])
     return { manifest, index }
-  }, [validType])
+  }, [validType, watchableOnly, publicDomainOnly])
 
   const filtered = useMemo(() => {
     if (!data) return []

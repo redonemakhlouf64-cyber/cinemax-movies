@@ -16,6 +16,7 @@ Updated: 2026-12-05
 
 | Run | Commit | Result | Time |
 | --- | --- | --- | --- |
+| `47574018401` | `316cf23` — paint homepage hero without the people index (#2) | success | 2026-12-06 06:35 UTC |
 | `47569744188` | `d85db22` — defer off-screen homepage section layout (#1) | success | 2026-12-05 21:12 UTC |
 | `47523775259` | `e3b556a` — expand catalogue to 87,227 | success | 2026-12-05 13:12 UTC |
 | `47429956061` | `f0706e8` — internal streaming platform | success | 2026-12-04 21:34 UTC |
@@ -36,17 +37,28 @@ waiting for the 2.7 MB people index. That finding created `agent4/hero-split`.
 
 ## `agent4/hero-split`
 
-Splits `home.json` and `people/index.json` into independent requests so the hero
-paints as soon as the home payload arrives. Local gates pass. Deployment and a
-fresh live verification are pending at the time of this entry.
+Merged as `316cf23` through PR #2 and deployed by run `47574018401`. Live h1
+fell from 53.5 s to **9.94 s**. The stock live verification reached 19/23:
+homepage, hero, detail, playback, subtitles, series, mobile and media-host checks
+passed. The remaining failures were the 30 MB browse payload and the expected
+SPA-fallback 404s.
+
+## `agent4/watchable-index`
+
+Adds `browse/watchable.json` (10 KB, 26 entries) and selects it whenever the
+verified or public-domain filter is active. Local proof: the watchable view
+requested only `watchable.json` and painted its first card in 4,021 ms with 48
+title links and 24 watchable badges. General catalogue browse still downloads
+`browse/all.json`. Deployment is pending at the time of this entry.
 
 ## Verification checklist after the next deployment
 
-- [x] Pages run `47569744188` completed successfully.
+- [x] Pages runs `47569744188` and `47574018401` completed successfully.
 - [x] Homepage HTTP 200 and title correct.
-- [ ] Homepage hero renders within the 30 s live gate (pending hero split).
-- [ ] `/browse`, `/title/:id`, `/watch/:id`, `/person/:id`, `/watchlist` load.
-- [ ] A verified player still plays and captions still render.
-- [ ] Mobile 390×844 has no horizontal overflow.
-- [ ] No console errors or failed app/data requests.
-- [ ] `npm run verify:live` passes or its remaining failure is documented.
+- [x] Homepage hero renders within the 30 s live gate after `316cf23` (9.94 s).
+- [x] `/title/:id`, `/watch/:id`, `/person/:id` and `/watchlist` load live.
+- [x] A verified player still plays and captions still render live.
+- [x] Mobile 390×844 has no horizontal overflow live.
+- [ ] No console errors or failed app/data requests on the live run (SPA 404
+      accounting remains; F-001).
+- [ ] `npm run verify:live` passes fully after the watchable-index deploy.

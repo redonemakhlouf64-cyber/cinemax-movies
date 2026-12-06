@@ -866,6 +866,8 @@ const browseMovie = dedupedMovies.map(browseEntry).sort((a, b) => (b.popularity 
 const browseSeries = series.map(browseEntry).sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
 const browseAnime = anime.map(browseEntry).sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
 const browseAll = [...browseMovie, ...browseSeries, ...browseAnime].sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
+const verifiedPlaybackSet = new Set(verifiedPlaybackIds)
+const browseWatchable = browseAll.filter((entry) => verifiedPlaybackSet.has(entry.id))
 
 const search = allTitles.map((title) => ({
   i: title.id,
@@ -947,6 +949,7 @@ await writeFile(path.join(OUT, 'browse/movie.json'), JSON.stringify(browseMovie)
 await writeFile(path.join(OUT, 'browse/series.json'), JSON.stringify(browseSeries))
 await writeFile(path.join(OUT, 'browse/anime.json'), JSON.stringify(browseAnime))
 await writeFile(path.join(OUT, 'browse/all.json'), JSON.stringify(browseAll))
+await writeFile(path.join(OUT, 'browse/watchable.json'), JSON.stringify(browseWatchable))
 for (const [key, entries] of searchShards) {
   await writeFile(path.join(OUT, `search/${key}.json`), JSON.stringify(entries))
 }

@@ -45,7 +45,7 @@ export function getHome() {
   return fetchJson<HomeData>('home.json')
 }
 
-export function getBrowseIndex(type: MediaType | 'all') {
+export function getBrowseIndex(type: MediaType | 'all' | 'watchable') {
   return fetchJson<BrowseEntry[]>(`browse/${type}.json`)
 }
 

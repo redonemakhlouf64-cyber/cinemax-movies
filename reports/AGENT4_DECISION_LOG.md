@@ -92,3 +92,18 @@ payloads shared one `Promise.all`. A delayed-people test now renders the h1 at
 
 **Guardrail:** Do not add another blocking `Promise.all` to the homepage
 above-the-fold path. Defer below-the-fold data or render it progressively.
+
+## D-010 — Verified filters use a verified index
+
+**Decision:** Generate `browse/watchable.json` from the verified playback list
+and load it instead of `browse/all.json` whenever `watchable=1` or
+`public_domain=1` is active.
+
+**Reason:** The live watchable view downloaded 31.3 MB decoded / 7.5 MB
+transferred to render 26 eligible titles; the first live card took 100.4 s. The
+compact index is 10 KB and the same view painted in 4,021 ms locally.
+
+**Guardrail:** This does not fix general catalogue browse. Do not describe the
+30 MB browse problem as solved until the all-titles path is sharded or
+compacted. The verified filter must remain semantically identical: the index is
+generated from the same `verifiedPlaybackIds` list.

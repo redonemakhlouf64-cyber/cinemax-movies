@@ -71,8 +71,8 @@
       "id": "A4-010",
       "owner": "Agent 4",
       "scope": "Shard or paginate the 30 MB browse/all.json payload",
-      "status": "BACKLOG",
-      "evidence": "public/data/browse/all.json is 30 MB; Browse.tsx filters client-side after full fetch"
+      "status": "PARTIAL",
+      "evidence": "Watchable/public-domain views now use the 10 KB browse/watchable.json; general browse still loads 30 MB and measured 100.4 s to first live card"
     },
     {
       "id": "A4-011",
@@ -113,8 +113,15 @@
       "id": "A4-016",
       "owner": "Agent 4",
       "scope": "Re-run live verification after the hero split and record cold-load timing",
-      "status": "PENDING",
-      "evidence": "Agent4/first-paint deploy run 47569744188 succeeded, but stock verify:live failed its 30 s h1 wait; live debug showed h1 at 53.5 s"
+      "status": "COMPLETED",
+      "evidence": "Deploy 47574018401 succeeded; live h1 9.94 s; verify:live 19/23. Failures: browse 30 MB payload (100.4 s to first card) and expected SPA 404 accounting (F-001)"
+    },
+    {
+      "id": "A4-017",
+      "owner": "Agent 4",
+      "scope": "Use a compact verified-watchable browse index instead of the 30 MB all-titles payload",
+      "status": "IN_PROGRESS",
+      "evidence": "public/data/browse/watchable.json is 10 KB / 26 entries; Browse selects it for watchable/public-domain filters; targeted test requested only watchable.json and painted in 4,021 ms; deploy pending"
     }
   ]
 }

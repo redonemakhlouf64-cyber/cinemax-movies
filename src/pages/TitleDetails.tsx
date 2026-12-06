@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -39,9 +39,8 @@ export default function TitleDetails() {
   const { t, lang } = useLanguage()
   const { has, hasFavorite, toggle, toggleFavorite } = useWatchlist()
   const { resolve } = useStreaming()
-  const { user } = useAuth()
+  const { user, requiresAuthForPlayback } = useAuth()
   const [signInOpen, setSignInOpen] = useState(false)
-  const navigate = useNavigate()
   const { data: item, loading, error, retry } = useAsync(() => getTitle(id), [id])
   const { data: episodeData } = useAsync(
     () => (item && item.type !== 'movie' ? getEpisodes(item.id) : Promise.resolve(null)),
@@ -274,8 +273,9 @@ export default function TitleDetails() {
                       data-testid="watch-now"
                       onClick={(event) => {
                         // Browsing is open to everyone; only the act of
-                        // watching asks for an account.
-                        if (user) return
+                        // watching asks for an account when this build is
+                        // configured to require one.
+                        if (user || !requiresAuthForPlayback) return
                         event.preventDefault()
                         setSignInOpen(true)
                       }}
@@ -520,7 +520,17 @@ export default function TitleDetails() {
                   ) : null}
                   <span>{resolved?.sources[0]?.jurisdiction}</span>
                 </p>
-                <Link to={`/watch/${item.id}`} className="btn btn--gold">{t('player.watch')}</Link>
+                <Link
+                  to={`/watch/${item.id}`}
+                  className="btn btn--gold"
+                  onClick={(event) => {
+                    if (user || !requiresAuthForPlayback) return
+                    event.preventDefault()
+                    setSignInOpen(true)
+                  }}
+                >
+                  {t('player.watch')}
+                </Link>
               </>
             ) : (
               <>
@@ -667,12 +677,9 @@ export default function TitleDetails() {
         open={signInOpen}
         onClose={() => setSignInOpen(false)}
         actionLabel={t('player.watchNow')}
-        onSignedIn={() => {
-          setSignInOpen(false)
-          // Return the visitor to the exact title they asked for rather than
-          // dropping them on the homepage.
-          navigate(`/watch/${item.id}`)
-        }}
+        // After the real OAuth round trip, return to the exact title the
+        // visitor asked to watch instead of dropping them on the homepage.
+        returnTo={`/watch/${item.id}`}
       />
     </div>
   )

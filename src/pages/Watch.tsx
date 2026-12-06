@@ -1,9 +1,11 @@
 import { useEffect, useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, BadgeCheck, Captions, Clock, ExternalLink, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Captions, Clock, ExternalLink, Lock, ShieldCheck } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
 import { usePlayback } from '../context/PlaybackContext'
 import { useStreaming } from '../context/StreamingContext'
+import { GoogleSignInButton } from '../components/auth/GoogleSignIn'
 import { useAsync } from '../hooks/useAsync'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getTitle } from '../services/data'
@@ -18,15 +20,26 @@ export default function Watch() {
   const { data: title, loading, error, retry } = useAsync(() => getTitle(id), [id])
   const { resolve, loading: streamingLoading } = useStreaming()
   const { markViewed } = usePlayback()
+  const { user, loading: authLoading, configured, requiresAuthForPlayback } = useAuth()
   const resolved = useMemo(() => resolve(id), [resolve, id])
   const initialSource = params.get('source') ?? undefined
 
+  // When this build is connected to Supabase, playback is gated behind a real
+  // signed-in session. Unconfigured builds keep verified public-domain
+  // playback available so the catalogue is not a dead end.
+  const needsAuth =
+    !authLoading &&
+    configured &&
+    requiresAuthForPlayback &&
+    !user &&
+    Boolean(resolved?.sources?.length)
+
   useEffect(() => {
-    if (title) {
+    if (title && !authLoading && !needsAuth) {
       markViewed(title.id)
       document.title = `${title.title} — Watch — CINEMAX`
     }
-  }, [title, markViewed])
+  }, [title, markViewed, authLoading, needsAuth])
 
   usePageMeta({
     title: title ? `Watch ${title.title} — CINEMAX` : 'Watch — CINEMAX',
@@ -34,7 +47,7 @@ export default function Watch() {
     noindex: true,
   })
 
-  if (loading || streamingLoading) {
+  if (loading || streamingLoading || authLoading) {
     return (
       <div className={`container page ${styles.page}`}>
         <div className={`${styles.playerSkeleton} skeleton`} />
@@ -51,6 +64,31 @@ export default function Watch() {
           <h1>{t('browse.error.title')}</h1>
           <p>{t('browse.error.body')}</p>
           <button type="button" className="btn btn--gold" onClick={retry}>{t('browse.retry')}</button>
+        </div>
+      </div>
+    )
+  }
+
+  if (needsAuth) {
+    return (
+      <div className={`page ${styles.page}`}>
+        <div className="container">
+          <Link to={`/title/${title.id}`} className={styles.back}>
+            <ArrowLeft size={15} aria-hidden="true" /> {t('details.back')}
+          </Link>
+          <div className={styles.gate} data-testid="watch-auth-required">
+            <span className={styles.gateMark} aria-hidden="true">
+              <Lock size={22} />
+            </span>
+            <span className="eyebrow">CINEMAX · {t('player.watchInside')}</span>
+            <h1>{t('auth.playbackGateTitle')}</h1>
+            <p>{t('auth.playbackGateBody')}</p>
+            <GoogleSignInButton returnTo={`/watch/${title.id}`} />
+            <Link to={`/title/${title.id}`} className="btn btn--quiet">
+              {t('details.back')}
+            </Link>
+            <p className={styles.gateNote}>{t('auth.browseOpen')}</p>
+          </div>
         </div>
       </div>
     )

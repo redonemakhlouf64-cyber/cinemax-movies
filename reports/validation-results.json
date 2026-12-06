@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T12:56:15.570Z",
-  "site": "http://127.0.0.1:4175/cinemax-movies/",
-  "base": "/cinemax-movies/",
+  "generatedAt": "2026-12-06T06:55:15.547Z",
+  "site": "http://127.0.0.1:4187/",
+  "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 233,
-    "load": 234,
-    "resources": 63,
-    "transferKb": 6
+    "domContentLoaded": 588,
+    "load": 604,
+    "resources": 250,
+    "transferKb": 7
   },
   "checks": [
     {
@@ -61,9 +61,14 @@
       "detail": ""
     },
     {
-      "name": "Account menu states the local-only boundary",
+      "name": "Account menu opens",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "Account menu is honest about sign-in availability",
+      "passed": true,
+      "detail": "Sign in to CINEMAX SYNC YOUR LIBRARY Google sign-in is not configured Watchlist 0 العربية"
     },
     {
       "name": "Homepage renders poster links",
@@ -93,12 +98,12 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.23s"
+      "detail": "playing at 0.43s"
     },
     {
       "name": "Keyboard seek advances the internal player",
       "passed": true,
-      "detail": "0.3s → 5.3s"
+      "detail": "0.5s → 5.5s"
     },
     {
       "name": "Subtitle menu exposes verified languages",
@@ -148,7 +153,7 @@
     {
       "name": "Search returns title results",
       "passed": true,
-      "detail": "6 results"
+      "detail": "1 results"
     },
     {
       "name": "Search loads segmented shards, not the full index",
@@ -178,7 +183,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-05T12:55:27.208Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-06T06:54:15.338Z\"}"
     },
     {
       "name": "Community data is not fabricated",
@@ -271,9 +276,56 @@
       "detail": ""
     }
   ],
-  "passed": 52,
+  "passed": 53,
   "failed": 0,
-  "consoleErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_RESET",
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "Failed to load resource: net::ERR_CONNECTION_ABORTED",
+    "Failed to load resource: net::ERR_CONNECTION_ABORTED"
+  ],
   "pageErrors": [],
   "failedRequests": []
 }

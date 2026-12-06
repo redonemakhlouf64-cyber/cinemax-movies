@@ -21,10 +21,31 @@ If the repository is renamed, update the base path and the sitemap origin.
 6. `npm run build` with:
    - `BASE_PATH=/cinemax-movies/`
    - `SITE_URL=https://redonemakhlouf64-cyber.github.io`
+   - `VITE_SUPABASE_URL` (repository variable)
+   - `VITE_SUPABASE_ANON_KEY` (repository variable, public key only)
+   - `VITE_REQUIRE_AUTH_FOR_PLAYBACK` (optional repository variable)
 7. Upload `dist/` as a Pages artifact.
 8. Deploy with GitHub Pages.
 
 Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once.
+
+## Authentication variables
+
+Google sign-in and account sync require a Supabase project. Add the public
+values as **repository variables** under **Settings → Secrets and variables →
+Actions → Variables**:
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | for auth | `https://<ref>.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | for auth | Public anon or `sb_publishable_…` key |
+| `VITE_REQUIRE_AUTH_FOR_PLAYBACK` | optional | Defaults to `true` when Supabase is configured |
+
+Never add `SUPABASE_SERVICE_ROLE_KEY`, an `sb_secret_…` key or a Google client
+secret to this workflow. Apply
+`supabase/migrations/202612050001_agent4_profiles_and_user_data.sql` and
+configure the Google provider and callback URL first. Full instructions:
+[docs/AUTHENTICATION_SETUP.md](docs/AUTHENTICATION_SETUP.md).
 
 ## Why the base path matters
 

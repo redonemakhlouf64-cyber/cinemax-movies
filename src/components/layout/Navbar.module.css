@@ -125,6 +125,14 @@
   font-weight: 700;
 }
 .accountWrap { position: relative; }
+.accountActive { border-color: var(--accent-muted); background: var(--accent-soft); }
+.avatarImg {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
 .accountMenu {
   position: absolute;
   inset-block-start: calc(100% + 10px);

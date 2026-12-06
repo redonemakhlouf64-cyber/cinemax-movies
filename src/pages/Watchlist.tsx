@@ -1,6 +1,7 @@
-import { Bookmark, Heart, Trash2 } from 'lucide-react'
+import { Bookmark, Heart, LogIn, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
 import { useWatchlist } from '../context/WatchlistContext'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -10,7 +11,8 @@ import styles from './Watchlist.module.css'
 
 export default function Watchlist() {
   const { t } = useLanguage()
-  const { items, favorites, clear, clearFavorites } = useWatchlist()
+  const { user } = useAuth()
+  const { items, favorites, clear, clearFavorites, syncError } = useWatchlist()
   const [tab, setTab] = useState<'watchlist' | 'favorites'>('watchlist')
   const active = tab === 'watchlist' ? items : favorites
   const activeClear = tab === 'watchlist' ? clear : clearFavorites
@@ -22,6 +24,16 @@ export default function Watchlist() {
         <span className="eyebrow">CINEMAX · {t('nav.account')}</span>
         <h1>{tab === 'watchlist' ? t('watchlist.title') : t('favorites.title')}</h1>
         <p>{tab === 'watchlist' ? t('watchlist.lede') : t('favorites.lede')}</p>
+        {!user ? (
+          <p className={styles.syncHint}>
+            <LogIn size={14} aria-hidden="true" />
+            <span>{t('watchlist.syncHint')}</span>
+            <Link to={`/login?returnTo=/watchlist&action=${encodeURIComponent(t('watchlist.title'))}`}>
+              {t('auth.signInTitle')}
+            </Link>
+          </p>
+        ) : null}
+        {user && syncError ? <p className={styles.syncError} role="alert">{syncError}</p> : null}
         <div className={styles.tabs} role="tablist">
           <button type="button" role="tab" aria-selected={tab === 'watchlist'} className={`${styles.tab} ${tab === 'watchlist' ? styles.tabActive : ''}`} onClick={() => setTab('watchlist')}>
             <Bookmark size={13} aria-hidden="true" /> {t('watchlist.title')} · {items.length}

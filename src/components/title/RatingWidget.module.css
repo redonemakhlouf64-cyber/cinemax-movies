@@ -119,6 +119,17 @@ html[dir='rtl'] .reviewField span {
   color: var(--accent);
   font-size: 10.5px;
 }
+.error {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--danger, #e07474);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .distribution {
   margin-top: 22px;
   max-width: 480px;

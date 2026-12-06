@@ -36,12 +36,14 @@ No runtime API calls are made for catalogue data. Images are remote references.
 - Missing fields are omitted rather than fabricated.
 - Deep links are restored after GitHub Pages' `404.html` redirect.
 
-## Ratings and watchlist boundaries
+## Authentication and user data
 
-- Watchlist and personal ratings are local-only adapters over `localStorage`.
-- There is no account provider, session, server validation, duplicate-vote enforcement across devices, or community aggregate.
-- The UI explicitly says so; no synthetic community numbers are rendered.
-- A future backend can implement the `LocalRating`-shaped contract with authenticated writes and server aggregates.
+- `AuthProvider` restores a real Supabase session (PKCE, persisted) and exposes the authenticated user to the app.
+- Google OAuth is started with `supabase.auth.signInWithOAuth`; the browser returns to `/auth/callback`, which is preserved through the GitHub Pages `404.html` deep-link handler.
+- Browsing and title pages never require a session. Verified internal playback can be gated behind sign-in with `VITE_REQUIRE_AUTH_FOR_PLAYBACK`.
+- Watchlists, favourites, ratings/reviews, playback progress and preferences are stored in Supabase tables with owner-only RLS. Anonymous use keeps the local adapters and merges into the account on first sign-in.
+- The browser only receives the public Supabase URL and anon/publishable key. Server-only keys are rejected by `src/services/auth/config.ts` and `scripts/scan-secrets.mjs`.
+- No synthetic community numbers are rendered; personal ratings remain private.
 
 ## Testing
 

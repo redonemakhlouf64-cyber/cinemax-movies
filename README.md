@@ -18,14 +18,14 @@ A premium, IMDb-inspired entertainment discovery platform for films, television,
 - Twelve homepage sections: trending films, popular TV, highest-rated films, highest-rated series, animation, approved anime, international drama, recently added, upcoming/new, genres, people and editorial recommendations.
 - Title pages with backdrop, poster, synopsis, director, writers, producers, cast and crew, studio, country, language, ratings by source, similar titles and an explicit ratings area.
 - Person pages with portrait, credited filmography including film/TV/anime labels, derived known-for, real frequent collaborators and a clear statement when biography data is unavailable.
-- Device-local watchlist and 1–10 personal rating/review tools, with honest disclosure that no account or community backend exists in the static release.
+- Real Google sign-in through Supabase, with private, per-user watchlists, favourites, 1–10 ratings/reviews and Continue Watching. Browsing stays open without an account, and signed-out data remains in the browser.
 - English and Arabic interfaces with RTL support.
 - Automated Playwright validation and a separate reference-design audit.
 - GitHub Pages deployment with base-path-aware routing, deep-link recovery and sitemaps.
 
 ## Stack
 
-React 18 · TypeScript · Vite 6 · React Router · CSS Modules · Lucide icons · Node data pipeline · Playwright Core with local Chromium.
+React 18 · TypeScript · Vite 6 · React Router · CSS Modules · Lucide icons · Supabase Auth/Postgres · Node data pipeline · Playwright Core with local Chromium.
 
 ## Quick start
 
@@ -58,14 +58,15 @@ See [DATA_SOURCES.md](DATA_SOURCES.md) for source modules, licences, provenance 
 
 ## Ratings and accounts — important
 
-This is a **static GitHub Pages release**. It has no authenticated account system and no secure community-rating backend.
+CINEMAX uses **Supabase Auth** for real Google sign-in and **Supabase Postgres with row-level security** for private user data.
 
-- Personal ratings and watchlists are stored in `localStorage` on the current device.
-- The interface states this plainly.
-- Community rating counts, averages and distributions are **not simulated**.
-- `src/services/ratings.ts` defines a small adapter boundary that a future authenticated backend can replace without changing the disclosure language.
+- Signed-in users get watchlists, favourites, ratings/reviews, Continue Watching and preferences stored under their own account.
+- Signed-out visitors keep a local-only experience; local data is merged into the account on first sign-in.
+- Only the public Supabase URL and anon/publishable key ship in the browser. Service-role keys are rejected by the config guard and the CI secret scan.
+- Community rating counts, averages and distributions are **not simulated**. Personal ratings are private.
+- Verified internal playback can be gated behind sign-in; browse and title pages never require an account.
 
-See [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md).
+Setup and security details: [docs/AUTHENTICATION_SETUP.md](docs/AUTHENTICATION_SETUP.md) and [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md).
 
 ## Audits and tests
 
@@ -83,7 +84,8 @@ On Termux/Android the scripts use the installed `chromium-browser`; on desktop L
 - [DATA_SOURCES.md](DATA_SOURCES.md) — five logical source modules, provenance, licences, safety policy.
 - [DEPLOYMENT.md](DEPLOYMENT.md) — GitHub Pages workflow, base paths, deep links, sitemaps.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — application and data architecture.
-- [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md) — static-release boundaries and backend contract.
+- [docs/AUTHENTICATION_SETUP.md](docs/AUTHENTICATION_SETUP.md) — Supabase project, Google provider, RLS and deployment variables.
+- [docs/RATINGS_ARCHITECTURE.md](docs/RATINGS_ARCHITECTURE.md) — authenticated ratings and account data model.
 - [reports/live-verification.md](reports/live-verification.md) — final deployed-site checks.
 - [reports/validation-report.md](reports/validation-report.md) — automated local browser results.
 - [reports/reference-design-audit.md](reports/reference-design-audit.md) — reference audit, including the honest HTTP 403 outcome.

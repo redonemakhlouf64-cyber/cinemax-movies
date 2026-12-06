@@ -102,10 +102,15 @@ try {
   for (const label of ['Movies', 'Television', 'Anime', 'People', 'Top rated']) {
     check(`Nav item: ${label}`, (await page.getByRole('navigation', { name: 'Primary' }).getByText(label, { exact: true }).count()) > 0)
   }
-  const accountBox = await page.getByRole('button', { name: 'Account' }).boundingBox()
-  if (accountBox) await page.mouse.click(accountBox.x + accountBox.width / 2, accountBox.y + accountBox.height / 2)
+  await page.getByTestId('account-menu').click()
   await settle(page, 250)
-  check('Account menu states the local-only boundary', (await page.getByText(/Accounts are not configured for this static release/i).count()) > 0)
+  const accountMenuText = await page.getByRole('menu').innerText().catch(() => '')
+  check('Account menu opens', (await page.getByRole('menu').count()) === 1)
+  check(
+    'Account menu is honest about sign-in availability',
+    /Continue with Google|Google sign-in is not configured|Sign in/i.test(accountMenuText),
+    accountMenuText.replace(/\s+/g, ' ').slice(0, 90),
+  )
   await page.keyboard.press('Escape')
   const posterCount = await page.locator('a[href*="/title/"] img').count()
   check('Homepage renders poster links', posterCount >= 12, `${posterCount} poster images`)
@@ -223,7 +228,8 @@ try {
 
   // A title without a verified source must not render WATCH NOW.
   await page.goto(`${origin}${base}title/m-603`, { waitUntil: 'domcontentloaded' })
-  await settle(page, 1200)
+  await page.locator('h1').first().waitFor({ timeout: 25000 })
+  await page.getByTestId('playback-unavailable').waitFor({ timeout: 12000 }).catch(() => {})
   check('Unverified title shows no watch button', (await page.getByTestId('watch-now').count()) === 0 && (await page.getByTestId('playback-unavailable').count()) === 1)
   await page.goto(site, { waitUntil: 'domcontentloaded' })
   await page.locator('h1').first().waitFor()
@@ -305,7 +311,7 @@ try {
     return Object.values(all)[0] || null
   })
   check('Rating 1–10 persists locally', storedRating?.score === 8, JSON.stringify(storedRating))
-  check('Community data is not fabricated', (await page.getByText(/does not simulate votes/i).count()) > 0)
+  check('Community data is not fabricated', (await page.getByText(/does not simulate (community )?votes/i).count()) > 0)
 
   // People route via a real cast credit.
   const personHref = await page.locator('a[href*="/person/"]').first().getAttribute('href')

@@ -36,10 +36,19 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Auth, i18n and secret tests
+        run: npm run test:auth && npm run test:i18n && npm run test:secrets
+
       - name: Build for project Pages
         env:
           BASE_PATH: /cinemax-movies/
           SITE_URL: https://redonemakhlouf64-cyber.github.io
+          # Public browser variables only. Configure these as repository
+          # variables under Settings → Secrets and variables → Actions →
+          # Variables. Never add a service-role or secret key here.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_REQUIRE_AUTH_FOR_PLAYBACK: ${{ vars.VITE_REQUIRE_AUTH_FOR_PLAYBACK }}
         run: npm run build
 
       - name: Configure Pages

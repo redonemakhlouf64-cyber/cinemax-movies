@@ -18,6 +18,9 @@ const TitleDetails = lazy(() => import('./pages/TitleDetails'))
 const PersonDetails = lazy(() => import('./pages/PersonDetails'))
 const About = lazy(() => import('./pages/About'))
 const Watch = lazy(() => import('./pages/Watch'))
+const Login = lazy(() => import('./pages/Login'))
+const AuthCallback = lazy(() => import('./pages/AuthCallback'))
+const Account = lazy(() => import('./pages/Account'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function Loading() {
@@ -53,6 +56,9 @@ export default function App() {
                   <Route path="title/:id" element={<TitleDetails />} />
                   <Route path="watch/:id" element={<Watch />} />
                   <Route path="person/:id" element={<PersonDetails />} />
+                  <Route path="login" element={<Login />} />
+                  <Route path="auth/callback" element={<AuthCallback />} />
+                  <Route path="account" element={<Account />} />
                   <Route path="about" element={<About />} />
                   <Route path="*" element={<NotFound />} />
                 </Route>

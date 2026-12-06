@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { Bookmark, ChevronDown, Globe, Menu, Search, User, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Bookmark, ChevronDown, Globe, LogIn, LogOut, Menu, Search, User, X } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { useSearch } from '../../context/SearchContext'
 import { useWatchlist } from '../../context/WatchlistContext'
@@ -42,7 +43,9 @@ export function Navbar() {
   const { t, lang, toggleLang } = useLanguage()
   const { openSearch } = useSearch()
   const { items: watchlist } = useWatchlist()
+  const { user, signOut, configured } = useAuth()
   const location = useLocation()
+  const navigate = useNavigate()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [genresOpen, setGenresOpen] = useState(false)
@@ -98,6 +101,13 @@ export function Navbar() {
     }
   }, [mobileOpen])
 
+  const handleSignOut = async () => {
+    setAccountOpen(false)
+    setMobileOpen(false)
+    await signOut()
+    navigate('/', { replace: true })
+  }
+
   return (
     <>
       <a href="#main" className="skip-link">
@@ -125,28 +135,60 @@ export function Navbar() {
             <div className={styles.accountWrap} ref={accountRef}>
               <button
                 type="button"
-                className={styles.iconAction}
+                className={`${styles.iconAction} ${user ? styles.accountActive : ''}`}
                 onClick={() => setAccountOpen((value) => !value)}
                 aria-expanded={accountOpen}
                 aria-haspopup="true"
-                aria-label={t('nav.account')}
+                data-testid="account-menu"
+                aria-label={user ? `${t('nav.account')} — ${user.name ?? user.email ?? ''}` : t('auth.signInTitle')}
               >
-                <User size={17} aria-hidden="true" />
+                {user?.avatarUrl ? (
+                  <img className={styles.avatarImg} src={user.avatarUrl} alt="" referrerPolicy="no-referrer" />
+                ) : (
+                  <User size={17} aria-hidden="true" />
+                )}
               </button>
               {accountOpen ? (
                 <div className={styles.accountMenu} role="menu">
-                  <div className={styles.accountHead}>
-                    <span>{t('account.title')}</span>
-                    <small>{t('account.noBackend')}</small>
-                  </div>
-                  <p>{t('account.body')}</p>
-                  <Link to="/watchlist" role="menuitem" onClick={() => setAccountOpen(false)}>
-                    <Bookmark size={14} aria-hidden="true" /> {t('account.watchlist')}
-                    <span className={styles.menuCount}>{watchlist.length}</span>
-                  </Link>
-                  <button type="button" role="menuitem" onClick={toggleLang}>
-                    <Globe size={14} aria-hidden="true" /> {lang === 'en' ? 'العربية' : 'English'}
-                  </button>
+                  {user ? (
+                    <>
+                      <div className={styles.accountHead}>
+                        <span>{user.name ?? user.email ?? t('account.title')}</span>
+                        <small>{user.email ?? t('account.signedIn')}</small>
+                      </div>
+                      <Link to="/account" role="menuitem" onClick={() => setAccountOpen(false)}>
+                        <User size={14} aria-hidden="true" /> {t('account.title')}
+                      </Link>
+                      <Link to="/watchlist" role="menuitem" onClick={() => setAccountOpen(false)}>
+                        <Bookmark size={14} aria-hidden="true" /> {t('nav.watchlist')}
+                        <span className={styles.menuCount}>{watchlist.length}</span>
+                      </Link>
+                      <button type="button" role="menuitem" onClick={toggleLang}>
+                        <Globe size={14} aria-hidden="true" /> {lang === 'en' ? 'العربية' : 'English'}
+                      </button>
+                      <button type="button" role="menuitem" onClick={handleSignOut}>
+                        <LogOut size={14} aria-hidden="true" /> {t('account.signOut')}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div className={styles.accountHead}>
+                        <span>{t('auth.signInTitle')}</span>
+                        <small>{t('auth.menuHint')}</small>
+                      </div>
+                      <Link to="/login" role="menuitem" onClick={() => setAccountOpen(false)}>
+                        <LogIn size={14} aria-hidden="true" />{' '}
+                        {configured ? t('auth.continueGoogle') : t('auth.setupTitle')}
+                      </Link>
+                      <Link to="/watchlist" role="menuitem" onClick={() => setAccountOpen(false)}>
+                        <Bookmark size={14} aria-hidden="true" /> {t('nav.watchlist')}
+                        <span className={styles.menuCount}>{watchlist.length}</span>
+                      </Link>
+                      <button type="button" role="menuitem" onClick={toggleLang}>
+                        <Globe size={14} aria-hidden="true" /> {lang === 'en' ? 'العربية' : 'English'}
+                      </button>
+                    </>
+                  )}
                 </div>
               ) : null}
             </div>
@@ -222,7 +264,11 @@ export function Navbar() {
             {t('nav.search.short')}
           </button>
           <nav className={styles.mobileNav} aria-label="Mobile">
-            {[...navLinks, { to: '/watchlist', key: 'nav.watchlist' }].map((link) => (
+            {[
+              ...navLinks,
+              { to: '/watchlist', key: 'nav.watchlist' },
+              user ? { to: '/account', key: 'nav.account' } : { to: '/login', key: 'auth.signInTitle' },
+            ].map((link) => (
               <Link
                 key={link.key}
                 to={link.to}
@@ -249,6 +295,12 @@ export function Navbar() {
               <Globe size={15} aria-hidden="true" />
               {lang === 'en' ? 'العربية' : 'English'}
             </button>
+            {user ? (
+              <button type="button" className="btn btn--quiet" onClick={handleSignOut}>
+                <LogOut size={15} aria-hidden="true" />
+                {t('account.signOut')}
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}

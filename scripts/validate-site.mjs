@@ -461,8 +461,13 @@ try {
 
   // Unknown route.
   await page.goto(`${origin}${base}this-route-does-not-exist`, { waitUntil: 'domcontentloaded' })
-  await settle(page, 600)
-  check('Unknown route renders 404 state', (await page.getByText('This scene was cut').count()) > 0)
+  // The 404 view is produced by the router after hydration, so a fixed 600ms
+  // can elapse before it exists — observed to fail on a loaded device while
+  // the route and the text are both correct. Wait for the text itself, then
+  // keep the original assertion: if it never appears, count() is still 0.
+  const cutScene = page.getByText('This scene was cut')
+  await cutScene.first().waitFor({ timeout: 30000 }).catch(() => {})
+  check('Unknown route renders 404 state', (await cutScene.count()) > 0)
 
   // Mobile layout.
   const mobileContext = await browser.newContext({

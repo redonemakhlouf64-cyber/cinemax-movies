@@ -97,28 +97,24 @@ changed because the audit ran against a newer build.
 
 ### Live deployments
 
-| Item | `d85db22` | `316cf23` |
-| --- | --- | --- |
-| Pages run | `47569744188` — success | `47574018401` — success |
-| Deployed HTML | `200`, correct title | `200`, correct title |
-| Deployed CSS | `content-visibility` present | `content-visibility` present |
-| Cold live hero | **53.5 s** | **9.94 s** |
-| Stock `verify:live` | failed at the 30 s h1 wait | 19/23 checks |
+| Item | `d85db22` | `316cf23` | `dcf932e` |
+| --- | --- | --- | --- |
+| Pages run | `47569744188` — success | `47574018401` — success | `47620132823` — success |
+| Deployed HTML | `200`, correct title | `200`, correct title | `200`, correct title |
+| Cold live hero | **53.5 s** | **9.94 s** | 9.9 s class |
+| `browse/watchable.json` | absent | absent | `200`, 10,145 bytes |
+| Stock `verify:live` | failed at the 30 s h1 wait | 19/23 | **21/23** |
 
-The `316cf23` live verification passed the homepage, hero, detail, real
-playback, 16 subtitle languages, Arabic RTL cue, series rows, mobile, landscape,
-page exceptions and media-host checks. Its four failures were:
+The `dcf932e` live verification passed the homepage, hero, 38 sections, 41
+watchable badges, 622 posters, watchable browse (48 links / 24 badges), detail,
+real playback at 1.62 s, 16 subtitle languages, Arabic RTL cue, series rows,
+mobile, landscape, page exceptions and media-host checks.
 
-1. `/browse?watchable=1` had no cards within the script's 2.5 s settle because it
-   was downloading the 30 MB `browse/all.json`. A direct measurement put the
-   first live card at **100.4 s** (7.5 MB transferred, 31.3 MB decoded).
-2. The same browse check then reported zero watchable badges.
-3–4. The console/failed-request checks counted the expected GitHub Pages SPA
-   fallback `404` responses for `/browse`, `/title/*` and `/watch/*`. The routes
-   rendered correctly; this is the false-positive class described in F-001.
-
-The watchable index removes cause 1–2. The SPA-404 accounting is already owned
-by Agent 2's F-001; do not suppress it until the route-render check exists.
+The only two failures are the console/failed-request checks counting the expected
+GitHub Pages SPA fallback `404` responses for `/browse`, `/title/*` and
+`/watch/*`. The routes rendered and every functional assertion passed. This is
+the F-001 false-positive class; it is tracked in issue #4 and must be fixed by a
+route-render-aware check, not by blanket suppression.
 
 ### Main worktree, observed but not committed here
 

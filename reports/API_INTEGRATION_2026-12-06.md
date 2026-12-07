@@ -26,15 +26,16 @@ Research from the connected `apis-io` catalog, followed by two additions that us
 ## Verification
 
 - `npm run typecheck` — pass.
-- `npm run test:providers:unit` — 58/58 pass.
+- `npm run test:providers:unit` — 59/59 pass.
 - `npm run lint` — 0 errors, 7 pre-existing warnings.
 - `npm run build` — pass.
 - AniList refresh — 37/37 batches, 1,443 records, 0 failures.
-- TMDB enrichment — skipped honestly because no credential was available; scaffold and report record the omission.
+- TMDB id resolution — ran live with the owner-supplied v3 key: 10/10 batch records resolved, 18/18 published mappings verified exact. TMDB enrichment itself was not rerun in this batch; see `reports/TMDB_NEXSTREAM_EXECUTION.md`.
 
 ## Follow-up
 
-- Add `TMDB_API_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) and optionally `TMDB_WATCH_REGIONS` as repository secrets/variables.
-- Run **Resolve TMDB ids** then **TMDB enrichment**; review `reports/TMDB_ENRICHMENT.md`.
+- `NEXSTREAM_API_KEY` and `TMDB_API_KEY` are present as repository secrets. `TMDB_API_READ_ACCESS_TOKEN` is optional; if present alongside the supplied v3 key, the v3 key is preferred.
+- Run **Resolve TMDB ids** then **TMDB enrichment**; review `reports/TMDB_ID_VERIFICATION.md` and `reports/TMDB_ENRICHMENT.md`.
+- The live NexStream audit is blocked downstream by `embedmaster.link` returning 403 with `X-Frame-Options: sameorigin`; see `reports/NEXSTREAM_AUDIT.md`.
 - GitHub and Supabase authentication remain separate blockers.
 - Review terms again before any commercial launch, especially TMDB commercial use and JustWatch attribution.

@@ -1,9 +1,110 @@
 {
-  "version": 1,
-  "generatedAt": "2026-12-06T11:14:47.889Z",
+  "version": 2,
+  "generatedAt": "2026-12-07T17:42:48.341Z",
   "provider": "nexstream-codespecter",
-  "configured": false,
-  "browserVerified": false,
-  "records": [],
-  "note": "NEXSTREAM_API_KEY was not present. No URL was generated and no playback claim was made."
+  "configured": true,
+  "browserVerified": true,
+  "note": "ID resolved means the target matches the published TMDB map. URL generated means the documented route was built. HTTP response is a direct request. Iframe loaded means a real browser attached the provider frame. Video observed means a media element had readyState >= 2 or currentTime > 0. Correct content remains false because the cross-origin player does not expose an authoritative frame-level title/episode. Rights and territory permission remain unknown unless separately reviewed.",
+  "records": [
+    {
+      "titleId": "m-597",
+      "label": "Titanic (1997)",
+      "mediaType": "movie",
+      "tmdbId": 597,
+      "idResolved": true,
+      "mapEvidence": "Documented NexStream movie example /embed/movie/597; catalogue title Titanic (1997), IMDb tt0120338.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/597?apikey=%5Bredacted%5D",
+      "httpStatus": null,
+      "contentType": null,
+      "responseIsHtml": false,
+      "finalUrl": null,
+      "httpError": "fetch failed",
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/597?apikey=%5Bredacted%5D",
+      "providerTitle": "Titanic | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/movie/597",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "cfMitigated": "challenge",
+          "xFrameOptions": "SAMEORIGIN"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T17:42:48.341Z",
+      "browser": {
+        "title": "Titanic | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/movie/597",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "t-82",
+      "label": "Game of Thrones (2011) — S1 E1",
+      "mediaType": "tv",
+      "tmdbId": 1399,
+      "season": 1,
+      "episode": 1,
+      "idResolved": true,
+      "mapEvidence": "Documented NexStream TV example /embed/tv/1399/1/1; catalogue title Game of Thrones (2011), IMDb tt0944947.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/tv/1399/1/1?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/tv/1399/1/1?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/tv/1399/1/1?apikey=%5Bredacted%5D",
+      "providerTitle": "Game of Thrones — S01E01 | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/tv/1399/1/1",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "cfMitigated": "challenge",
+          "xFrameOptions": "SAMEORIGIN"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T17:42:48.341Z",
+      "browser": {
+        "title": "Game of Thrones — S01E01 | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/tv/1399/1/1",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    }
+  ]
 }

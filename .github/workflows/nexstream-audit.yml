@@ -22,6 +22,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate audit targets from resolved ids
+        run: node scripts/build-nexstream-targets.mjs
+
       - name: Audit documented embed routes
         env:
           NEXSTREAM_API_KEY: ${{ secrets.NEXSTREAM_API_KEY }}

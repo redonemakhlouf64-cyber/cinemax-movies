@@ -1,30 +1,36 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { readdir, readFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import test from 'node:test'
 
 const root = process.cwd()
-const skippedDirs = new Set(['node_modules', '.git', 'dist', 'dist-a11y', 'dist-perf', 'dist-test', '.data-cache', 'test-results', 'playwright-report', 'screenshots'])
 const skippedFiles = new Set(['package-lock.json'])
 
-async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true })
-  const files = []
-  for (const entry of entries) {
-    if (entry.isDirectory()) {
-      if (skippedDirs.has(entry.name)) continue
-      files.push(...await walk(path.join(dir, entry.name)))
-    } else if (entry.isFile() && !skippedFiles.has(entry.name)) {
-      files.push(path.join(dir, entry.name))
-    }
-  }
-  return files
+/**
+ * Scan only files that git considers part of the repository: tracked files plus
+ * untracked files that are not ignored. Local integration credentials live in
+ * `.env.local`, and the build-generated provider config is gitignored. Both are
+ * intentionally present during a live audit and must not be treated as
+ * committed secrets.
+ */
+async function repositoryFiles() {
+  const listed = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  if (listed.status !== 0) throw new Error(listed.stderr || 'git ls-files failed')
+  return listed.stdout
+    .split('\0')
+    .filter(Boolean)
+    .map((relative) => path.join(root, relative))
+    .filter((file) => !skippedFiles.has(path.basename(file)))
+    .filter((file) => existsSync(file))
 }
 
 test('no provider key, TMDB bearer token or JWT is committed', async () => {
-  const files = await walk(root)
+  const files = await repositoryFiles()
   const findings = []
   const patterns = [
     { name: 'NexStream key', pattern: /nx_(?!test|unit|fake|redacted)[A-Za-z0-9_-]{20,}/g },

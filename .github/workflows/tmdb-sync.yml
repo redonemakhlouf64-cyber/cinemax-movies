@@ -1,0 +1,74 @@
+name: Resolve TMDB ids
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Maximum movie/TV/anime records to resolve in this run'
+        type: number
+        default: 250
+  schedule:
+    # Monday 05:13 UTC, after the catalogue sync window.
+    - cron: '13 5 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmdb-id-sync
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve ids
+        env:
+          TMDB_API_READ_ACCESS_TOKEN: ${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/tmdb-resolve-ids.mjs --limit=${{ inputs.limit || 250 }}
+
+      - name: Verify published ids against live TMDB
+        env:
+          TMDB_API_READ_ACCESS_TOKEN: ${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/verify-tmdb-ids.mjs --limit=50
+
+      - name: Generate NexStream audit targets from resolved ids
+        run: node scripts/build-nexstream-targets.mjs
+
+      - name: Enrich official trailers and watch availability
+        env:
+          TMDB_API_READ_ACCESS_TOKEN: ${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_WATCH_REGIONS: ${{ vars.TMDB_WATCH_REGIONS || 'US,GB,EG,SA,AE' }}
+        run: node scripts/tmdb-enrich.mjs --limit=${{ inputs.limit || 250 }}
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Commit id map and enrichment
+        run: |
+          git config user.name "CINEMAX TMDB Bot"
+          git config user.email "cinemax-tmdb@users.noreply.github.com"
+          git add public/data/providers/tmdb-ids.json public/data/providers/tmdb-enrichment.json config/nexstream-audit-targets.json reports/TMDB_ID_RESOLUTION.md reports/TMDB_ID_VERIFICATION.md reports/tmdb-id-verification.json reports/TMDB_ENRICHMENT.md reports/NEXSTREAM_TARGETS.md
+          if git diff --cached --quiet; then
+            echo "No TMDB id or enrichment changes."
+            exit 0
+          fi
+          git commit -m "data: resolve TMDB ids and enrichment [$(date -u +%Y-%m-%d)]"
+          git push

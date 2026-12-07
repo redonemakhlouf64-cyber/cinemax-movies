@@ -64,6 +64,9 @@ jobs:
       - name: Reapply content policy to anime
         run: node scripts/import-anime.mjs
 
+      - name: Refresh AniList trailer map
+        run: npm run anilist:trailers
+
       - name: Import catalogue and screen every record
         run: node scripts/import-movies.mjs
 

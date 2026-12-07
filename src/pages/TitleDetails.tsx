@@ -9,7 +9,9 @@ import {
   Heart,
   Check,
   Clock,
+  ExternalLink,
   Film,
+  Globe2,
   Layers,
   Lock,
   Play,
@@ -24,8 +26,11 @@ import { useWatchlist } from '../context/WatchlistContext'
 import { useStreaming } from '../context/StreamingContext'
 import { useAuth } from '../context/AuthContext'
 import { useAsync } from '../hooks/useAsync'
+import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
+import { resolveTitleTmdbId, isExternalPlaybackEligible } from '../services/providers/tmdb/id-map'
+import { loadTitleExtras, providerLogoUrl } from '../services/providers/title-extras'
 import { formatDate, formatNumber, formatRating, genreLabel, languageName } from '../i18n'
 import { SmartImage } from '../components/ui/SmartImage'
 import { TitleCard } from '../components/title/TitleCard'
@@ -33,6 +38,18 @@ import { MovieGrid } from '../components/title/MovieGrid'
 import { RatingWidget } from '../components/title/RatingWidget'
 import { SignInModal } from '../components/auth/SignInModal'
 import styles from './TitleDetails.module.css'
+
+const REGION_LABELS: Record<string, { en: string; ar: string }> = {
+  US: { en: 'United States', ar: 'الولايات المتحدة' },
+  GB: { en: 'United Kingdom', ar: 'المملكة المتحدة' },
+  EG: { en: 'Egypt', ar: 'مصر' },
+  SA: { en: 'Saudi Arabia', ar: 'السعودية' },
+  AE: { en: 'United Arab Emirates', ar: 'الإمارات' },
+}
+
+function regionLabel(code: string, lang: 'en' | 'ar'): string {
+  return REGION_LABELS[code]?.[lang] ?? code
+}
 
 export default function TitleDetails() {
   const { id = '' } = useParams()
@@ -48,6 +65,11 @@ export default function TitleDetails() {
     [item?.id, item?.type],
   )
   const resolved = useMemo(() => (item ? resolve(item.id) : null), [item, resolve])
+  const nexStream = useNexStream()
+  const { data: extras } = useAsync(
+    () => (item ? loadTitleExtras(item) : Promise.resolve(null)),
+    [item?.id, item?.type],
+  )
   const [season, setSeason] = useState(1)
   const [episodeQuery, setEpisodeQuery] = useState('')
   const [copied, setCopied] = useState(false)
@@ -150,7 +172,26 @@ export default function TitleDetails() {
   }
 
   const isSeries = item.type !== 'movie'
-  const canWatch = Boolean(resolved?.sources.length)
+  const internalWatchable = Boolean(resolved?.sources.length)
+  const tmdbId = resolveTitleTmdbId(item, nexStream.idMap)
+  const externalEligible = nexStream.status === 'ready' && Boolean(tmdbId) && isExternalPlaybackEligible(item)
+  const firstExternalEpisode = isSeries
+    ? episodeData?.seasons
+        .filter((entry) => entry.season > 0)
+        .map((entry) => {
+          const episode = entry.episodes.find((candidate) => Number.isSafeInteger(candidate.number) && (candidate.number ?? 0) > 0)
+          return episode ? { season: entry.season, episode } : null
+        })
+        .find((entry) => entry !== null) ?? null
+    : null
+  const externalMovie = externalEligible && !isSeries
+  const externalSeries = externalEligible && isSeries && Boolean(firstExternalEpisode)
+  const canWatch = internalWatchable || externalMovie || externalSeries
+  const watchHref = internalWatchable
+    ? `/watch/${item.id}`
+    : externalSeries && firstExternalEpisode
+      ? `/watch/${item.id}?season=${firstExternalEpisode.season}&episode=${firstExternalEpisode.episode.number}`
+      : `/watch/${item.id}`
   const activeSeason = episodeData?.seasons.find((entry) => entry.season === season) ?? episodeData?.seasons[0]
   const episodeNeedle = episodeQuery.trim().toLowerCase()
   const visibleEpisodes = activeSeason?.episodes.filter((episode) => {
@@ -175,6 +216,9 @@ export default function TitleDetails() {
       ? `${Math.floor(item.runtime / 60)} ${t('common.hours')} ${item.runtime % 60} ${t('common.min')}`
       : `${item.runtime} ${t('details.minutes')}`
     : ''
+  const trailer = extras?.trailer ?? null
+  const watch = extras?.watch ?? null
+  const watchRegion = watch ? regionLabel(watch.region, lang) : ''
 
   return (
     <div className={`page ${styles.page}`}>
@@ -208,7 +252,8 @@ export default function TitleDetails() {
                 {item.status ? <span className={styles.status}>{item.status}</span> : null}
                 {canWatch ? (
                   <span className={styles.watchableBadge}>
-                    <BadgeCheck size={12} aria-hidden="true" /> {t('player.available')}
+                    {internalWatchable ? <BadgeCheck size={12} aria-hidden="true" /> : <Globe2 size={12} aria-hidden="true" />}{' '}
+                    {internalWatchable ? t('player.available') : t('player.externalAvailable')}
                   </span>
                 ) : null}
               </div>
@@ -269,9 +314,9 @@ export default function TitleDetails() {
                 <div className={styles.actions}>
                   {canWatch ? (
                     <Link
-                      to={`/watch/${item.id}`}
+                      to={watchHref}
                       className={`btn btn--gold ${styles.watchNow}`}
-                      data-testid="watch-now"
+                      data-testid={internalWatchable ? 'watch-now' : 'external-watch-now'}
                       onClick={(event) => {
                         // Browsing is open to everyone; only the act of
                         // watching asks for an account.
@@ -281,7 +326,7 @@ export default function TitleDetails() {
                       }}
                     >
                       <Play size={15} fill="currentColor" aria-hidden="true" />
-                      {t('player.watchNow')}
+                      {internalWatchable ? t('player.watchNow') : t('player.externalWatch')}
                     </Link>
                   ) : (
                     <span className={styles.unavailableButton} data-testid="playback-unavailable">
@@ -289,6 +334,19 @@ export default function TitleDetails() {
                       {t('player.notAvailable')}
                     </span>
                   )}
+                  {trailer ? (
+                    <a
+                      href={trailer.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="btn btn--quiet"
+                      data-testid="watch-trailer"
+                      title={trailer.source === 'TMDB' ? t('details.trailerViaTmdb') : t('details.trailerViaAniList')}
+                    >
+                      <Play size={14} aria-hidden="true" />
+                      {t('details.trailer')}
+                    </a>
+                  ) : null}
                   <button
                     type="button"
                     className={`btn ${has(item.id) ? 'btn--gold' : 'btn--quiet'}`}
@@ -461,7 +519,8 @@ export default function TitleDetails() {
                     <span>{visibleEpisodes.length} / {activeSeason.episodes.length}</span>
                   </label>
                   <p className={styles.episodeNotice}>
-                    <Lock size={13} aria-hidden="true" /> {t('player.allEpisodesUnavailable')}
+                    {externalSeries ? <Globe2 size={13} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}
+                    {externalSeries ? t('player.externalSourceBody') : t('player.allEpisodesUnavailable')}
                   </p>
                   <ol className={styles.episodes} data-testid="episode-list">
                     {visibleEpisodes.map((episode) => (
@@ -475,10 +534,21 @@ export default function TitleDetails() {
                           {episode.runtime ? <span>{episode.runtime} min</span> : null}
                           {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
                         </span>
-                        <span className={styles.episodeUnavailable} title={t('player.episodeUnavailable')}>
-                          <Lock size={12} aria-hidden="true" />
-                          <span>{t('player.notAvailable')}</span>
-                        </span>
+                        {externalSeries && activeSeason.season > 0 && Number.isSafeInteger(episode.number) && (episode.number ?? 0) > 0 ? (
+                          <Link
+                            to={`/watch/${item.id}?season=${activeSeason.season}&episode=${episode.number}`}
+                            className={styles.episodeExternalLink}
+                            data-testid="episode-watch"
+                          >
+                            <Globe2 size={12} aria-hidden="true" />
+                            <span>{t('player.externalWatch')}</span>
+                          </Link>
+                        ) : (
+                          <span className={styles.episodeUnavailable} title={t('player.episodeUnavailable')}>
+                            <Lock size={12} aria-hidden="true" />
+                            <span>{t('player.notAvailable')}</span>
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ol>
@@ -512,23 +582,60 @@ export default function TitleDetails() {
             <span className="eyebrow">{t('player.source')}</span>
             {canWatch ? (
               <>
-                <h3><BadgeCheck size={16} aria-hidden="true" /> {t('player.available')}</h3>
-                <p>{resolved?.sources[0]?.providerName} · {resolved?.sources[0]?.license}</p>
+                <h3>
+                  {internalWatchable ? <BadgeCheck size={16} aria-hidden="true" /> : <Globe2 size={16} aria-hidden="true" />}{' '}
+                  {internalWatchable ? t('player.available') : t('player.externalAvailable')}
+                </h3>
+                <p>
+                  {internalWatchable
+                    ? `${resolved?.sources[0]?.providerName} · ${resolved?.sources[0]?.license}`
+                    : t('player.externalSourceBody')}
+                </p>
                 <p className={styles.availabilityMeta}>
-                  {resolved?.sources[0]?.subtitles.length ? (
+                  {internalWatchable && resolved?.sources[0]?.subtitles.length ? (
                     <span><Captions size={12} aria-hidden="true" /> {resolved.sources[0].subtitles.length} {t('player.languages')}</span>
                   ) : null}
-                  <span>{resolved?.sources[0]?.jurisdiction}</span>
+                  {internalWatchable ? <span>{resolved?.sources[0]?.jurisdiction}</span> : <span>{t('player.externalStatus')}</span>}
                 </p>
-                <Link to={`/watch/${item.id}`} className="btn btn--gold">{t('player.watch')}</Link>
+                <Link to={watchHref} className="btn btn--gold">{t('player.watch')}</Link>
               </>
             ) : (
               <>
                 <h3><Lock size={15} aria-hidden="true" /> {t('player.notAvailable')}</h3>
-                <p>{t('player.unavailableBody')}</p>
+                <p>{isSeries && !tmdbId ? t('player.externalMissingId') : t('player.unavailableBody')}</p>
               </>
             )}
           </div>
+          {watch ? (
+            <div className={`${styles.infoCard} ${styles.watchCard}`} data-testid="watch-providers">
+              <h2 className={styles.infoTitle}>{t('details.whereToWatch')}</h2>
+              <p className={styles.watchRegion}>{watchRegion}</p>
+              <div className={styles.watchGroups}>
+                {watch.groups.map((group) => (
+                  <div key={group.key} className={styles.watchGroup}>
+                    <span className={styles.watchGroupLabel}>{t(`details.watch.${group.key}`)}</span>
+                    <div className={styles.providerChips}>
+                      {group.providers.map((provider) => {
+                        const logo = providerLogoUrl(provider.logoPath)
+                        return (
+                          <span key={provider.id} className={styles.providerChip} title={provider.name}>
+                            {logo ? <img src={logo} alt="" width={20} height={20} loading="lazy" /> : null}
+                            <span>{provider.name}</span>
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {watch.link ? (
+                <a href={watch.link} target="_blank" rel="noreferrer noopener" className={styles.watchLink}>
+                  {t('details.availabilityOnTmdb')} <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              ) : null}
+              <p className={styles.watchAttribution}>{t('details.availabilityAttribution')}</p>
+            </div>
+          ) : null}
           <div className={styles.infoCard}>
             <h2 className={styles.infoTitle}>{t('details.details')}</h2>
             <dl className={styles.infoList}>
@@ -671,7 +778,7 @@ export default function TitleDetails() {
           setSignInOpen(false)
           // Return the visitor to the exact title they asked for rather than
           // dropping them on the homepage.
-          navigate(`/watch/${item.id}`)
+          navigate(watchHref)
         }}
       />
     </div>

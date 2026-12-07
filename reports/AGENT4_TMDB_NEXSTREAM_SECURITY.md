@@ -45,9 +45,11 @@ described as secret.
 - TMDB: the supplied v3 key authenticated live `/movie` and `/tv` requests.
   18/18 published mappings passed exact title/year verification.
 - NexStream: the supplied `nx_…` key generated all 12 documented movie/TV URLs.
-  The provider shell returned HTTP 200 and loaded all 12 iframes. Its page title
-  matched 11/12 targets; the Princess Mononoke shell stayed at
-  "Resolving sources..." and did not expose a matching title.
+  The latest 12-target retry returned HTTP 200 for 11/12 direct checks, loaded
+  10/12 iframes, and matched 6/12 provider titles; an earlier clean run reached
+  12/12 frames and 11/12 titles. The provider is flaky, but no run observed a
+  video. The Princess Mononoke shell stayed at "Resolving sources..." and did
+  not expose a matching title.
 - The key was exercised from the owner's GitHub Pages frame origin, not only
   from `about:blank`.
 - The audit never wrote the unredacted key; URLs are redacted with

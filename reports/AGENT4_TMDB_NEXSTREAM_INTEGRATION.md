@@ -90,18 +90,20 @@ only from gitignored `.env.local`.
 | Production build | pass |
 | Live TMDB resolution (10-record batch) | 10/10 resolved |
 | Live TMDB strict verification (all published mappings) | 18/18 exact title/year |
-| Live NexStream browser audit (12 targets) | 12/12 ids, URLs, HTTP 200, and iframes; 11/12 provider title matches; **0/12 videos** |
+| Live NexStream browser audit (12 targets) | latest retry: 11/12 HTTP 200, 10/12 iframes, 6/12 titles; clean run: 12/12 iframes, 11/12 titles; **0/12 videos in every run** |
 | Earlier NexStream retry | provider/network flaky (9/12 HTTP, 8/12 frames, 5/12 titles); **0 videos in every run** |
 
 ### Live provider finding
 
-The provider shell loaded and its page title matched 11 of the 12 requested
-movies and TV episodes; the Princess Mononoke shell stayed at "Resolving
-sources..." and did not expose a title. Its inner player URL
-(`https://embedmaster.link/…`) returned 403 and
+Across retries, the provider shell loaded between 8 and 12 of 12 frames and
+matched titles in 5 to 12 of 12. In the latest 12-target retry it loaded 10/12
+frames and matched 6/12 titles; the Princess Mononoke shell stayed at
+"Resolving sources..." and did not expose a title. When the shell resolved
+sources, its inner player URL (`https://embedmaster.link/…`) returned 403 and
 `X-Frame-Options: sameorigin`, so Chromium blocked it and no `<video>` element
-appeared. This is a provider-side playback failure. The integration is wired,
-but the external player is not usable until the provider fixes that host.
+appeared. This is a provider-side playback and stability failure. The
+integration is wired, but the external player is not usable until the provider
+fixes that host.
 
 ## Limits that must not be overstated
 
@@ -115,6 +117,8 @@ but the external player is not usable until the provider fixes that host.
   `PERMISSION_UNKNOWN`.
 - The provider key is visible in the public iframe URL. Domain locking is the
   only control; rotation requires a provider action and a rebuild.
+- Provider availability is unstable; frame and title-match counts vary by
+  retry, so a single run is not a reliable availability signal.
 - The provider can change or remove the embed contract; the audit workflow
   should be run regularly.
 

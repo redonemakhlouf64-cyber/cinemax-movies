@@ -119,20 +119,21 @@ domain-locked key was exercised from the intended origin.
 | --- | ---: |
 | IDs resolved from the published map | 12/12 |
 | URLs generated | 12/12 |
-| HTTP responses | 12/12 returned 200 HTML |
-| Provider iframes loaded | 12/12 |
-| Provider page title matched requested title/episode | 11/12 (Princess Mononoke stayed at "Resolving sources...") |
-| Videos observed | **0/12** |
+| HTTP responses | latest retry 11/12 returned 200 HTML; clean run 12/12 |
+| Provider iframes loaded | latest retry 10/12; clean run 12/12 |
+| Provider page title matched requested title/episode | latest retry 6/12; clean run 11/12 |
+| Videos observed | **0/12 in every run** |
 | Correct video content confirmed | **0/12** |
 | Rights status | `PERMISSION_UNKNOWN` for all |
 
 ### What the browser actually found
 
-For every movie and TV target, the provider shell loaded and its page title
-identified the correct requested title and, for TV, the correct `S01E01`
-marker. The shell then embedded `https://embedmaster.link/…`. That downstream
-host returned **403** and sent `X-Frame-Options: sameorigin`, so Chromium
-refused to display it. No `<video>` element existed to observe.
+The provider is flaky. In the latest 12-target retry, 10/12 shells loaded and
+6/12 exposed the correct requested title or `S01E01` marker; an earlier clean
+run reached 12/12 frames and 11/12 title matches. Where the shell resolved
+sources, it embedded `https://embedmaster.link/…`. That downstream host
+returned **403** and sent `X-Frame-Options: sameorigin`, so Chromium refused to
+display it. No `<video>` element existed to observe in any run.
 
 This is a provider-side playback failure, not a failure to resolve the id and
 not a 200-status claim. The audit records the three states separately:
@@ -147,14 +148,12 @@ working until the provider fixes or replaces the downstream host.
 The full per-target evidence is summarised in
 `reports/NEXSTREAM_AUDIT_RUN_HISTORY.md`. The latest generated
 `reports/NEXSTREAM_AUDIT.md` and
-`public/data/providers/nexstream-audit.json` contain the final 12-target run
-from the real Pages origin: 12/12 ids, URLs, HTTP 200, and iframes; 11/12
-provider title matches; 0/12 videos. The Princess Mononoke shell stayed at
-"Resolving sources..." and did not expose a title. An earlier 12-target retry
-at 14:10 UTC produced 9/12 HTTP 200 responses, 8/12 loaded frames, 5/12
-matching titles, and 0/12 videos, with `net::ERR_CONNECTION_CLOSED`, `fetch
-failed`, and navigation timeouts. The provider is not stable enough to call
-playback available.
+`public/data/providers/nexstream-audit.json` contain the 18:04 UTC 12-target
+retry from the real Pages origin: 12/12 ids and URLs, 11/12 HTTP 200, 10/12
+iframes, 6/12 provider title matches, and 0/12 videos. An earlier clean
+12-target run reached 12/12 frames and 11/12 titles, and a 14:10 UTC retry
+produced 9/12 HTTP 200, 8/12 frames, 5/12 titles, and 0/12 videos. The provider
+is flaky; no run observed a video, and the downstream host remains blocked.
 
 ## 6. GitHub Pages build configuration
 
@@ -198,7 +197,7 @@ TMDB credentials never enter the browser.
 | Content policy | 42/42 pass |
 | Production build | pass |
 | TMDB id verification | 18/18 exact matches |
-| NexStream live browser audit | 12/12 shells; 11/12 title matches; 0/12 videos |
+| NexStream live browser audit | latest retry 10/12 shells, 6/12 title matches; clean run 12/12 shells, 11/12 titles; **0/12 videos in every run** |
 
 ### Failures encountered and resolved
 

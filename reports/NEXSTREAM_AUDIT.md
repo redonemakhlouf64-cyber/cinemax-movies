@@ -15,7 +15,7 @@ Selection: all 12 generated targets
 - Videos observed: 0/12
 - Correct video content confirmed: 0/12
 
-The browser recorded these external errors: Failed to load resource: net::ERR_CONNECTION_CLOSED. The provider shell resolves the requested TMDB title, but its inner video host refuses framing, so no video element exists to observe.
+The browser recorded these external errors: Failed to load resource: net::ERR_CONNECTION_CLOSED. Where the provider shell resolves the requested title, its inner video host refuses framing, so no video element exists to observe.
 
 | Title | Type | TMDB | ID resolved | URL generated | HTTP | Iframe loaded | Video observed | Provider title matched | Correct video content | Rights | Classification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

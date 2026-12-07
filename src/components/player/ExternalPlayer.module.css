@@ -1,10 +1,10 @@
 .wrap {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  background: var(--gradient-surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), var(--shadow-glow);
 }
 
 .frame {
@@ -31,7 +31,7 @@
   justify-content: center;
   gap: 10px;
   background: rgba(3, 5, 8, .72);
-  color: rgba(245, 243, 238, .82);
+  color: rgba(245, 247, 252, .82);
   font-size: 10px;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -81,8 +81,8 @@
   justify-content: space-between;
   gap: 18px;
   padding: 14px 18px;
-  border-top: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .03), transparent);
+  border-top: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(41, 152, 255, .06), transparent);
 }
 
 .provider {
@@ -123,10 +123,10 @@
 
 .externalBadge {
   padding: 4px 8px;
-  border: 1px solid rgba(214, 183, 122, .35);
+  border: 1px solid rgba(41, 152, 255, .35);
   border-radius: 999px;
   color: var(--accent);
-  background: rgba(214, 183, 122, .07);
+  background: rgba(41, 152, 255, .07);
   font-size: 8.5px;
   letter-spacing: .13em;
   text-transform: uppercase;

@@ -33,7 +33,7 @@ export class ErrorBoundary extends Component<BoundaryProps, BoundaryState> {
                 ? 'قاطع خطأ غير متوقع هذه الصفحة. أعد التحميل للمحاولة مجدداً.'
                 : 'An unexpected error interrupted this page. Reload to try again.'}
             </p>
-            <button type="button" className="btn btn--gold" onClick={() => window.location.reload()}>
+            <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
               {arabic ? 'إعادة التحميل' : 'Reload'}
             </button>
           </div>

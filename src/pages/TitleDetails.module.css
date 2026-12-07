@@ -4,6 +4,20 @@
   isolation: isolate;
 }
 
+.hero::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 18%;
+  inset-inline-start: 32%;
+  z-index: -1;
+  width: min(520px, 46vw);
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(22, 119, 255, 0.12);
+  filter: blur(110px);
+  pointer-events: none;
+}
+
 .backdrop {
   position: absolute;
   inset: 0;
@@ -25,8 +39,8 @@
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(180deg, rgba(8, 10, 15, 0.72) 0%, rgba(8, 10, 15, 0.5) 22%, rgba(8, 10, 15, 0.9) 78%, var(--bg) 100%),
-    linear-gradient(90deg, rgba(8, 10, 15, 0.9) 0%, rgba(8, 10, 15, 0.35) 60%, rgba(8, 10, 15, 0.6) 100%);
+    linear-gradient(180deg, rgba(5, 7, 13, 0.72) 0%, rgba(5, 7, 13, 0.5) 22%, rgba(5, 7, 13, 0.9) 78%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(5, 7, 13, 0.9) 0%, rgba(5, 7, 13, 0.35) 60%, rgba(5, 7, 13, 0.6) 100%);
 }
 
 .heroInner {
@@ -68,10 +82,10 @@ html[dir='rtl'] .back {
 }
 
 .poster {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid rgba(245, 243, 238, 0.14);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(101, 183, 255, 0.24);
+  box-shadow: var(--shadow-lg), 0 30px 70px -34px rgba(22, 119, 255, 0.42);
   background: var(--surface);
 }
 
@@ -139,7 +153,7 @@ html[dir='rtl'] .title {
 
 .tagline {
   margin-top: 16px;
-  color: var(--accent);
+  color: var(--accent-muted);
   font-family: var(--font-display);
   font-size: clamp(17px, 1.6vw, 22px);
   font-style: italic;
@@ -191,7 +205,7 @@ html[dir='rtl'] .meta {
   gap: 18px;
   margin-top: 28px;
   padding-top: 22px;
-  border-top: 1px solid rgba(245, 243, 238, 0.14);
+  border-top: 1px solid rgba(245, 247, 252, 0.14);
 }
 
 .ratingBlock {
@@ -291,7 +305,7 @@ html[dir='rtl'] .sectionTitle {
 .overview {
   margin-top: 18px;
   max-width: 74ch;
-  color: rgba(245, 243, 238, 0.78);
+  color: rgba(245, 247, 252, 0.78);
   font-size: 15.5px;
   line-height: 1.9;
   white-space: pre-line;
@@ -414,9 +428,10 @@ html[dir='rtl'] .episodeTitle {
 
 .infoCard {
   padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .infoTitle {
@@ -508,9 +523,10 @@ html[dir='rtl'] .infoList dt {
 
 .sourceCard {
   padding: 20px 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: rgba(16, 24, 39, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .sourceCard h3 {
@@ -687,10 +703,10 @@ html[dir='rtl'] .typeIcon span {
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
-  border: 1px solid rgba(214, 183, 122, .35);
+  border: 1px solid rgba(41, 152, 255, .35);
   border-radius: 999px;
   color: var(--accent);
-  background: rgba(214, 183, 122, .06);
+  background: rgba(41, 152, 255, .06);
   font-size: 8.5px;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -713,7 +729,7 @@ html[dir='rtl'] .watchableBadge {
   gap: 7px;
   min-height: 42px;
   padding: 0 14px;
-  border: 1px dashed rgba(245, 243, 238, .24);
+  border: 1px dashed rgba(245, 247, 252, .24);
   border-radius: var(--radius-sm);
   color: var(--text-tertiary);
   font-size: 9.5px;
@@ -748,7 +764,7 @@ html[dir='rtl'] .unavailableButton {
 }
 
 .seasonTab:hover { color: var(--accent); border-color: var(--accent-muted); }
-.seasonTabActive { color: var(--accent); border-color: var(--accent); background: rgba(214, 183, 122, .08); }
+.seasonTabActive { color: var(--accent); border-color: var(--accent); background: rgba(41, 152, 255, .08); }
 
 html[dir='rtl'] .seasonTab {
   letter-spacing: 0;
@@ -812,8 +828,8 @@ html[dir='rtl'] .episodeUnavailable span { max-width: 160px; }
 
 .availabilityYes {
   border-style: solid;
-  border-color: rgba(214, 183, 122, .3);
-  background: linear-gradient(145deg, rgba(214, 183, 122, .09), transparent 60%), var(--surface);
+  border-color: rgba(41, 152, 255, .3);
+  background: linear-gradient(145deg, rgba(41, 152, 255, .09), transparent 60%), var(--surface);
 }
 
 .availabilityCard h3 {

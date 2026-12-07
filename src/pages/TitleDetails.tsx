@@ -148,7 +148,7 @@ export default function TitleDetails() {
         <div className="error-panel">
           <h2>{t('browse.error.title')}</h2>
           <p>{t('browse.error.body')}</p>
-          <button type="button" className="btn btn--gold" onClick={retry}>
+          <button type="button" className="btn btn--primary" onClick={retry}>
             {t('browse.retry')}
           </button>
         </div>
@@ -163,7 +163,7 @@ export default function TitleDetails() {
           <span className="eyebrow">{t('notfound.eyebrow')}</span>
           <h2 style={{ marginTop: 18 }}>{t('details.notFound.title')}</h2>
           <p>{t('details.notFound.body')}</p>
-          <Link to="/browse" className="btn btn--gold">
+          <Link to="/browse" className="btn btn--primary">
             {t('details.back')}
           </Link>
         </div>
@@ -315,7 +315,7 @@ export default function TitleDetails() {
                   {canWatch ? (
                     <Link
                       to={watchHref}
-                      className={`btn btn--gold ${styles.watchNow}`}
+                      className={`btn btn--primary ${styles.watchNow}`}
                       data-testid={internalWatchable ? 'watch-now' : 'external-watch-now'}
                       onClick={(event) => {
                         // Browsing is open to everyone; only the act of
@@ -349,7 +349,7 @@ export default function TitleDetails() {
                   ) : null}
                   <button
                     type="button"
-                    className={`btn ${has(item.id) ? 'btn--gold' : 'btn--quiet'}`}
+                    className={`btn ${has(item.id) ? 'btn--primary' : 'btn--quiet'}`}
                     onClick={() => toggle(item)}
                     aria-pressed={has(item.id)}
                   >
@@ -358,7 +358,7 @@ export default function TitleDetails() {
                   </button>
                   <button
                     type="button"
-                    className={`btn ${hasFavorite(item.id) ? 'btn--gold' : 'btn--quiet'}`}
+                    className={`btn ${hasFavorite(item.id) ? 'btn--primary' : 'btn--quiet'}`}
                     onClick={() => toggleFavorite(item)}
                     aria-pressed={hasFavorite(item.id)}
                   >
@@ -381,7 +381,7 @@ export default function TitleDetails() {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>{t('details.overview')}</h2>
             {item.overview ? (
-              <p className={styles.overview}>{item.overview}</p>
+              <p className={styles.overview} dir="auto">{item.overview}</p>
             ) : (
               <p className={`${styles.overview} ${styles.muted}`}>{t('details.noOverview')}</p>
             )}
@@ -597,7 +597,7 @@ export default function TitleDetails() {
                   ) : null}
                   {internalWatchable ? <span>{resolved?.sources[0]?.jurisdiction}</span> : <span>{t('player.externalStatus')}</span>}
                 </p>
-                <Link to={watchHref} className="btn btn--gold">{t('player.watch')}</Link>
+                <Link to={watchHref} className="btn btn--primary">{t('player.watch')}</Link>
               </>
             ) : (
               <>

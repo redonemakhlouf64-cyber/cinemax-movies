@@ -64,7 +64,7 @@ html[dir='rtl'] .localBadge {
 .selected {
   background: var(--accent);
   border-color: var(--accent);
-  color: #12100b;
+  color: #04101f;
 }
 .reviewField {
   display: flex;

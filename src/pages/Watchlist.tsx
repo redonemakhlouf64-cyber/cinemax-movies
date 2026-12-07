@@ -55,7 +55,7 @@ export default function Watchlist() {
           </div>
           <h2>{tab === 'watchlist' ? t('watchlist.empty.title') : t('favorites.empty.title')}</h2>
           <p>{tab === 'watchlist' ? t('watchlist.empty.body') : t('favorites.empty.body')}</p>
-          <Link to="/browse" className="btn btn--gold">
+          <Link to="/browse" className="btn btn--primary">
             {t('nav.discover')}
           </Link>
         </div>

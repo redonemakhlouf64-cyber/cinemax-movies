@@ -1,8 +1,8 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-06T08:54:48.423Z
+Generated: 2026-12-07T20:03:15.222Z
 
-Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
+Target: `http://127.0.0.1:4175/` (base path `/`)
 
 Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
 
@@ -10,7 +10,7 @@ Result: **53/53 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
-| PASS | Homepage hero renders within budget | 9906ms after DOMContentLoaded |
+| PASS | Homepage hero renders within budget | 5954ms after DOMContentLoaded |
 | PASS | Homepage HTTP 200 | 200 |
 | PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
 | PASS | Hero heading is present | Talk to Me |
@@ -27,8 +27,8 @@ Result: **53/53 checks passed**.
 | PASS | Homepage marks verified watchable titles | 41 visible watchable badges |
 | PASS | Watch route renders the internal player | m-45745 |
 | PASS | Player uses a verified HTTPS media host | https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 |
-| PASS | Verified source actually plays | playing at 0.51s |
-| PASS | Keyboard seek advances the internal player | 0.6s → 5.6s |
+| PASS | Verified source actually plays | playing at 0.28s |
+| PASS | Keyboard seek advances the internal player | 0.3s → 5.3s |
 | PASS | Subtitle menu exposes verified languages | 16 choices |
 | PASS | Arabic subtitle renders with RTL direction | هذا النصل يملك ماضى مظلم |
 | PASS | Series shows real episode rows | 20 episodes in the selected season |
@@ -36,7 +36,7 @@ Result: **53/53 checks passed**.
 | PASS | Unplayable series explicitly says so | — |
 | PASS | Season selector changes the real episode list | 13 rows / 13 rows, titles changed: true |
 | PASS | Episode search filters the selected season | 1 row(s) |
-| PASS | Unverified title shows no watch button | — |
+| PASS | Unverified title never claims internal playback | internal=0 external=0 unavailable=1 |
 | PASS | Search surfaces watchable results | 1 watch badge(s) |
 | PASS | Search returns title results | 1 results |
 | PASS | Search loads segmented shards, not the full index | 2 shard request(s) |
@@ -44,7 +44,7 @@ Result: **53/53 checks passed**.
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-06T08:54:02.941Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-07T20:02:15.680Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -66,9 +66,9 @@ Result: **53/53 checks passed**.
 
 ## Performance snapshot
 
-- DOMContentLoaded: 685 ms
-- Load event: 687 ms
-- Requests observed: 250
+- DOMContentLoaded: 633 ms
+- Load event: 647 ms
+- Requests observed: 39
 - Transfer (resource timing): 6 kB
 
 Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.

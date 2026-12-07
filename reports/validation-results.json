@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-06T08:54:48.423Z",
-  "site": "http://127.0.0.1:4175/cinemax-movies/",
-  "base": "/cinemax-movies/",
+  "generatedAt": "2026-12-07T20:03:15.222Z",
+  "site": "http://127.0.0.1:4175/",
+  "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 685,
-    "load": 687,
-    "resources": 250,
+    "domContentLoaded": 633,
+    "load": 647,
+    "resources": 39,
     "transferKb": 6
   },
   "checks": [
     {
       "name": "Homepage hero renders within budget",
       "passed": true,
-      "detail": "9906ms after DOMContentLoaded"
+      "detail": "5954ms after DOMContentLoaded"
     },
     {
       "name": "Homepage HTTP 200",
@@ -98,12 +98,12 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.51s"
+      "detail": "playing at 0.28s"
     },
     {
       "name": "Keyboard seek advances the internal player",
       "passed": true,
-      "detail": "0.6s → 5.6s"
+      "detail": "0.3s → 5.3s"
     },
     {
       "name": "Subtitle menu exposes verified languages",
@@ -141,9 +141,9 @@
       "detail": "1 row(s)"
     },
     {
-      "name": "Unverified title shows no watch button",
+      "name": "Unverified title never claims internal playback",
       "passed": true,
-      "detail": ""
+      "detail": "internal=0 external=0 unavailable=1"
     },
     {
       "name": "Search surfaces watchable results",
@@ -183,7 +183,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-06T08:54:02.941Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-07T20:02:15.680Z\"}"
     },
     {
       "name": "Community data is not fabricated",

@@ -93,7 +93,7 @@ export default function PersonDetails() {
         <div className="error-panel">
           <h2>{t('browse.error.title')}</h2>
           <p>{t('browse.error.body')}</p>
-          <button type="button" className="btn btn--gold" onClick={retry}>
+          <button type="button" className="btn btn--primary" onClick={retry}>
             {t('browse.retry')}
           </button>
         </div>
@@ -108,7 +108,7 @@ export default function PersonDetails() {
           <span className="eyebrow">{t('notfound.eyebrow')}</span>
           <h2 style={{ marginTop: 18 }}>{t('details.notFound.title')}</h2>
           <p>{t('details.notFound.body')}</p>
-          <Link to="/people" className="btn btn--gold">
+          <Link to="/people" className="btn btn--primary">
             {t('nav.people')}
           </Link>
         </div>

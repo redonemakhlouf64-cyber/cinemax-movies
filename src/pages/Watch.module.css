@@ -1,4 +1,9 @@
-.page { padding: clamp(110px, 12vw, 150px) 0 clamp(70px, 8vw, 110px); }
+.page {
+  padding: clamp(110px, 12vw, 150px) 0 clamp(70px, 8vw, 110px);
+  background:
+    radial-gradient(900px 520px at 80% 0%, rgba(22, 119, 255, 0.11), transparent 62%),
+    transparent;
+}
 
 .back {
   display: inline-flex;
@@ -40,10 +45,10 @@
   align-items: center;
   gap: 7px;
   padding: 8px 12px;
-  border: 1px solid rgba(214, 183, 122, .35);
+  border: 1px solid rgba(41, 152, 255, .35);
   border-radius: 999px;
   color: var(--accent);
-  background: rgba(214, 183, 122, .06);
+  background: rgba(41, 152, 255, .06);
   font-size: 9px;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -59,9 +64,10 @@
 
 .sourceCard, .notice, .subtitleList {
   padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .sourceCard h2 { margin: 8px 0 6px; font-family: var(--font-display); font-size: 25px; font-weight: 400; }
@@ -87,9 +93,12 @@
   justify-content: center;
   min-height: 420px;
   padding: 44px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: radial-gradient(circle at 50% 20%, rgba(214, 183, 122, .08), transparent 55%), var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(41, 152, 255, .16), transparent 55%),
+    var(--gradient-card);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   text-align: center;
 }
 .unavailableMark { color: var(--accent); font-family: var(--font-display); font-size: 30px; letter-spacing: .24em; }
@@ -117,7 +126,7 @@
   letter-spacing: .02em;
 }
 
-.externalNotice { border-color: rgba(214, 183, 122, .28); }
+.externalNotice { border-color: rgba(41, 152, 255, .28); }
 
 .episodeSection {
   margin-top: 38px;
@@ -152,8 +161,8 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.seasonTab:hover { color: var(--accent); border-color: rgba(214, 183, 122, .4); }
-.seasonTabActive { color: var(--accent); border-color: rgba(214, 183, 122, .55); background: rgba(214, 183, 122, .07); }
+.seasonTab:hover { color: var(--accent); border-color: rgba(41, 152, 255, .4); }
+.seasonTabActive { color: var(--accent); border-color: rgba(41, 152, 255, .55); background: rgba(41, 152, 255, .07); }
 
 .episodePager {
   display: flex;
@@ -186,14 +195,14 @@
   color: var(--text-secondary);
 }
 .episodeRow:hover { border-color: var(--border); background: rgba(255, 255, 255, .025); color: var(--text-primary); }
-.episodeRowActive { border-color: rgba(214, 183, 122, .35); background: rgba(214, 183, 122, .05); color: var(--text-primary); }
+.episodeRowActive { border-color: rgba(41, 152, 255, .35); background: rgba(41, 152, 255, .05); color: var(--text-primary); }
 
 .episodeNumber { color: var(--accent); font-size: 9px; letter-spacing: .12em; }
 .episodeTitle { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .episodeMeta { display: flex; gap: 9px; color: var(--text-tertiary); font-size: 9px; font-variant-numeric: tabular-nums; }
 .episodeBadge {
   padding: 3px 6px;
-  border: 1px solid rgba(214, 183, 122, .3);
+  border: 1px solid rgba(41, 152, 255, .3);
   border-radius: 999px;
   color: var(--accent);
   font-size: 7.5px;

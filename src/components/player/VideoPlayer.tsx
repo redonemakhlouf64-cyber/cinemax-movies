@@ -468,7 +468,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
           <p>{failure.message}</p>
           <div className={styles.errorActions}>
             {failure.retryable ? (
-              <button type="button" className="btn btn--gold" onClick={retry}>
+              <button type="button" className="btn btn--primary" onClick={retry}>
                 <RotateCcw size={14} aria-hidden="true" /> Retry
               </button>
             ) : null}

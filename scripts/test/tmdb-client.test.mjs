@@ -29,6 +29,22 @@ test('uses the bearer token in an Authorization header', async () => {
   assert.match(calls[0].url, /append_to_response=credits/)
 })
 
+test('prefers the v3 api key when both credential forms are present', async () => {
+  const calls = []
+  const client = createTmdbClient({
+    readAccessToken: 'stale-token-for-test',
+    apiKey: 'v3-test-key',
+    fetchImpl: async (url, init) => {
+      calls.push({ url: String(url), headers: init.headers })
+      return jsonResponse({ id: 597, title: 'Titanic' })
+    },
+  })
+  await client.movie(597)
+  const parsed = new URL(calls[0].url)
+  assert.equal(parsed.searchParams.get('api_key'), 'v3-test-key')
+  assert.equal(calls[0].headers.Authorization, undefined)
+})
+
 test('supports a v3 api key without placing it in the error message', async () => {
   const calls = []
   const client = createTmdbClient({

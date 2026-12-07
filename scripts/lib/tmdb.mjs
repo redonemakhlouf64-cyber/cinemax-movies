@@ -28,6 +28,10 @@ export function createTmdbClient({ readAccessToken, apiKey, baseUrl, language = 
   const token = String(readAccessToken ?? '').trim()
   const key = String(apiKey ?? '').trim()
   if (!token && !key) throw new Error('TMDB credentials are not configured.')
+  // A v3 API key is the credential supplied to the CINEMAX resolver. If both
+  // forms are present, prefer the key so a stale bearer-token secret cannot
+  // override a working key. Bearer auth is still used when no key is supplied.
+  const useApiKey = Boolean(key)
   const base = String(baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '')
   let lastRequestAt = 0
 
@@ -42,9 +46,9 @@ export function createTmdbClient({ readAccessToken, apiKey, baseUrl, language = 
     for (const [name, value] of Object.entries(params)) {
       if (value !== undefined && value !== null && value !== '') url.searchParams.set(name, String(value))
     }
-    if (!token) url.searchParams.set('api_key', key)
+    if (useApiKey) url.searchParams.set('api_key', key)
     const headers = { Accept: 'application/json' }
-    if (token) headers.Authorization = `Bearer ${token}`
+    if (!useApiKey) headers.Authorization = `Bearer ${token}`
 
     let lastError
     for (let attempt = 0; attempt <= maxRetries; attempt += 1) {

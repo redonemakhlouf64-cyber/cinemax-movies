@@ -46,8 +46,9 @@ described as secret.
   18/18 published mappings passed exact title/year verification.
 - NexStream: the supplied `nx_…` key generated all 12 documented movie/TV URLs.
   The latest 12-target retry returned HTTP 200 for 11/12 direct checks, loaded
-  10/12 iframes, and matched 6/12 provider titles; an earlier clean run reached
-  12/12 frames and 11/12 titles. The provider is flaky, but no run observed a
+  10/12 iframes, and matched 6/12 provider titles. The clean 13:55 run reached
+  12/12 frames and 12/12 titles; the final 14:25 run reached 12/12 frames and
+  11/12 titles. The provider is flaky, but no run observed a
   video. The Princess Mononoke shell stayed at "Resolving sources..." and did
   not expose a matching title.
 - The key was exercised from the owner's GitHub Pages frame origin, not only

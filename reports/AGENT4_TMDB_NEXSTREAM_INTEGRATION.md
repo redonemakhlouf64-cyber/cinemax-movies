@@ -90,7 +90,7 @@ only from gitignored `.env.local`.
 | Production build | pass |
 | Live TMDB resolution (10-record batch) | 10/10 resolved |
 | Live TMDB strict verification (all published mappings) | 18/18 exact title/year |
-| Live NexStream browser audit (12 targets) | latest retry: 11/12 HTTP 200, 10/12 iframes, 6/12 titles; clean run: 12/12 iframes, 11/12 titles; **0/12 videos in every run** |
+| Live NexStream browser audit (12 targets) | clean 13:55: 12/12 iframes and 12/12 titles; final 14:25: 12/12 iframes, 11/12 titles; latest retry: 11/12 HTTP 200, 10/12 iframes, 6/12 titles; **0/12 videos in every run** |
 | Earlier NexStream retry | provider/network flaky (9/12 HTTP, 8/12 frames, 5/12 titles); **0 videos in every run** |
 
 ### Live provider finding

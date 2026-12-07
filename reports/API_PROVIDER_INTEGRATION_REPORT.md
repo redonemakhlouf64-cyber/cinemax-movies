@@ -40,7 +40,7 @@ Registry: `data-sources/registry.json` (v2.0.0) · Playback: `public/data/stream
 | Freshness | **2023 snapshot — stale for 2025/2026** |
 | Attribution | required, recorded in `provenance` |
 
-**Restriction:** a fresh pull needs a TMDB API key that was not supplied.
+**Restriction:** a fresh pull needs a TMDB API key. The owner supplied a v3 key on 2026-12-06; it is used by server-side resolution only and is never placed in the browser bundle. See `reports/TMDB_NEXSTREAM_EXECUTION.md`.
 
 ### 2.2 TVmaze — series and episodes
 

@@ -295,7 +295,14 @@ try {
   const seasonTabs = await page.getByTestId('season-tab').count()
   check('Series shows real episode rows', episodeRows > 0, `${episodeRows} episodes in the selected season`)
   check('Series exposes a season selector', seasonTabs > 0, `${seasonTabs} season tab(s)`)
-  check('Unplayable series explicitly says so', (await page.getByTestId('playback-unavailable').count()) > 0)
+  const seriesInternalWatch = await page.getByTestId('watch-now').count()
+  const seriesExternalWatch = await page.getByTestId('external-watch-now').count()
+  const seriesUnavailable = await page.getByTestId('playback-unavailable').count()
+  check(
+    'Series without an internal source never claims internal playback',
+    seriesInternalWatch === 0 && (seriesExternalWatch > 0 || seriesUnavailable > 0),
+    `internal=${seriesInternalWatch} external=${seriesExternalWatch} unavailable=${seriesUnavailable}`,
+  )
   await capture(page, { path: path.join(screenshots, 'series-episodes-desktop.png') })
   await page.goto(`${origin}${base}title/t-1`, { waitUntil: 'domcontentloaded' })
   await page.getByTestId('series-episodes').waitFor({ timeout: 30000 })

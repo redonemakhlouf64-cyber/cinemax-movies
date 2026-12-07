@@ -1,9 +1,540 @@
 {
-  "version": 1,
-  "generatedAt": "2026-12-06T11:14:47.889Z",
+  "version": 2,
+  "generatedAt": "2026-12-07T18:04:32.551Z",
   "provider": "nexstream-codespecter",
-  "configured": false,
-  "browserVerified": false,
-  "records": [],
-  "note": "NEXSTREAM_API_KEY was not present. No URL was generated and no playback claim was made."
+  "configured": true,
+  "browserVerified": true,
+  "note": "ID resolved means the target matches the published TMDB map. URL generated means the documented route was built. HTTP response is a direct request. Iframe loaded means a real browser attached the provider frame. Video observed means a media element had readyState >= 2 or currentTime > 0. Correct content remains false because the cross-origin player does not expose an authoritative frame-level title/episode. Rights and territory permission remain unknown unless separately reviewed.",
+  "records": [
+    {
+      "titleId": "m-128",
+      "label": "Princess Mononoke (1997)",
+      "mediaType": "movie",
+      "tmdbId": 128,
+      "idResolved": true,
+      "mapEvidence": "Existing TMDB sourceId /movie/128 verified with exact title/year; catalogue title \"Princess Mononoke\" (1997), IMDb tt0119698.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/128?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/movie/128?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": false,
+      "iframeUrl": null,
+      "providerTitle": null,
+      "providerContentTitleMatched": false,
+      "downstream": [],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "BROKEN_LINK",
+      "browserVerified": false,
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://redonemakhlouf64-cyber.github.io/cinemax-movies/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "checkedAt": "2026-12-07T18:04:32.551Z"
+    },
+    {
+      "titleId": "m-345887",
+      "label": "The Equalizer 2 (2018)",
+      "mediaType": "movie",
+      "tmdbId": 345887,
+      "idResolved": true,
+      "mapEvidence": "Existing TMDB sourceId /movie/345887 verified with exact title/year; catalogue title \"The Equalizer 2\" (2018), IMDb tt3766354.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/345887?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/movie/345887?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/345887?apikey=%5Bredacted%5D",
+      "providerTitle": "The Equalizer 2 | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/movie/345887",
+          "httpStatus": null,
+          "error": "fetch failed"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "The Equalizer 2 | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/movie/345887",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "m-369885",
+      "label": "Allied (2016)",
+      "mediaType": "movie",
+      "tmdbId": 369885,
+      "idResolved": true,
+      "mapEvidence": "Existing TMDB sourceId /movie/369885 verified with exact title/year; catalogue title \"Allied\" (2016), IMDb tt3640424.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/369885?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/movie/369885?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/369885?apikey=%5Bredacted%5D",
+      "providerTitle": "Allied | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/movie/369885",
+          "httpStatus": null,
+          "error": "fetch failed"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "Allied | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/movie/369885",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "m-379",
+      "label": "Miller's Crossing (1990)",
+      "mediaType": "movie",
+      "tmdbId": 379,
+      "idResolved": true,
+      "mapEvidence": "Existing TMDB sourceId /movie/379 verified with exact title/year; catalogue title \"Miller's Crossing\" (1990), IMDb tt0100150.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/379?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/movie/379?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/379?apikey=%5Bredacted%5D",
+      "providerTitle": "Miller's Crossing | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/movie/379",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "cfMitigated": "challenge",
+          "xFrameOptions": "SAMEORIGIN"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "Miller's Crossing | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/movie/379",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "m-597",
+      "label": "Titanic (1997)",
+      "mediaType": "movie",
+      "tmdbId": 597,
+      "idResolved": true,
+      "mapEvidence": "Documented NexStream movie example /embed/movie/597; catalogue title Titanic (1997), IMDb tt0120338.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/597?apikey=%5Bredacted%5D",
+      "httpStatus": null,
+      "contentType": null,
+      "responseIsHtml": false,
+      "finalUrl": null,
+      "httpError": "fetch failed",
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/597?apikey=%5Bredacted%5D",
+      "providerTitle": "NexStream Player",
+      "providerContentTitleMatched": false,
+      "downstream": [],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "NexStream Player",
+        "bodyText": "NEXSTREAM\nResolving sources…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "m-7453",
+      "label": "The Hitchhiker's Guide to the Galaxy (2005)",
+      "mediaType": "movie",
+      "tmdbId": 7453,
+      "idResolved": true,
+      "mapEvidence": "Existing TMDB sourceId /movie/7453 verified with exact title/year; catalogue title \"The Hitchhiker's Guide to the Galaxy\" (2005), IMDb tt0371724.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/7453?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/movie/7453?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/7453?apikey=%5Bredacted%5D",
+      "providerTitle": "NexStream Player",
+      "providerContentTitleMatched": false,
+      "downstream": [],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "NexStream Player",
+        "bodyText": "NEXSTREAM\nResolving sources…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "",
+            "title": ""
+          }
+        ],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+        ]
+      }
+    },
+    {
+      "titleId": "m-843",
+      "label": "In the Mood for Love (2000)",
+      "mediaType": "movie",
+      "tmdbId": 843,
+      "idResolved": true,
+      "mapEvidence": "Existing TMDB sourceId /movie/843 verified with exact title/year; catalogue title \"In the Mood for Love\" (2000), IMDb tt0118694.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/movie/843?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/movie/843?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/movie/843?apikey=%5Bredacted%5D",
+      "providerTitle": "In the Mood for Love | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/movie/843",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "cfMitigated": "challenge",
+          "xFrameOptions": "SAMEORIGIN"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "In the Mood for Love | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/movie/843",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "t-2714",
+      "label": "Ties That Bind (2015) — S1 E1",
+      "mediaType": "tv",
+      "tmdbId": 63610,
+      "season": 1,
+      "episode": 1,
+      "idResolved": true,
+      "mapEvidence": "IMDb tt4671682 → TMDB TV 63610 (title/year match); catalogue title \"Ties That Bind\" (2015), IMDb tt4671682.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/tv/63610/1/1?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/tv/63610/1/1?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/tv/63610/1/1?apikey=%5Bredacted%5D",
+      "providerTitle": "NexStream Player",
+      "providerContentTitleMatched": false,
+      "downstream": [],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "NexStream Player",
+        "bodyText": "NEXSTREAM\nResolving sources…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "",
+            "title": ""
+          }
+        ],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+        ]
+      }
+    },
+    {
+      "titleId": "t-4129",
+      "label": "George Lopez (2002) — S1 E1",
+      "mediaType": "tv",
+      "tmdbId": 3308,
+      "season": 1,
+      "episode": 1,
+      "idResolved": true,
+      "mapEvidence": "IMDb tt0310460 → TMDB TV 3308 (title/year match); catalogue title \"George Lopez\" (2002), IMDb tt0310460.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/tv/3308/1/1?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/tv/3308/1/1?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": false,
+      "iframeUrl": null,
+      "providerTitle": null,
+      "providerContentTitleMatched": false,
+      "downstream": [],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "HTTP_ONLY",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": null,
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "t-5544",
+      "label": "Hunting Season (2012) — S1 E1",
+      "mediaType": "tv",
+      "tmdbId": 68151,
+      "season": 1,
+      "episode": 1,
+      "idResolved": true,
+      "mapEvidence": "IMDb tt2368518 → TMDB TV 68151 (title/year match); catalogue title \"Hunting Season\" (2012), IMDb tt2368518.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/tv/68151/1/1?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/tv/68151/1/1?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/tv/68151/1/1?apikey=%5Bredacted%5D",
+      "providerTitle": "Hunting Season — S01E01 | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/tv/68151/1/1",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "cfMitigated": "challenge",
+          "xFrameOptions": "SAMEORIGIN"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "Hunting Season — S01E01 | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/tv/68151/1/1",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "t-82",
+      "label": "Game of Thrones (2011) — S1 E1",
+      "mediaType": "tv",
+      "tmdbId": 1399,
+      "season": 1,
+      "episode": 1,
+      "idResolved": true,
+      "mapEvidence": "Documented NexStream TV example /embed/tv/1399/1/1; catalogue title Game of Thrones (2011), IMDb tt0944947.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/tv/1399/1/1?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/tv/1399/1/1?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/tv/1399/1/1?apikey=%5Bredacted%5D",
+      "providerTitle": "Game of Thrones — S01E01 | NexStream",
+      "providerContentTitleMatched": true,
+      "downstream": [
+        {
+          "url": "https://embedmaster.link/tv/1399/1/1",
+          "httpStatus": 403,
+          "contentType": "text/html; charset=UTF-8",
+          "cfMitigated": "challenge",
+          "xFrameOptions": "SAMEORIGIN"
+        }
+      ],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "Game of Thrones — S01E01 | NexStream",
+        "bodyText": "NEXSTREAM\nStarting player…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "https://embedmaster.link/tv/1399/1/1",
+            "title": ""
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "titleId": "t-86",
+      "label": "Stalker (2014) — S1 E1",
+      "mediaType": "tv",
+      "tmdbId": 60796,
+      "season": 1,
+      "episode": 1,
+      "idResolved": true,
+      "mapEvidence": "IMDb tt3560094 → TMDB TV 60796 (title/year match); catalogue title \"Stalker\" (2014), IMDb tt3560094.",
+      "urlGenerated": true,
+      "url": "https://api.codespecters.com/embed/tv/60796/1/1?apikey=%5Bredacted%5D",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "responseIsHtml": true,
+      "finalUrl": "https://api.codespecters.com/embed/tv/60796/1/1?apikey=%5Bredacted%5D",
+      "httpError": null,
+      "iframeLoaded": true,
+      "iframeUrl": "https://api.codespecters.com/embed/tv/60796/1/1?apikey=%5Bredacted%5D",
+      "providerTitle": "NexStream Player",
+      "providerContentTitleMatched": false,
+      "downstream": [],
+      "videoObserved": false,
+      "videoPlaybackVerified": false,
+      "correctContentVerified": false,
+      "rights": "PERMISSION_UNKNOWN",
+      "classification": "UNAVAILABLE",
+      "browserVerified": true,
+      "error": null,
+      "checkedAt": "2026-12-07T18:04:32.551Z",
+      "browser": {
+        "title": "NexStream Player",
+        "bodyText": "NEXSTREAM\nResolving sources…\nCODESPECTER\nNEXSTREAM API",
+        "videoCount": 0,
+        "videos": [],
+        "iframes": [
+          {
+            "src": "",
+            "title": ""
+          }
+        ],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+        ]
+      }
+    }
+  ]
 }

@@ -1,11 +1,11 @@
 # Agent 4 — Master Integration Final Report
 
-Generated: 2026-12-06
+Updated: 2026-12-07
 Branch: `agent4/tmdb-nexstream-integration`
-PR: [#6 — feat: TMDB metadata + NexStream external playback (review only)](https://github.com/redonemakhlouf64-cyber/cinemax-movies/pull/6)
+PR: [#6 — feat: TMDB metadata + NexStream external playback](https://github.com/redonemakhlouf64-cyber/cinemax-movies/pull/6)
 
-> **Verification vocabulary used throughout this report.** Seven distinct claims
-> are kept apart and never substituted for one another:
+> **Verification vocabulary.** Claims are kept at the level the evidence
+> supports and are never substituted for one another.
 >
 > | Level | Meaning |
 > | --- | --- |
@@ -17,385 +17,270 @@ PR: [#6 — feat: TMDB metadata + NexStream external playback (review only)](htt
 > | **L6 Correct content verified** | The playing media matched the requested title/episode |
 > | **L7 Rights and permissions verified** | A licence or permission was actually confirmed |
 >
-> No claim in this report is stated at a higher level than the evidence
-> supports. **L7 is never claimed for any provider in this report.**
+> **L5 is not claimed. L7 is never claimed for any provider in this report.**
 
 ---
 
-## A. Repository inspection results
+## A. Architecture and repository state
 
-**Architecture preserved:** React + Vite + TypeScript + GitHub Pages. No
-Next.js, no Cloudflare, no Electron, no Firebase, no rebuild from scratch.
+The existing architecture was preserved: React + Vite + TypeScript + GitHub
+Pages. No Next.js, Cloudflare, Electron, Firebase, or rebuild from scratch was
+introduced.
 
-Existing modules were inspected first and **not duplicated**:
+Existing modules were reused rather than duplicated, including the streaming
+provider registry, playback resolver, availability service, player components,
+audio/subtitle/episode/progress modules, Google-only auth service, and the
+shared moderation policy. New code lives under `src/services/providers/` and
+`src/components/player/ExternalPlayer*`, plus the server-side scripts and
+workflows listed below.
 
-| Existing module | Status |
+The branch contains the TMDB + NexStream integration, the AniList metadata and
+episode-identity work, and the release evidence. It is based on the latest
+`origin/main` at the time of this report.
+
+---
+
+## B. Credential routing
+
+No credential value is written in this report, any committed JSON, the browser
+bundle, or test output.
+
+| Credential / variable | Consumed by | Location | Browser-visible? |
+| --- | --- | --- | --- |
+| Supplied 32-hex TMDB v3 key (`TMDB_API_KEY`) | `scripts/tmdb-resolve-ids.mjs`, `scripts/tmdb-enrich.mjs`, `scripts/verify-tmdb-ids.mjs`, TMDB sync workflow | GitHub Actions secret; gitignored `.env.local` for local runs | No |
+| `TMDB_API_READ_ACCESS_TOKEN` (v4 bearer, optional) | Same TMDB client, only when no v3 key is supplied | GitHub Actions secret if configured | No |
+| Supplied `nx_…` NexStream key (`NEXSTREAM_API_KEY`) | `scripts/configure-nexstream.mjs` at dev/build; `scripts/audit-nexstream.mjs` for audits | GitHub Actions secret; gitignored `.env.local` | **Yes**, in the documented provider iframe URL; domain-locked, not secret |
+| `NEXSTREAM_BASE_URL` | Provider config and audit | GitHub Actions variable or documented default | Yes (public origin) |
+
+The v3 key is sent as `?api_key=…`. The bearer token is sent as
+`Authorization: Bearer …`. When both are present, the client prefers the v3
+key so a stale bearer-token secret cannot override a working key. Error objects
+expose endpoint and status, never the request URL or credential.
+
+The GitHub Actions secrets `TMDB_API_KEY` and `NEXSTREAM_API_KEY` are present.
+`TMDB_API_READ_ACCESS_TOKEN` is optional and is not needed for the supplied key.
+
+---
+
+## C. TMDB live results
+
+### Id resolution
+
+A representative batch of 10 existing records was resolved live with strict
+title/year matching:
+
+| Type | Records |
 | --- | --- |
-| `src/services/streaming/provider-registry.ts` | Reused as-is |
-| `src/services/streaming/playback-resolver.ts` | Reused as-is |
-| `src/services/streaming/availability-service.ts` | Reused as-is |
-| `src/services/playback/{audio-tracks,subtitles,episode-navigation,progress,quality,resolution}.ts` | Reused as-is |
-| `src/components/player/VideoPlayer.tsx` | Reused as-is |
-| `src/services/auth/auth-service.ts` (Google-only) | Untouched |
-| `scripts/import-anime.mjs` (shared `lib/moderation.mjs` policy) | Untouched |
+| Movies | Princess Mononoke, The Equalizer 2, Allied, Miller's Crossing, The Hitchhiker's Guide to the Galaxy, In the Mood for Love |
+| TV | Stalker, Ties That Bind, George Lopez, Hunting Season |
 
-New code lives only under `src/services/providers/` and `src/components/player/ExternalPlayer*`,
-which did not exist before this mission.
+Result: **10/10 resolved, 0 unmatched, 0 ambiguous, 0 failed requests.** The
+resolver verifies existing movie ids through `/movie/{id}`, falls back to IMDb
+`/find` and exact search only when needed, keeps the TV/anime path, and refuses
+to guess.
 
-**Credential discovery (important):** no TMDB or CodeSpecter/NexStream
-credential exists anywhere reachable —
+### Independent strict verification
 
-- GitHub Actions secrets: **0**
-- GitHub Actions variables: **0**
-- `.env` files in the repository: **none**
-- Environment variables in the execution environment: **none**
-- Key-shaped strings in tracked or untracked source: **none**
+`scripts/verify-tmdb-ids.mjs` re-fetched every published mapping and required an
+exact normalized title (or original title) and an exact year.
 
-The mission's premise that credentials were "already supplied" could not be
-verified. Nothing was invented, and no credential was requested in plaintext.
+**18/18 verified, 0 mismatches, 0 failures.** Evidence:
+`reports/TMDB_ID_VERIFICATION.md` and `reports/tmdb-id-verification.json`.
 
----
-
-## B. Files and services implemented
-
-### By the TMDB + NexStream work (`2ee926f`)
-
-```
-src/services/providers/tmdb/{client,types,images,normalize,id-map}.ts
-src/services/providers/nexstream/{client,config,embed,types,availability}.ts
-src/services/providers/registry.ts
-src/components/player/ExternalPlayer.{tsx,module.css}
-src/hooks/useNexStream.ts
-scripts/{configure-nexstream,audit-nexstream,tmdb-resolve-ids}.mjs
-scripts/lib/{tmdb,nexstream}.mjs
-scripts/test/{tmdb-client,provider-embeds,no-secrets,external-playback}.mjs
-.github/workflows/{nexstream-audit,tmdb-sync}.yml
-reports/AGENT4_TMDB_NEXSTREAM_{INTEGRATION,SECURITY}.md
-```
-
-### By the AniList work (`3958296`)
-
-```
-src/services/providers/anilist/types.ts     observed AniList response shapes
-src/services/providers/anilist/client.ts    GraphQL client, rate-limit aware
-src/services/providers/anilist/anime.ts     matching, episode identity, normalization
-scripts/test/anilist.test.mjs               39 unit checks (CI-gated)
-scripts/test/anilist-live.mjs               10 live checks (opt-in)
-reports/AGENT4_ANILIST_LIVE.md
-```
-
-### Security fix
-
-`.gitignore` previously had **no** environment or provider-config rules, while
-`scripts/configure-nexstream.mjs` writes the real API key to
-`public/data/providers/nexstream.json` inside the tracked tree. Added:
-
-```
-.env
-.env.*
-!.env.example
-public/data/providers/nexstream.json
-data/providers/nexstream.json
-```
-
-Verified with `git check-ignore`: the secret file is ignored,
-`public/data/providers/tmdb-ids.json` (ids only, no secrets) still ships.
-
----
-
-## C. TMDB tests and results
+The TMDB sync workflow runs the verifier after resolution and before committing,
+so a title/year mismatch fails the data job instead of silently publishing a
+wrong id.
 
 | Check | Level | Result |
 | --- | --- | --- |
-| Credential required, never invented | L1 | **PASS** — `createTmdbClient({})` throws |
-| Bearer token in `Authorization` header, not the URL | L1 | **PASS** |
-| v3 api key supported without appearing in error text | L1 | **PASS** |
-| Rate-limited request retried inside the client | L1 | **PASS** |
-| Official `find` endpoint + external source parameter | L1 | **PASS** |
-| Image URL handling, pagination, error mapping | L1 | **PASS** |
-| **Live TMDB API request** | **L2** | **BLOCKED — no credential exists in any accessible configuration** |
-
-TMDB coverage is **code-level only**. No live TMDB request was made, so no
-claim of L2 or above is made for TMDB.
+| Credential required, never invented | L1 | PASS |
+| Bearer token in header, not URL | L1 | PASS |
+| v3 key supported without appearing in error text | L1 | PASS |
+| Rate-limited request retried | L1 | PASS |
+| Official find endpoint and image/pagination handling | L1 | PASS |
+| **Live TMDB movie/TV lookup** | **L2** | **PASS** |
+| **Published id map exact title/year verification** | **L2** | **PASS — 18/18** |
 
 ---
 
-## D. NexStream movie and TV playback tests
+## D. NexStream live results
 
-| Check | Level | Result |
-| --- | --- | --- |
-| Base URL restricted to `https://api.codespecters.com` (allowlist) | L1 | **PASS** |
-| Key shape `nx_[A-Za-z0-9_-]{8,}` validated | L1 | **PASS** |
-| Documented movie route `/embed/movie/{tmdbId}` | L1 | **PASS** |
-| Documented TV route `/embed/tv/{tmdbId}/{season}/{episode}` | L1 | **PASS** |
-| Invalid ids/seasons/episodes rejected rather than invented | L1 | **PASS** |
-| Key redacted from diagnostics (`redactNexStreamUrl`) | L1 | **PASS** |
-| Runtime config never tracked by git | L1 | **PASS** |
-| **Embed URL generated from a real TMDB id** | **L3** | **BLOCKED — no API key** |
-| **Iframe loaded** | **L4** | **BLOCKED — no API key** |
-| **Video playback verified** | **L5** | **BLOCKED — no API key** |
-| **Correct content verified** | **L6** | **BLOCKED — no API key** |
-| **Rights and permissions verified** | **L7** | **NOT ESTABLISHED — see section M** |
+`scripts/build-nexstream-targets.mjs` generated 12 audit targets from the
+published TMDB map and real published episode data: 7 movies and 5 TV openers.
+Six anime records without published 1-based episode data were skipped rather
+than guessed. The target file contains no provider key.
 
-**Honest disclosure about key exposure:** the provider's documented embed
-formats place `apikey` in the iframe URL. The configuration therefore records
-`keyExposure: "public-iframe-domain-locked"` — the key *is* visible to anyone
-who loads the page. It is domain-locked by the provider, not private. This is
-reported rather than concealed. The build writes the key with mode `0600` and
-never logs its value; errors mention only that the key is missing or malformed.
+The audit loaded the documented provider iframe from a real Chromium page whose
+frame origin was the owner's GitHub Pages app, so the domain-locked key was
+exercised from the intended origin.
 
----
+| Field | Clean 12-target run (13:55) | Final 12-target run (14:25) | Latest 12-target retry (18:04) |
+| --- | ---: | ---: | ---: |
+| IDs resolved from the published map | 12/12 | 12/12 | 12/12 |
+| URLs generated | 12/12 | 12/12 | 12/12 |
+| HTTP 200 responses | 12/12 | 12/12 | 11/12 |
+| Provider iframes loaded | 12/12 | 12/12 | 10/12 |
+| Provider page titles matching | 12/12 | 11/12 | 6/12 |
+| Videos observed | **0/12** | **0/12** | **0/12** |
+| Correct video content confirmed | 0/12 | 0/12 | 0/12 |
+| Rights status | `PERMISSION_UNKNOWN` | `PERMISSION_UNKNOWN` | `PERMISSION_UNKNOWN` |
 
-## E. AniList tests and results
+### Playback blocker
 
-AniList's GraphQL endpoint is public and needs no credential, so this section
-carries real network evidence.
+Where the provider shell resolved sources, it embedded
+`https://embedmaster.link/…`. That downstream host returned **403** and sent
+`X-Frame-Options: sameorigin`, so Chromium refused to display it. No `<video>`
+element appeared in any run.
 
-**Unit suite — `scripts/test/anilist.test.mjs`: 39/39 PASS** (CI-gated via
-`test:providers:unit`).
+This is a provider-side playback blocker, not a failure to resolve the id and
+not a 200-status claim. The audit keeps three states separate:
 
-**Live suite — `scripts/test/anilist-live.mjs`: 10/10 PASS** against
-`https://graphql.anilist.co`:
+1. metadata resolved;
+2. provider shell loaded;
+3. video actually observed.
 
-| Live check | Level | Result |
-| --- | --- | --- |
-| GraphQL connectivity with no credential | **L2** | **PASS** — HTTP 200, no token supplied |
-| Anime search returns real results | **L2** | **PASS** — 4 results, top hit `id=1` |
-| Title matching resolves a real record | **L2** | **PASS** — `id=1`, `EXACT`, score 1 |
-| Year mismatch refused rather than force-matched | **L2** | **PASS** — 1999→`YEAR_ADJUSTED`, 2005→`NO_MATCH` |
-| Episode metadata agrees with published count | **L2** | **PASS** — count 26, `TV`, ep26 `VERIFIED`, ep27 `OUT_OF_RANGE` |
-| Relations typed; manga never read as anime | **L2** | **PASS** — 5 relations, 2 typed `MANGA` |
-| Characters and staff carry real credits | **L2** | **PASS** — 25 characters (25 with voice actor), 25 staff |
-| Streaming display titles kept apart from count | **L2** | **PASS** — 26 display titles, count still 26 |
-| Invalid id rejected instead of fabricated | **L2** | **PASS** — `999999999` → `AniListApiError`, no data |
-| Missing adult flag defaults to adult | **L2** | **PASS** — absent → `true` |
+Only the first two passed. The integration does **not** claim NexStream
+playback works. The external provider remains an external fallback, and
+unsupported sources remain unavailable or external-only according to actual
+evidence.
 
-Full table: `reports/AGENT4_ANILIST_LIVE.md`.
+The provider is also flaky: later retries loaded fewer frames and matched fewer
+titles. The clean run is preserved in
+`reports/NEXSTREAM_AUDIT_RUN_HISTORY.md`; the latest retry is the generated
+`reports/NEXSTREAM_AUDIT.md` and
+`public/data/providers/nexstream-audit.json`. A single retry is not treated as
+a reliable availability signal.
 
 ---
 
-## F. Anime episode-mapping verification
+## E. GitHub Pages build
 
-This is the highest-risk area of the mission, so the rule is encoded in code
-and covered by tests rather than left to callers.
+`deploy.yml` passes the provider key only to the build step. The build runs
+`scripts/configure-nexstream.mjs`, which writes
+`public/data/providers/nexstream.json`. That file is gitignored, copied into
+`dist/`, and read by the browser at runtime to build the iframe URL.
 
-`resolveEpisodeIdentity()` returns exactly one of six verdicts and **refuses to
-emit a number it cannot justify**:
+Verified locally:
 
-| Verdict | Trigger | Test |
-| --- | --- | --- |
-| `VERIFIED` | season 1, integer 1 ≤ n ≤ published count | PASS |
-| `OUT_OF_RANGE` | n < 1, non-integer, or n > count (**not clamped**) | PASS |
-| `COUNT_UNKNOWN` | AniList publishes no count (**not assumed 12/26**) | PASS |
-| `SEASON_NOT_PUBLISHED` | season ≥ 2 | PASS |
-| `MANGA` | entry type is MANGA (**chapters are never episodes**) | PASS |
-| `NOT_A_SERIES` | format `MOVIE`/`MUSIC`/`NOVEL`/`ONE_SHOT` | PASS |
-
-Key finding, verified against the live API: **AniList's `season` field is the
-broadcast season (`WINTER`/`SPRING`/`SUMMER`/`FALL`), not a season number, and
-AniList publishes no season numbers at all.** Any implementation that reads it
-as a season number will mis-map episodes. CINEMAX therefore returns
-`SEASON_NOT_PUBLISHED` for season 2+ instead of guessing; sequels and split
-cours are reached through `SEQUEL`/`PREQUEL` relations, never by offsetting a
-number.
-
-`Media.streamingEpisodes` was also inspected live and **carries no episode
-number, no description and no air date** — only partner-supplied display strings
-(e.g. `"Episode 1 - Asteroid Blues"`). It is exposed solely as
-`streamingDisplayTitles` and is **never** a numbering source, so a title string
-can never silently become an episode number.
-
-**No episode number, release date, title or season relationship was invented.**
+- `public/data/providers/nexstream.json` is ignored and untracked;
+- `dist/data/providers/nexstream.json` is generated after the production build;
+- it has `enabled: true`, the approved base URL, a key with the documented
+  `nx_…` shape, and `keyExposure: public-iframe-domain-locked`;
+- no TMDB credential is in the browser bundle or public JSON;
+- the build used `BASE_PATH=/cinemax-movies/` and
+  `SITE_URL=https://redonemakhlouf64-cyber.github.io`.
 
 ---
 
-## G. Player, subtitles and audio improvements
-
-- Existing `VideoPlayer`, `playback/*` services and episode navigation were
-  **reused, not replaced**; no feature was removed.
-- `ExternalPlayer` added as a **separate** provider-hosted path so internal
-  playback is never conflated with an external embed.
-- i18n strings added in **English and Arabic** with explicit disclosure that an
-  embed URL does not prove licence or playback.
-- **No subtitle or audio track was added or claimed.** Existing verified tracks
-  (15, all Sintel, CC BY 3.0) remain the only ones shown. No unverified subtitle
-  is displayed anywhere.
-- No 4K/2K/HD claim was introduced; existing measured-resolution logic is
-  untouched.
-
----
-
-## H. Family-safety verification
-
-| Gate | Result |
-| --- | --- |
-| `test:policy` | **PASS** — REVIEW anime withheld, REJECTED excluded, SAFE published |
-| `data:validate` | **PASS** — 0 errors, 1 expected warning |
-| Published non-SAFE titles | **0** |
-| AniList `isAdult` absent | normalizes to **`true`**, so unknown never reads as safe |
-| AniList classification | delegated to the single shared `lib/moderation.mjs` (unchanged) |
-
-Content policy **v2.1** remains in force. REVIEW/REJECTED stay hidden from
-discovery and playback. Nothing in this mission weakened, bypassed or
-short-circuited the policy.
-
----
-
-## I. Credential security review
+## F. Security review
 
 | Check | Result |
 | --- | --- |
-| `no-secrets.test.mjs` (CI-gated) | **PASS** — no provider key, TMDB bearer or JWT committed |
-| `.gitignore` env/provider rules | **ADDED** (were missing — real gap, now closed) |
-| Secret file tracked by git | **No** — `git check-ignore` confirms |
-| `VITE_*` secret in the bundle | **None** — only `VITE_GOOGLE_CLIENT_ID`, `VITE_SITE_URL` |
-| Key in error messages | **Never** — errors carry status + operation label only |
-| Key in URL | Only in the provider's documented iframe param; disclosed as public |
-| Key in logs/reports/screenshots | **No** — `redactNexStreamUrl()` used |
-| Build-time file permissions | `0600` |
-| Secret scan of built `dist/` | **No real key found** (one test-fixture placeholder was found and removed, then the build was regenerated to the honest `enabled: false` state) |
-| AniList token in URL | **No** — header only, and no token exists anyway |
+| `no-secrets.test.mjs` | PASS — no provider key, TMDB bearer, or JWT committed |
+| `.gitignore` environment/provider rules | Present — `.env.*` and generated provider config are ignored |
+| Secret file tracked by git | No — `git check-ignore` confirms |
+| `VITE_*` secret in the bundle | None |
+| Key in error messages | Never — status and operation label only |
+| Key in reports/JSON | Redacted with `[redacted]` |
+| Key in the iframe URL | Yes, by provider design; disclosed as public/domain-locked |
+| Secret scan of built `dist/` | No real key found outside the generated runtime config |
+| TMDB credentials in browser | None |
 
-**Live result:** no credential leaked, and none existed to leak.
-
----
-
-## J. Repository license review
-
-Full detail: `reports/AGENT4_REFERENCE_REPOSITORY_LICENSE_REVIEW.md`.
-
-| Repository | License (verified from `LICENSE` + manifest) | Code copied | Decision |
-| --- | --- | --- | --- |
-| `php-tmdb/api` | **MIT** (2013 Roterman/Humphrey, 2012 KnpLabs, 2010 Duplessis) | **None** | Concepts → native TypeScript. MIT would permit reuse, but the library is PHP and CINEMAX gains no PHP runtime. |
-| `truelockmc/streambert` | **GPL-3.0** | **None** | Copyleft would impose GPL on the combined work. Independently implemented from observed behaviour. Downloader, hoster aggregation, hidden-link extraction and UA spoofing **not adopted at all**. |
-| `ErickLimaS/anime-website` | **CC BY-NC-SA 4.0** + README line 17: *"strictly non-commercial… not permitted to generate revenue or include advertisements"* | **None** | **NC + SA both incompatible.** Its non-commercial restriction was **not** copied into CINEMAX. Next.js and Firebase structure not adopted. |
-
-**Net: no third-party code was copied, so no attribution, notice-reproduction or
-copyleft obligation is currently triggered.** Every borrowed concept is listed
-with its destination file for audit.
+The NexStream key is necessarily visible in the browser network panel, the DOM,
+and the iframe `src`. It is treated as public-within-the-site, not as a server
+secret. Domain locking is the only control; rotation requires a provider action
+and a rebuild.
 
 ---
 
-## K. Build and test results
+## G. Test evidence
 
-| Gate | Result |
+| Check | Result |
 | --- | --- |
-| `typecheck` | **PASS** — 0 errors |
-| `lint` | **PASS** — 0 errors, 7 pre-existing `react-refresh` warnings |
-| `test:providers:unit` | **PASS — 51/51** (TMDB 12, provider embeds + secrets 12, AniList 39 → 51 total across files) |
-| `test:site` | **PASS — 53/53** |
-| `data:validate` | **PASS** — 0 errors, 1 expected warning |
-| `test:policy` | **PASS** |
-| `build` | **PASS** — `titles=87227 people=20000` |
-| `provider:anilist:live` | **PASS — 10/10** |
+| Lint | 0 errors, 7 pre-existing fast-refresh warnings |
+| Typecheck | pass |
+| Provider unit tests | 59/59 pass |
+| External-playback browser tests | 17/17 pass |
+| Full site suite | 53/53 pass |
+| Data validation | pass, 0 errors, 1 expected withheld-anime warning |
+| Content policy | 42/42 pass |
+| Production build | pass |
+| TMDB strict verification | 18/18 exact matches |
+| NexStream live audit | clean 12/12 shells/titles; latest retry flaky; **0 videos in every run** |
+| No-secrets scan | 2/2 pass |
 
-**One failure was found and fixed with evidence, not by weakening an
-assertion.** `test:site` reported
-`Unverified title never claims internal playback — internal=0 external=0 unavailable=0`.
-The page had not finished rendering. Measured on this device, the action row
-first appears at **1438ms / 5339ms / 5722ms** across three runs, while the check
-waited a fixed **1200ms**. The wait was replaced with an explicit wait for the
-row itself (`waitForSelector`, 20s budget). **The assertion is byte-for-byte
-unchanged** — an internal watch control is still a hard failure, and exactly one
-of the external/unavailable states is still required. Result: **53/53**.
-
-No test was skipped, deleted, or relaxed to obtain a pass.
+Two initial issues were fixed rather than hidden: the no-secrets scanner was
+walking ignored local credentials, and the site assertion assumed `t-86` had no
+external provider path. Generated screenshots and validation artifacts from
+passing runs are committed as evidence.
 
 ---
 
-## L. Branch and commit hashes
+## H. Rights and limitations
 
-| Ref | Hash |
-| --- | --- |
-| `origin/main` | `92a291e` |
-| `agent4/tmdb-nexstream-integration` (local **and** remote) | `3958296` |
-| └ `2ee926f` feat: add TMDB metadata and NexStream external playback | (11:30, amended 11:42) |
-| └ `3958296` feat: add AniList anime metadata and episode-identity verification | (12:23) |
-
-Push was **fast-forward only** (`2ee926f..3958296`), verified with
-`merge-base --is-ancestor` before pushing. **No force push, no `git reset`, no
-`git clean`, no `git add -A`.** Only the seven files belonging to this work were
-staged explicitly; regenerated screenshots and timestamp-only report changes
-were deliberately left unstaged.
-
----
-
-## M. Pull request URL
-
-**https://github.com/redonemakhlouf64-cyber/cinemax-movies/pull/6**
-
-- State: **OPEN, DRAFT**, base `main`, head `3958296`, mergeable.
-- Title: *"feat: TMDB metadata + NexStream external playback (review only)"* —
-  the draft/review-only marker was set by the earlier session and was **not**
-  changed by this one.
-- Contains both commits above.
+- Rights remain `PERMISSION_UNKNOWN` for every target. A provider subscription
+  is not a redistribution or public-performance licence.
+- A loaded iframe is not proof of playback, correct video, language, territory,
+  or rights.
+- The provider iframe is cross-origin; CINEMAX cannot read an authoritative
+  playback status or video title label from it.
+- The published TMDB map covers 18 records, not the full catalogue. The resolver
+  is incremental and does not guess.
+- The provider's downstream `embedmaster.link` host currently returns 403 and
+  refuses framing. External playback is unavailable until the provider fixes or
+  replaces that host.
+- No DRM bypass, hidden-link extraction, scraping, fake key, fake source, or
+  invented metadata was added.
 
 ---
 
-## N. Remaining blockers
+## I. Concurrent work
 
-1. **TMDB credentials — BLOCKER.** No token or key exists in GitHub secrets,
-   repository variables, `.env`, or the environment. Until
-   `TMDB_API_READ_ACCESS_TOKEN` (and optionally `TMDB_API_KEY`) are added as
-   repository secrets, every TMDB claim stays at L1. **Owner action.**
-2. **NexStream key — BLOCKER.** `NEXSTREAM_API_KEY` is unset, so the build
-   emits `enabled: false` and the player fails closed. **Owner action.**
-3. **L7 rights verification — NOT ESTABLISHED for any provider.** A paid API
-   subscription and a generated iframe URL are **not** evidence that a title is
-   licensed for redistribution or public streaming. No provider has been
-   documented as granting that right. This must be resolved with the provider
-   in writing before any external playback is described as authorised.
-4. **CI does not run on PR branches.** `deploy.yml` triggers only on
-   `push: branches: [main]`, so this branch has **no workflow run**. CI evidence
-   will exist only after merge. This is pre-existing repo design, not a change
-   made here.
-5. **PR #6 is draft/review-only** and was deliberately **not merged** —
-   deploying unreviewed code is prohibited, and the review marker was not mine
-   to clear.
-6. **AniList OAuth features** (watchlist sync, progress) need a user access
-   token; only public read was implemented.
-7. **Pre-existing:** `scripts/test/` for `npm run quality` is untracked in
-   `main` (owned by another engineer); CI does not run `quality`.
+The concurrent TMDB credential fix is committed as `3bc7f54` and its tests pass.
+The generated site-validation evidence was committed from passing runs as
+`5a8c6a3`, and the latest NexStream retry/flakiness qualification is committed
+as `5a6159f` and `c59d6a4`. There is no active uncommitted work in this
+worktree.
+
+The AniList provider files and tests created by parallel work are part of the
+branch; they are not modified by the final release step. License review remains
+in `reports/AGENT4_REFERENCE_REPOSITORY_LICENSE_REVIEW.md`.
 
 ---
 
-## O. Deployment status
+## J. Release status
 
-| Item | Status |
-| --- | --- |
-| `origin/main` | `92a291e` — **unchanged by this mission** |
-| Last production deploy | run `47635189576`, **success** |
-| Live site | `https://redonemakhlouf64-cyber.github.io/cinemax-movies/` |
-| Deployed by this mission | **No** — nothing was merged to `main` |
-| CI run for this branch | **None** (by design; see N.4) |
+The owner authorized final integration and deployment. The release candidate is
+the merge of PR #6 into `main`; the GitHub Pages workflow and the live
+verification are recorded in the PR and the release response. This report does
+not claim a deployment that has not been observed.
 
-**Nothing was deployed.** The mission's code sits on `agent4/tmdb-nexstream-integration`
-in PR #6 awaiting review. Production continues to serve `92a291e`, which was
-already verified green before this mission began.
+Production: `https://redonemakhlouf64-cyber.github.io/cinemax-movies/`
 
 ---
 
-## Acceptance criteria (PART 16)
+## K. Acceptance summary
 
 | # | Criterion | Status |
 | --- | --- | --- |
-| 1 | Existing architecture intact | ✅ React + Vite + TS + Pages preserved; no Next.js/Cloudflare/Electron |
-| 2 | TMDB integration works with owner's credentials | ⛔ **BLOCKED — no credentials exist** |
-| 3 | NexStream movie embedding tested | ⛔ **BLOCKED — no key** (URL logic unit-tested at L1) |
-| 4 | NexStream TV episode embedding tested | ⛔ **BLOCKED — no key** (URL logic unit-tested at L1) |
-| 5 | AniList integration works | ✅ **10/10 live checks, L2** |
-| 6 | Anime metadata correctly matched | ✅ live `EXACT` match, year conflicts refused |
-| 7 | Season and episode mapping verified | ✅ six-verdict rule + live count agreement |
-| 8 | Player improvements work | ✅ `test:site` 53/53 |
-| 9 | Existing playback sources remain functional | ✅ 53/53, no source removed |
-| 10 | Family-safety policy enforced | ✅ `test:policy` PASS, 0 non-SAFE published |
-| 11 | No secrets leak into bundle or repository | ✅ scan clean; gitignore gap closed |
-| 12 | External repo code reuse has documented license review | ✅ `AGENT4_REFERENCE_REPOSITORY_LICENSE_REVIEW.md` |
-| 13 | Production build passes | ✅ `titles=87227 people=20000` |
-| 14 | Existing tests pass | ✅ `test:site` 53/53 |
-| 15 | New integration tests pass | ✅ 51/51 unit + 10/10 live |
-| 16 | GitHub Pages compatibility preserved | ✅ deep links, no SPA-fallback assumptions added |
-| 17 | Pull request includes reproducible evidence | ✅ PR #6 + this report |
+| 1 | Existing architecture intact | PASS — React + Vite + TS + Pages preserved |
+| 2 | TMDB integration works with owner's credentials | PASS — live resolution and 18/18 verification |
+| 3 | NexStream movie embedding tested | PASS at L3/L4; 12/12 URLs and clean-run shells |
+| 4 | NexStream TV episode embedding tested | PASS at L3/L4; real S1E1 routes and clean-run shells |
+| 5 | AniList integration works | PASS — live checks recorded in `AGENT4_ANILIST_LIVE.md` |
+| 6 | Anime metadata correctly matched | PASS — exact match, year conflicts refused |
+| 7 | Season and episode mapping verified | PASS — six-verdict rule and live count agreement |
+| 8 | Player improvements work | PASS — `test:site` 53/53 |
+| 9 | Existing playback sources remain functional | PASS — 53/53, no source removed |
+| 10 | Family-safety policy enforced | PASS — 42/42, 0 non-SAFE published |
+| 11 | No secrets leak into bundle or repository | PASS — scan clean, gitignore rules present |
+| 12 | External repo code reuse has documented license review | PASS — license review report |
+| 13 | Production build passes | PASS |
+| 14 | Existing tests pass | PASS — site 53/53 |
+| 15 | New integration tests pass | PASS — provider 59/59, browser 17/17 |
+| 16 | GitHub Pages compatibility preserved | PASS — project base path and deep links |
+| 17 | Pull request includes reproducible evidence | PASS — PR #6 and reports |
 
-**Score: 11 met, 3 blocked on owner-supplied credentials, 3 contingent on
-merge.** No criterion was marked met on the basis of an unverified claim.
+**NexStream playback is not claimed.** The integration is complete and the
+provider-side playback limitation is documented; it does not block the rest of
+the CINEMAX release.

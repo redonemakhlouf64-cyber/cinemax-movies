@@ -1,6 +1,6 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-07T18:25:45.204Z
+Generated: 2026-12-07T22:23:39.856Z
 
 Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
 
@@ -10,7 +10,7 @@ Result: **53/53 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
-| PASS | Homepage hero renders within budget | 5800ms after DOMContentLoaded |
+| PASS | Homepage hero renders within budget | 7843ms after DOMContentLoaded |
 | PASS | Homepage HTTP 200 | 200 |
 | PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
 | PASS | Hero heading is present | Talk to Me |
@@ -27,8 +27,8 @@ Result: **53/53 checks passed**.
 | PASS | Homepage marks verified watchable titles | 41 visible watchable badges |
 | PASS | Watch route renders the internal player | m-45745 |
 | PASS | Player uses a verified HTTPS media host | https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 |
-| PASS | Verified source actually plays | playing at 0.27s |
-| PASS | Keyboard seek advances the internal player | 0.3s → 5.3s |
+| PASS | Verified source actually plays | playing at 0.33s |
+| PASS | Keyboard seek advances the internal player | 0.4s → 5.4s |
 | PASS | Subtitle menu exposes verified languages | 16 choices |
 | PASS | Arabic subtitle renders with RTL direction | هذا النصل يملك ماضى مظلم |
 | PASS | Series shows real episode rows | 20 episodes in the selected season |
@@ -44,7 +44,7 @@ Result: **53/53 checks passed**.
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-07T18:24:59.654Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-07T22:22:54.161Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -66,8 +66,8 @@ Result: **53/53 checks passed**.
 
 ## Performance snapshot
 
-- DOMContentLoaded: 240 ms
-- Load event: 241 ms
+- DOMContentLoaded: 191 ms
+- Load event: 191 ms
 - Requests observed: 22
 - Transfer (resource timing): 6 kB
 

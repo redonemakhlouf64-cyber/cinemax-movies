@@ -262,6 +262,27 @@ for (const target of targets) {
     record.classification = record.httpStatus ? 'HTTP_ONLY' : 'BROKEN_LINK'
   }
 
+  // Mission §7 honest status vocabulary, additive to `classification`.
+  // A status is assigned only when the recorded evidence supports it:
+  // an HTTP 200 on the shell is never treated as playback.
+  const downstream = record.downstream ?? []
+  const blockedByProvider = downstream.some(
+    (entry) => entry.cfMitigated === 'challenge' || entry.xFrameOptions === 'SAMEORIGIN',
+  )
+  if (record.videoObserved && record.correctContentVerified) {
+    record.providerStatus = 'PLAYBACK_VERIFIED'
+  } else if (record.httpStatus === 401) {
+    record.providerStatus = 'INVALID_API_KEY'
+  } else if (record.httpStatus === 404) {
+    record.providerStatus = 'INVALID_CONTENT_ID'
+  } else if (blockedByProvider) {
+    record.providerStatus = 'PROVIDER_BLOCKED'
+  } else if (!record.httpStatus) {
+    record.providerStatus = 'PROVIDER_UNAVAILABLE'
+  } else {
+    record.providerStatus = 'EMBED_LOADS_BUT_VIDEO_UNVERIFIED'
+  }
+
   records.push(record)
   console.log(
     `${target.titleId} · ${target.mediaType} · id ${record.idResolved ? 'resolved' : 'unresolved'} · HTTP ${record.httpStatus ?? '—'} · frame ${record.iframeLoaded ? 'loaded' : 'not loaded'} · video ${record.videoObserved ? 'observed' : 'not observed'} · provider title ${record.providerContentTitleMatched ? 'matched' : 'not matched'}`,
@@ -276,6 +297,17 @@ const payload = {
   provider: 'nexstream-codespecter',
   configured: true,
   browserVerified: records.some((record) => record.browserVerified),
+  providerStatusVocabulary: [
+    'PLAYBACK_VERIFIED',
+    'EMBED_LOADS_BUT_VIDEO_UNVERIFIED',
+    'PROVIDER_BLOCKED',
+    'DOMAIN_NOT_AUTHORIZED',
+    'INVALID_API_KEY',
+    'INVALID_CONTENT_ID',
+    'PROVIDER_UNAVAILABLE',
+    'UNSUPPORTED_FORMAT',
+    'NO_AUTHORIZED_SOURCE',
+  ],
   note: 'ID resolved means the target matches the published TMDB map. URL generated means the documented route was built. HTTP response is a direct request. Iframe loaded means a real browser attached the provider frame. Video observed means a media element had readyState >= 2 or currentTime > 0. Correct content remains false because the cross-origin player does not expose an authoritative frame-level title/episode. Rights and territory permission remain unknown unless separately reviewed.',
   records,
 }

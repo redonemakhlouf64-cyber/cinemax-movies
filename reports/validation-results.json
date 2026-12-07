@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T18:25:45.204Z",
+  "generatedAt": "2026-12-07T22:23:39.856Z",
   "site": "http://127.0.0.1:4175/cinemax-movies/",
   "base": "/cinemax-movies/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 240,
-    "load": 241,
+    "domContentLoaded": 191,
+    "load": 191,
     "resources": 22,
     "transferKb": 6
   },
@@ -13,7 +13,7 @@
     {
       "name": "Homepage hero renders within budget",
       "passed": true,
-      "detail": "5800ms after DOMContentLoaded"
+      "detail": "7843ms after DOMContentLoaded"
     },
     {
       "name": "Homepage HTTP 200",
@@ -98,12 +98,12 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.27s"
+      "detail": "playing at 0.33s"
     },
     {
       "name": "Keyboard seek advances the internal player",
       "passed": true,
-      "detail": "0.3s → 5.3s"
+      "detail": "0.4s → 5.4s"
     },
     {
       "name": "Subtitle menu exposes verified languages",
@@ -183,7 +183,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-07T18:24:59.654Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-07T22:22:54.161Z\"}"
     },
     {
       "name": "Community data is not fabricated",

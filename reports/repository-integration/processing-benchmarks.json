@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-08",
+  "ran": false,
+  "reason": "no processing worker executed this cycle",
+  "benchmarks": [],
+  "plannedMeasurements": [
+    "ffmpeg transcode wall time and output size",
+    "Anime4K output vs native resolution",
+    "RIFE interpolation cost",
+    "decode failure rate on the 26 registered sources"
+  ]
+}

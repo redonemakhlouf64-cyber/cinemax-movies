@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-08",
+  "method": "unit tests with injected fetch/canPlayType/ffprobe JSON; no live provider contacted",
+  "verifiedSources": 0,
+  "verifiedTitles": 0,
+  "cases": [
+    {
+      "case": "ranged mp4, 206",
+      "status": "WORKING",
+      "stageReached": 6,
+      "identity": "VERIFIED_WITH_SECONDARY_SOURCE"
+    },
+    {
+      "case": "http 200 text/html",
+      "status": "BROKEN",
+      "diagnostic": "WRONG_CONTENT"
+    },
+    {
+      "case": "http 404",
+      "status": "EXPIRED"
+    },
+    {
+      "case": "http 403",
+      "status": "UNVERIFIED"
+    },
+    {
+      "case": "deadline exceeded",
+      "status": "UNVERIFIED",
+      "diagnostic": "NETWORK_TIMEOUT"
+    },
+    {
+      "case": "embed url",
+      "status": "EMBED_ONLY"
+    },
+    {
+      "case": "non-https or private host",
+      "status": "rejected before request",
+      "diagnostic": "VALIDATION_ERROR"
+    }
+  ],
+  "notVerified": [
+    "decoded video frames",
+    "audio track",
+    "subtitle rendering in a browser",
+    "correct-title identity"
+  ]
+}

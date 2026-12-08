@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync, unlinkSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 
 const ROOT = process.cwd()
@@ -60,41 +61,86 @@ async function getMetadata(id) {
   if (existsSync(cacheFile(id))) {
     return JSON.parse(await readFile(cacheFile(id), 'utf8'))
   }
-  const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(id)}`, { redirect: 'follow' })
-  if (!res.ok) throw new Error(`IA metadata ${id}: HTTP ${res.status}`)
-  const payload = await res.json()
-  await writeFile(cacheFile(id), JSON.stringify(payload))
-  return payload
+  let lastError
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(id)}`, {
+        redirect: 'follow',
+        signal: AbortSignal.timeout(60_000),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const payload = await res.json()
+      await writeFile(cacheFile(id), JSON.stringify(payload))
+      return payload
+    } catch (error) {
+      lastError = error
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 1500 * attempt))
+    }
+  }
+  throw new Error(`IA metadata ${id}: ${lastError instanceof Error ? lastError.message : String(lastError)}`)
 }
 
-async function verify(url) {
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 45_000)
+// The device's Node fetch stack is unreliable against archive.org's CDN while
+// curl's HTTP/1.1 path succeeds. Use curl for the 2 KiB ranged proof so a
+// transient fetch failure is not reported as a broken source.
+function probeUrl(url) {
+  const tmp = path.join('/data/data/com.termux/files/usr/tmp/opencode', `cinemax-range-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.bin`)
   try {
-    const res = await fetch(url, {
-      headers: { Range: 'bytes=0-2047' },
-      redirect: 'follow',
-      signal: controller.signal,
-    })
-    const contentType = res.headers.get('content-type') ?? ''
-    const acceptRanges = res.headers.get('accept-ranges') ?? ''
-    const contentRange = res.headers.get('content-range') ?? ''
-    const buffer = await res.arrayBuffer()
+    const output = execFileSync('curl', [
+      '-sS', '-L', '-D', '-', '-o', tmp,
+      '-r', '0-2047', '--max-time', '90', '--max-filesize', '1048576',
+      '-w', '\n__CINEMAX_META__\n%{http_code}\n%{content_type}\n%{size_download}\n%{url_effective}\n',
+      url,
+    ], { encoding: 'utf8', maxBuffer: 5 * 1024 * 1024, timeout: 120_000 })
+    const [headerText, metaText] = output.split('__CINEMAX_META__')
+    const values = (metaText ?? '').trim().split('\n')
+    const status = Number(values[0] ?? 0)
+    const contentType = values[1] ?? ''
+    const bytesRead = Number(values[2] ?? 0)
+    const finalUrl = values[3] ?? url
+    const lastHeaderBlock = headerText.trim().split(/\r?\n\r?\n/).at(-1) ?? ''
+    const headers = Object.fromEntries(
+      lastHeaderBlock
+        .split(/\r?\n/)
+        .map((line) => line.match(/^([^:]+):\s*(.*)$/))
+        .filter(Boolean)
+        .map((match) => [match[1].toLowerCase(), match[2].trim()]),
+    )
+    const diskBytes = existsSync(tmp) ? statSync(tmp).size : 0
     return {
-      ok: (res.status === 206 || res.status === 200) && contentType.startsWith('video/') && buffer.byteLength > 0,
-      status: res.status,
-      finalUrl: res.url,
+      ok: (status === 206 || status === 200) && contentType.startsWith('video/') && diskBytes > 0 && bytesRead <= 1_048_576,
+      status,
+      finalUrl,
       contentType,
-      acceptRanges,
-      contentRange,
-      bytesRead: buffer.byteLength,
+      acceptRanges: headers['accept-ranges'] ?? '',
+      contentRange: headers['content-range'] ?? '',
+      bytesRead: diskBytes,
       checkedAt: new Date().toISOString(),
     }
   } catch (error) {
     return { ok: false, status: 0, error: error instanceof Error ? error.message : String(error), bytesRead: 0, checkedAt: new Date().toISOString() }
   } finally {
-    clearTimeout(timeout)
+    if (existsSync(tmp)) unlinkSync(tmp)
   }
+}
+
+function verify(url, meta, film) {
+  const directUrl = meta?.server && meta?.dir
+    ? `https://${meta.server}${meta.dir}/${film.videoFile.split('/').map(encodeURIComponent).join('/')}`
+    : ''
+  // The /download redirect is occasionally routed to a Canadian node that
+  // stalls for the whole browser timeout. Pilot titles use the item's own
+  // delivery host first so the proof measures the asset, not the redirect.
+  if (film.pilot && directUrl) {
+    const direct = probeUrl(directUrl)
+    if (direct.ok) return { ...direct, transport: 'direct-server', canonicalUrl: url }
+  }
+  const canonical = probeUrl(url)
+  if (canonical.ok) return { ...canonical, transport: 'canonical', canonicalUrl: url }
+  if (!directUrl) return canonical
+  const direct = probeUrl(directUrl)
+  if (direct.ok) return { ...direct, transport: 'direct-server', canonicalUrl: url, canonicalError: canonical.error ?? `HTTP ${canonical.status}` }
+  return { ...canonical, canonicalUrl: url, directError: direct.error ?? `HTTP ${direct.status}` }
 }
 
 async function ensureSintelSubtitles(langs) {
@@ -158,15 +204,15 @@ for (const film of config.films) {
   const url = file
     ? `https://archive.org/download/${encodeURIComponent(film.iaIdentifier)}/${film.videoFile.split('/').map(encodeURIComponent).join('/')}`
     : ''
-  const check = url ? await verify(url) : { ok: false, status: 0, error: 'file missing from item metadata', bytesRead: 0 }
+  const check = url ? await verify(url, meta, film) : { ok: false, status: 0, error: 'file missing from item metadata', bytesRead: 0 }
   const subtitles = subtitlesBySource[film.iaIdentifier] ?? []
   const status = licenseAllowed && file && check.ok ? 'INTERNAL_PLAYBACK_ALLOWED' : 'BROKEN'
   const source = {
-    id: `src-${film.iaIdentifier}`,
+    id: film.sourceId ?? `src-${film.iaIdentifier}`,
     providerId: film.iaIdentifier === 'Sintel' ? 'blender-open-movies' : 'internet-archive-public-domain',
     providerName: film.iaIdentifier === 'Sintel' ? 'Blender Foundation open movie' : 'Internet Archive',
     type: 'native-video',
-    url,
+    url: film.pilot && check.transport === 'direct-server' ? check.finalUrl : url,
     mimeType: 'video/mp4',
     quality: file?.size && Number(file.size) > 600_000_000 ? 'high' : 'standard',
     bytes: file?.size ? Number(file.size) : undefined,
@@ -181,6 +227,7 @@ for (const film of config.films) {
     status,
     evidence: {
       itemUrl: `https://archive.org/details/${film.iaIdentifier}`,
+      canonicalUrl: url,
       metadataLicense: item.licenseurl ?? null,
       metadataRights: item.rights ?? null,
       fileMd5: file?.md5 ?? null,
@@ -192,9 +239,12 @@ for (const film of config.films) {
       contentRange: check.contentRange,
       bytesRead: check.bytesRead,
       checkedAt: check.checkedAt,
+      transport: check.transport ?? 'canonical',
+      canonicalError: check.canonicalError ?? null,
+      directError: check.directError ?? null,
       error: check.error,
     },
-    audioTracks: [{ id: 'original', language: film.iaIdentifier === 'Sintel' ? 'en' : 'und', label: 'Original audio', default: true }],
+    audioTracks: [{ id: 'original', language: film.audioLanguage ?? (film.iaIdentifier === 'Sintel' ? 'en' : 'und'), label: 'Original audio', default: true }],
     subtitles,
     restrictions: film.jurisdiction.startsWith('Worldwide') ? [] : ['Public-domain evidence recorded for the United States; local copyright law may differ.'],
     attribution: film.attribution ?? `${film.iaIdentifier} via Internet Archive`,

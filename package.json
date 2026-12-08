@@ -16,6 +16,7 @@
     "tmdb:enrich": "node scripts/tmdb-enrich.mjs",
     "anilist:trailers": "node scripts/enrich-anilist-trailers.mjs",
     "test:providers:unit": "node --test scripts/test/provider-embeds.test.mjs scripts/test/tmdb-client.test.mjs scripts/test/tmdb-enrichment.test.mjs scripts/test/anilist-trailers.test.mjs scripts/test/no-secrets.test.mjs scripts/test/no-google-auth.test.mjs scripts/test/anilist.test.mjs",
+    "test:media": "node --test scripts/test/media-pilot.test.mjs",
     "test:providers:browser": "node scripts/test/external-playback.mjs",
     "provider:anilist:live": "node scripts/test/anilist-live.mjs",
     "data:fetch": "node scripts/fetch-datasets.mjs",

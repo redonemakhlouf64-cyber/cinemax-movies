@@ -1,6 +1,6 @@
 # Internal source validation
 
-Generated: 2026-12-04T16:39:30.629Z
+Generated: 2026-12-08T22:47:52.868Z
 
 | Title ID | Source | Status | HTTP | Content type | Ranges | Bytes tested | License evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -30,5 +30,25 @@ Generated: 2026-12-04T16:39:30.629Z
 | m-31655 | TheTerror1963 | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
 | m-22733 | BeatTheDevil1953 | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
 | m-961 | TheGeneral1926 | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-95414 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-71129 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145931 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145961 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145963 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-99678 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145967 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145969 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145977 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-71128 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146053 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146058 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146059 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146061 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146062 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146072 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-146074 | superman-the-complete-collection-fleischerfamous-studios | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-67713 | popeye-the-sailor-meets-sindbad-the-sailor-1936 | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-145756 | aladdin-and-his-wonderful-lamp-1939 | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
+| m-85051 | bb_minnie_the_moocher | INTERNAL_PLAYBACK_ALLOWED | 206 | video/mp4 | — | 2048 | accepted |
 
 Only rows marked `INTERNAL_PLAYBACK_ALLOWED` are passed to the visitor-facing player. Each check requested a small HTTP range from the media URL and confirmed a video content type. This is technical availability evidence, not a substitute for a legal review.

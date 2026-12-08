@@ -1,6 +1,6 @@
 # Data validation
 
-Generated: 2026-12-08T13:11:25.703Z
+Generated: 2026-12-08T23:03:29.520Z
 
 **Result:** PASS, 1 warning(s)
 
@@ -23,8 +23,8 @@ Generated: 2026-12-08T13:11:25.703Z
 | Title search shards | 37 |
 | People search shards | 28 |
 | Search index total | 87227 |
-| Verified playback titles | 26 |
-| Verified playback sources | 26 |
+| Verified playback titles | 46 |
+| Verified playback sources | 46 |
 | Verified subtitle tracks | 15 (15 languages) |
 | Series with episode metadata | 10247 |
 | Episodes | 835,947 |

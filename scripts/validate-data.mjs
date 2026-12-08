@@ -23,6 +23,7 @@ async function readJson(file) {
 const manifest = await readJson('manifest.json')
 const home = await readJson('home.json')
 const moderation = await readJson('moderation/summary.json')
+const streamingConfig = JSON.parse(await readFile(path.resolve('config', 'public-domain-films.json'), 'utf8'))
 
 stats.manifest = manifest.counts
 stats.animeModeration = moderation.counts
@@ -124,8 +125,20 @@ const subtitleLanguages = new Set()
 if (streaming.stats?.verifiedTitles !== streamingIds.length) {
   errors.push(`Streaming stats mismatch: ${streaming.stats?.verifiedTitles} verified vs ${streamingIds.length} entries`)
 }
-if (streamingIds.length !== 26) errors.push(`Expected 26 verified playback titles, found ${streamingIds.length}`)
+const expectedStreamingTitles = streamingConfig.films.length
+if (streamingIds.length !== expectedStreamingTitles) {
+  errors.push(`Expected ${expectedStreamingTitles} verified playback titles from config, found ${streamingIds.length}`)
+}
+const pilotFilms = streamingConfig.films.filter((film) => film.pilot === 'animation-media-pilot')
+const titleById = new Map(titles.map((title) => [title.id, title]))
+for (const film of pilotFilms) {
+  if (!streaming.titles?.[film.titleId]) errors.push(`Pilot title is not playable: ${film.titleId}`)
+  const title = titleById.get(film.titleId)
+  if (!title) errors.push(`Pilot title is not in catalogue: ${film.titleId}`)
+  else if (!(title.genres ?? []).includes('Animation')) errors.push(`Pilot title is not animation: ${film.titleId}`)
+}
 const streamingTitleIds = new Set()
+const streamingSourceIds = new Set()
 for (const [titleId, entry] of Object.entries(streaming.titles ?? {})) {
   if (streamingTitleIds.has(titleId)) errors.push(`Duplicate streaming title: ${titleId}`)
   streamingTitleIds.add(titleId)
@@ -134,7 +147,13 @@ for (const [titleId, entry] of Object.entries(streaming.titles ?? {})) {
   if (!Array.isArray(entry.sources) || entry.sources.length === 0) errors.push(`Streaming title has no source: ${titleId}`)
   for (const source of entry.sources ?? []) {
     stats.streamingSources += 1
+    if (streamingSourceIds.has(source.id)) errors.push(`Duplicate streaming source id: ${source.id}`)
+    streamingSourceIds.add(source.id)
     if (source.authorization !== 'INTERNAL_PLAYBACK_ALLOWED') errors.push(`Source authorization is not internal: ${source.id}`)
+    if (source.evidence?.httpStatus !== 206) errors.push(`Source lacks a ranged HTTP 206 proof: ${source.id} (${source.evidence?.httpStatus ?? 'none'})`)
+    if (!(source.evidence?.bytesRead > 0)) errors.push(`Source range proof read no bytes: ${source.id}`)
+    if (!(source.bytes > 0)) errors.push(`Source has no byte size: ${source.id}`)
+    if (!(source.durationSeconds > 0)) errors.push(`Source has no duration: ${source.id}`)
     if (!/^https:\/\//.test(source.url ?? '')) errors.push(`Source is not HTTPS: ${source.id}`)
     if (!source.mimeType?.startsWith('video/')) errors.push(`Source has no video MIME type: ${source.id}`)
     if (!source.license) errors.push(`Source has no licence: ${source.id}`)

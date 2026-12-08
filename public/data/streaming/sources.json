@@ -21,6 +21,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Sintel",
+      "canonicalUrl": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/by/3.0/",
       "metadataRights": null,
       "fileMd5": "a85c735099876c82ca804d8c44196b09",
@@ -31,7 +32,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/77410288",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:17.312Z"
+      "checkedAt": "2026-12-08T22:46:14.257Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -278,6 +282,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/his_girl_friday",
+      "canonicalUrl": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "8527a3c6c69520b655fbc6e10f0c6e3f",
@@ -288,7 +293,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/575274912",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:19.980Z"
+      "checkedAt": "2026-12-08T22:46:16.790Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -326,6 +334,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/house_on_haunted_hill_ipod",
+      "canonicalUrl": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "d36575a95ee492e6d04a8c70f6859339",
@@ -336,7 +345,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/843645455",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:22.636Z"
+      "checkedAt": "2026-12-08T22:46:19.917Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -374,6 +386,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/suddenly",
+      "canonicalUrl": "https://archive.org/download/suddenly/suddenly.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "8ad2aa255ce1ca4cb77385fdba144639",
@@ -384,7 +397,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/472229483",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:25.694Z"
+      "checkedAt": "2026-12-08T22:46:22.312Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -422,17 +438,21 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/TheStranger_0",
+      "canonicalUrl": "https://archive.org/download/TheStranger_0/The_Stranger.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "af17ebb566e667fd69272ebeb98715bf",
       "fileSize": "570456474",
       "httpStatus": 206,
-      "finalUrl": "https://dn720004.ca.archive.org/0/items/TheStranger_0/The_Stranger.mp4",
+      "finalUrl": "https://dn800308.us.archive.org/0/items/TheStranger_0/The_Stranger.mp4",
       "contentType": "video/mp4",
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/570456474",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:28.287Z"
+      "checkedAt": "2026-12-08T22:46:25.343Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -470,6 +490,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/ThePhantomoftheOpera",
+      "canonicalUrl": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "4ddccfd4cd5f148b3eccfad207152683",
@@ -480,7 +501,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/463554725",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:30.476Z"
+      "checkedAt": "2026-12-08T22:46:28.304Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -518,17 +542,21 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/gullivers_travels1939",
+      "canonicalUrl": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "03b596ec9dd9d0b8a4801b7ecdbcaa1f",
       "fileSize": "454183111",
       "httpStatus": 206,
-      "finalUrl": "https://dn801204.us.archive.org/0/items/gullivers_travels1939/gullivers_travels1939.mp4",
+      "finalUrl": "https://dn711000.ca.archive.org/0/items/gullivers_travels1939/gullivers_travels1939.mp4",
       "contentType": "video/mp4",
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/454183111",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:32.711Z"
+      "checkedAt": "2026-12-08T22:46:31.194Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -566,6 +594,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/lost_world",
+      "canonicalUrl": "https://archive.org/download/lost_world/lost_world.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "057ae0ddbeb6f6087db324124efe2d20",
@@ -576,7 +605,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/424986300",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:35.342Z"
+      "checkedAt": "2026-12-08T22:46:34.073Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -614,6 +646,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "canonicalUrl": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "409b61092183085388a2e41da21f3547",
@@ -624,7 +657,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/222148532",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:38.035Z"
+      "checkedAt": "2026-12-08T22:46:36.629Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -662,6 +698,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/ScarletStreet",
+      "canonicalUrl": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "467872e847b39d213afb3395cc26d799",
@@ -672,7 +709,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/633398173",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:40.458Z"
+      "checkedAt": "2026-12-08T22:46:39.187Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -710,6 +750,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/meet_john_doe",
+      "canonicalUrl": "https://archive.org/download/meet_john_doe/meet_john_doe.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "f6eed8d6b258a77778280d7d91554bca",
@@ -720,7 +761,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/769066604",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:43.217Z"
+      "checkedAt": "2026-12-08T22:46:41.782Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -758,6 +802,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/little_princess",
+      "canonicalUrl": "https://archive.org/download/little_princess/little_princess.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "f583c12372dc5e127dc332e6214e7531",
@@ -768,7 +813,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/580722077",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:45.920Z"
+      "checkedAt": "2026-12-08T22:46:45.275Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -806,6 +854,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/CarnivalofSouls",
+      "canonicalUrl": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "45e9b57d1a6593a888534f964cb0e576",
@@ -816,7 +865,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/518506661",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:50.335Z"
+      "checkedAt": "2026-12-08T22:46:47.507Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -854,6 +906,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/BattleshipPotemkin",
+      "canonicalUrl": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "768437d5875bdbd9df638b745d553fbd",
@@ -864,7 +917,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/317355846",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:54.144Z"
+      "checkedAt": "2026-12-08T22:46:51.883Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -902,6 +958,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/penny_serenade",
+      "canonicalUrl": "https://archive.org/download/penny_serenade/penny_serenade.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "8e64790f8d4569fa7c344fb77693f792",
@@ -912,7 +969,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/744862582",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:38:56.875Z"
+      "checkedAt": "2026-12-08T22:46:57.589Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -950,6 +1010,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Detour",
+      "canonicalUrl": "https://archive.org/download/Detour/Detour.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "e427ccfe54fed671e9932a66a5e319ef",
@@ -960,7 +1021,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/423770341",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:00.358Z"
+      "checkedAt": "2026-12-08T22:47:00.256Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -998,6 +1062,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Hitchcock_Secret_Agent",
+      "canonicalUrl": "https://archive.org/download/Hitchcock_Secret_Agent/Secret_Agent.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "2b8aa1cb0fadf346939941d7c4cd6179",
@@ -1008,7 +1073,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/1066736378",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:04.229Z"
+      "checkedAt": "2026-12-08T22:47:03.192Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1046,6 +1114,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Haxan_tinted_and_subtitled",
+      "canonicalUrl": "https://archive.org/download/Haxan_tinted_and_subtitled/Haxan_512kb.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": "1922, expired into public domain",
       "fileMd5": "ba5f3a17c30331f5a815a584cb5a0a33",
@@ -1056,7 +1125,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/457147486",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:06.911Z"
+      "checkedAt": "2026-12-08T22:47:05.765Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1094,6 +1166,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/AfricaScreams",
+      "canonicalUrl": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "b0bdf8f8d99bc734720e0ea89f448494",
@@ -1104,7 +1177,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/492202154",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:09.666Z"
+      "checkedAt": "2026-12-08T22:47:08.621Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1142,6 +1218,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Night.Of.The.Living.Dead_1080p",
+      "canonicalUrl": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": "Public Domain",
       "fileMd5": "a08d4ec095b4862fec884c9213eb8562",
@@ -1152,7 +1229,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/597585042",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:12.543Z"
+      "checkedAt": "2026-12-08T22:47:11.341Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1190,6 +1270,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Horror_Hotel",
+      "canonicalUrl": "https://archive.org/download/Horror_Hotel/Horror_Hotel.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "deff598f2aa98bc0b63f465513acdb4b",
@@ -1200,7 +1281,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/474358828",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:14.886Z"
+      "checkedAt": "2026-12-08T22:47:14.071Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1238,6 +1322,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/Kilimanjaro",
+      "canonicalUrl": "https://archive.org/download/Kilimanjaro/The_Snows_of_Kilimanjaro.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "2be19acf74d34d5d02c45fff500a4a70",
@@ -1248,7 +1333,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/705066657",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:17.972Z"
+      "checkedAt": "2026-12-08T22:47:16.873Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1286,6 +1374,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/TheLittleShopOfHorrors1960",
+      "canonicalUrl": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4",
       "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
       "metadataRights": null,
       "fileMd5": "52f21a0092423f8836e5dfd321b2b535",
@@ -1296,7 +1385,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/707431369",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:21.147Z"
+      "checkedAt": "2026-12-08T22:47:19.831Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1334,6 +1426,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/TheTerror1963",
+      "canonicalUrl": "https://archive.org/download/TheTerror1963/TheTerror_512kb.mp4",
       "metadataLicense": "http://creativecommons.org/publicdomain/zero/1.0/",
       "metadataRights": null,
       "fileMd5": "66f5ba02a8f6dae1fc2b8dbd97187a56",
@@ -1344,7 +1437,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/344659157",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:24.869Z"
+      "checkedAt": "2026-12-08T22:47:22.708Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1382,6 +1478,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/BeatTheDevil1953",
+      "canonicalUrl": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954.mp4",
       "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
       "metadataRights": null,
       "fileMd5": "45cdd613afd1943adfae61fd9a8bf03c",
@@ -1392,7 +1489,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/558240727",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:27.595Z"
+      "checkedAt": "2026-12-08T22:47:25.349Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1430,6 +1530,7 @@
     "status": "INTERNAL_PLAYBACK_ALLOWED",
     "evidence": {
       "itemUrl": "https://archive.org/details/TheGeneral1926",
+      "canonicalUrl": "https://archive.org/download/TheGeneral1926/The_General_1926_720p.mp4",
       "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
       "metadataRights": null,
       "fileMd5": "7896a58aed048f7f9d3aa28c2289f048",
@@ -1440,7 +1541,10 @@
       "acceptRanges": "",
       "contentRange": "bytes 0-2047/1003361613",
       "bytesRead": 2048,
-      "checkedAt": "2026-12-04T16:39:30.508Z"
+      "checkedAt": "2026-12-08T22:47:27.891Z",
+      "transport": "canonical",
+      "canonicalError": null,
+      "directError": null
     },
     "audioTracks": [
       {
@@ -1455,5 +1559,1045 @@
       "Public-domain evidence recorded for the United States; local copyright law may differ."
     ],
     "attribution": "TheGeneral1926 via Internet Archive"
+  },
+  {
+    "id": "src-superman-e01",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E01%20-%20The%20Mad%20Scientist%20(1941).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 59795507,
+    "durationSeconds": 620.76,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E01%20-%20The%20Mad%20Scientist%20(1941).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "169419d86a76afca4623bf1f58d9423f",
+      "fileSize": "59795507",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E01%20-%20The%20Mad%20Scientist%20(1941).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/59795507",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:29.391Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1941) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e02",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E02%20-%20The%20Mechanical%20Monsters%20(1941).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 58294982,
+    "durationSeconds": 611.28,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E02%20-%20The%20Mechanical%20Monsters%20(1941).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "9f50e6e2ff97c0fd7104b5ddbf4a93af",
+      "fileSize": "58294982",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E02%20-%20The%20Mechanical%20Monsters%20(1941).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/58294982",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:30.720Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1941) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e03",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E03%20-%20Billion%20Dollar%20Limited%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 48936319,
+    "durationSeconds": 512.92,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E03%20-%20Billion%20Dollar%20Limited%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "111f73bd60a1f4d96f6ad1fb7747bc3c",
+      "fileSize": "48936319",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E03%20-%20Billion%20Dollar%20Limited%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/48936319",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:31.999Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e04",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E04%20-%20The%20Arctic%20Giant%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 49370588,
+    "durationSeconds": 513.68,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E04%20-%20The%20Arctic%20Giant%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "fa881025a11b38916fe7751bf3ee215c",
+      "fileSize": "49370588",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E04%20-%20The%20Arctic%20Giant%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/49370588",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:33.196Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e05",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E05%20-%20The%20Bulleteers%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 46347151,
+    "durationSeconds": 480.04,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E05%20-%20The%20Bulleteers%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "b806217127bfa38f433148ae4fa8260c",
+      "fileSize": "46347151",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E05%20-%20The%20Bulleteers%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/46347151",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:34.380Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e06",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E06%20-%20The%20Magnetic%20Telescope%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 44245955,
+    "durationSeconds": 453.32,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E06%20-%20The%20Magnetic%20Telescope%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "45089a541614927fdd4cce4041b86303",
+      "fileSize": "44245955",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E06%20-%20The%20Magnetic%20Telescope%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/44245955",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:35.526Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e07",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E07%20-%20Electric%20Earthquake%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 49745905,
+    "durationSeconds": 519.88,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E07%20-%20Electric%20Earthquake%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "8ff582eaed19345fb254c7316efb4f9e",
+      "fileSize": "49745905",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E07%20-%20Electric%20Earthquake%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/49745905",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:36.649Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e08",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E08%20-%20Volcano%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 46042028,
+    "durationSeconds": 472.6,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E08%20-%20Volcano%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "5aa5feea166a049f2a778a04340c01c5",
+      "fileSize": "46042028",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E08%20-%20Volcano%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/46042028",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:37.798Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e09",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E09%20-%20Terror%20on%20the%20Midway%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 47281325,
+    "durationSeconds": 488.4,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E09%20-%20Terror%20on%20the%20Midway%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "f0e92d288f63b5c95f6632dded176915",
+      "fileSize": "47281325",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E09%20-%20Terror%20on%20the%20Midway%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/47281325",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:39.059Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e10",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E10%20-%20Japoteurs%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 52326976,
+    "durationSeconds": 542.16,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E10%20-%20Japoteurs%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "f867dd6cdea2f8d8e0ebcd417530ba35",
+      "fileSize": "52326976",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E10%20-%20Japoteurs%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/52326976",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:40.167Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e11",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E11%20-%20Showdown%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 47762681,
+    "durationSeconds": 492.16,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E11%20-%20Showdown%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "acff18d571b843b775b3414dbb66763b",
+      "fileSize": "47762681",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E11%20-%20Showdown%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/47762681",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:41.283Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e12",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E12%20-%20Eleventh%20Hour%20(1942).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 46187102,
+    "durationSeconds": 475.68,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E12%20-%20Eleventh%20Hour%20(1942).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "9cbec3313952efa27a7acb83b7bdaf76",
+      "fileSize": "46187102",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E12%20-%20Eleventh%20Hour%20(1942).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/46187102",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:42.586Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1942) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e13",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E13%20-%20Destruction%20Inc.%20(1943).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 49152552,
+    "durationSeconds": 506.56,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E13%20-%20Destruction%20Inc.%20(1943).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "d8bdc99486c4c3d5e862e1fe1b12aab1",
+      "fileSize": "49152552",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E13%20-%20Destruction%20Inc.%20(1943).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/49152552",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:43.721Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1943) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e14",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E14%20-%20The%20Mummy%20Strikes%20(1943).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 45062184,
+    "durationSeconds": 459.4,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E14%20-%20The%20Mummy%20Strikes%20(1943).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "25e06680b8568aac14766bb59538cf4f",
+      "fileSize": "45062184",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E14%20-%20The%20Mummy%20Strikes%20(1943).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/45062184",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:44.859Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1943) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e15",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E15%20-%20Jungle%20Drums%20(1943).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 45978060,
+    "durationSeconds": 473.12,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E15%20-%20Jungle%20Drums%20(1943).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "10fbc63331956c24705fe699022cbe0d",
+      "fileSize": "45978060",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E15%20-%20Jungle%20Drums%20(1943).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/45978060",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:46.021Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1943) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e16",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E16%20-%20The%20Underground%20World%20(1943).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 46841880,
+    "durationSeconds": 481.28,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E16%20-%20The%20Underground%20World%20(1943).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "6cf8e4281a07e6447461296dc2e4427d",
+      "fileSize": "46841880",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E16%20-%20The%20Underground%20World%20(1943).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/46841880",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:47.137Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1943) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-superman-e17",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E17%20-%20Secret%20Agent%20(1943).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 44018512,
+    "durationSeconds": 453.76,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios",
+      "canonicalUrl": "https://archive.org/download/superman-the-complete-collection-fleischerfamous-studios/Superman%20E17%20-%20Secret%20Agent%20(1943).mp4",
+      "metadataLicense": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "97239b624dcc136634594fb49c64d007",
+      "fileSize": "44018512",
+      "httpStatus": 206,
+      "finalUrl": "https://dn600206.us.archive.org/0/items/superman-the-complete-collection-fleischerfamous-studios/Superman%20E17%20-%20Secret%20Agent%20(1943).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/44018512",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:48.261Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Superman (1943) via Internet Archive; item declares Public Domain Mark 1.0. Superman and related characters are trademarks of DC Comics."
+  },
+  {
+    "id": "src-popeye-sindbad-1936",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn800208.us.archive.org/0/items/popeye-the-sailor-meets-sindbad-the-sailor-1936/Popeye%20the%20Sailor%20Meets%20Sindbad%20the%20Sailor%20(1936).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 92350645,
+    "durationSeconds": 993.22,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/popeye-the-sailor-meets-sindbad-the-sailor-1936",
+      "canonicalUrl": "https://archive.org/download/popeye-the-sailor-meets-sindbad-the-sailor-1936/Popeye%20the%20Sailor%20Meets%20Sindbad%20the%20Sailor%20(1936).mp4",
+      "metadataLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "5fbebcf114d8195877a09662b1e04e63",
+      "fileSize": "92350645",
+      "httpStatus": 206,
+      "finalUrl": "https://dn800208.us.archive.org/0/items/popeye-the-sailor-meets-sindbad-the-sailor-1936/Popeye%20the%20Sailor%20Meets%20Sindbad%20the%20Sailor%20(1936).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/92350645",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:50.221Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Popeye the Sailor Meets Sindbad the Sailor (1936) via Internet Archive; item declares Public Domain Mark 1.0. Popeye is a trademark of King Features Syndicate."
+  },
+  {
+    "id": "src-popeye-aladdin-1939",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn801203.us.archive.org/0/items/aladdin-and-his-wonderful-lamp-1939/Aladdin%20and%20His%20Wonderful%20Lamp%20(1939).mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 119216335,
+    "durationSeconds": 1277.4,
+    "license": "Public domain mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/aladdin-and-his-wonderful-lamp-1939",
+      "canonicalUrl": "https://archive.org/download/aladdin-and-his-wonderful-lamp-1939/Aladdin%20and%20His%20Wonderful%20Lamp%20(1939).mp4",
+      "metadataLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "metadataRights": null,
+      "fileMd5": "41eb470c6959abdde25ff983f147e917",
+      "fileSize": "119216335",
+      "httpStatus": 206,
+      "finalUrl": "https://dn801203.us.archive.org/0/items/aladdin-and-his-wonderful-lamp-1939/Aladdin%20and%20His%20Wonderful%20Lamp%20(1939).mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/119216335",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:51.511Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Aladdin and His Wonderful Lamp (1939) via Internet Archive; item declares Public Domain Mark 1.0. Popeye is a trademark of King Features Syndicate."
+  },
+  {
+    "id": "src-minnie-the-moocher-1932",
+    "providerId": "internet-archive-public-domain",
+    "providerName": "Internet Archive",
+    "type": "native-video",
+    "url": "https://dn800302.us.archive.org/0/items/bb_minnie_the_moocher/bb_minnie_the_moocher_512kb.mp4",
+    "mimeType": "video/mp4",
+    "quality": "standard",
+    "bytes": 34262668,
+    "durationSeconds": 466.49,
+    "license": "Public domain",
+    "licenseUrl": "http://creativecommons.org/licenses/publicdomain/",
+    "rightsHolder": "Internet Archive item uploader / public domain",
+    "jurisdiction": "United States",
+    "allowedRegions": [
+      "US"
+    ],
+    "embedding": "native",
+    "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+    "status": "INTERNAL_PLAYBACK_ALLOWED",
+    "evidence": {
+      "itemUrl": "https://archive.org/details/bb_minnie_the_moocher",
+      "canonicalUrl": "https://archive.org/download/bb_minnie_the_moocher/bb_minnie_the_moocher_512kb.mp4",
+      "metadataLicense": "http://creativecommons.org/licenses/publicdomain/",
+      "metadataRights": null,
+      "fileMd5": "9ffec016fb86273a3e3153592af3b3e8",
+      "fileSize": "34262668",
+      "httpStatus": 206,
+      "finalUrl": "https://dn800302.us.archive.org/0/items/bb_minnie_the_moocher/bb_minnie_the_moocher_512kb.mp4",
+      "contentType": "video/mp4",
+      "acceptRanges": "",
+      "contentRange": "bytes 0-2047/34262668",
+      "bytesRead": 2048,
+      "checkedAt": "2026-12-08T22:47:52.746Z",
+      "transport": "direct-server",
+      "canonicalError": null,
+      "directError": null
+    },
+    "audioTracks": [
+      {
+        "id": "original",
+        "language": "en",
+        "label": "Original audio",
+        "default": true
+      }
+    ],
+    "subtitles": [],
+    "restrictions": [
+      "Public-domain evidence recorded for the United States; local copyright law may differ."
+    ],
+    "attribution": "Betty Boop: Minnie the Moocher (1932) via Internet Archive; item declares a public-domain licence. Betty Boop is a trademark of King Features Syndicate."
   }
 ]

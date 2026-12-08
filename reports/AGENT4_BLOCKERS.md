@@ -20,13 +20,14 @@ filtering still waits for the full payload. This is a data-pipeline fix
 **Unblocks when:** the import pipeline emits a small first-page index and the
 client loads further shards on demand.
 
-## B-003 — Google sign-in not wired
+## B-003 — Google sign-in removed
 
-The auth scaffold exists, but Watch renders the player directly. No Google
-client credential is configured. Do not claim protected playback works.
+Resolved on 2026-12-08. Google sign-in was permanently removed rather than
+configured. The auth scaffold, modal, service, context, and watch gate no longer
+exist. Browsing and playback are open without an account.
 
-**Unblocks when:** a Google OAuth client ID is configured, the Watch action is
-gated, and the flow is verified end to end.
+**Do not reintroduce** Google OAuth or any replacement login provider without
+explicit product approval. See `reports/GOOGLE_LOGIN_REMOVAL.md`.
 
 ## B-004 — No verified HD/2K/4K source
 

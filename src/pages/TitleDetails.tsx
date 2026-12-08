@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -24,7 +24,6 @@ import {
 import { useLanguage } from '../context/LanguageContext'
 import { useWatchlist } from '../context/WatchlistContext'
 import { useStreaming } from '../context/StreamingContext'
-import { useAuth } from '../context/AuthContext'
 import { useAsync } from '../hooks/useAsync'
 import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -36,7 +35,6 @@ import { SmartImage } from '../components/ui/SmartImage'
 import { TitleCard } from '../components/title/TitleCard'
 import { MovieGrid } from '../components/title/MovieGrid'
 import { RatingWidget } from '../components/title/RatingWidget'
-import { SignInModal } from '../components/auth/SignInModal'
 import styles from './TitleDetails.module.css'
 
 const REGION_LABELS: Record<string, { en: string; ar: string }> = {
@@ -56,9 +54,6 @@ export default function TitleDetails() {
   const { t, lang } = useLanguage()
   const { has, hasFavorite, toggle, toggleFavorite } = useWatchlist()
   const { resolve } = useStreaming()
-  const { user } = useAuth()
-  const [signInOpen, setSignInOpen] = useState(false)
-  const navigate = useNavigate()
   const { data: item, loading, error, retry } = useAsync(() => getTitle(id), [id])
   const { data: episodeData } = useAsync(
     () => (item && item.type !== 'movie' ? getEpisodes(item.id) : Promise.resolve(null)),
@@ -317,13 +312,6 @@ export default function TitleDetails() {
                       to={watchHref}
                       className={`btn btn--primary ${styles.watchNow}`}
                       data-testid={internalWatchable ? 'watch-now' : 'external-watch-now'}
-                      onClick={(event) => {
-                        // Browsing is open to everyone; only the act of
-                        // watching asks for an account.
-                        if (user) return
-                        event.preventDefault()
-                        setSignInOpen(true)
-                      }}
                     >
                       <Play size={15} fill="currentColor" aria-hidden="true" />
                       {internalWatchable ? t('player.watchNow') : t('player.externalWatch')}
@@ -769,18 +757,6 @@ export default function TitleDetails() {
           </div>
         </aside>
       </div>
-
-      <SignInModal
-        open={signInOpen}
-        onClose={() => setSignInOpen(false)}
-        actionLabel={t('player.watchNow')}
-        onSignedIn={() => {
-          setSignInOpen(false)
-          // Return the visitor to the exact title they asked for rather than
-          // dropping them on the homepage.
-          navigate(watchHref)
-        }}
-      />
     </div>
   )
 }

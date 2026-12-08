@@ -29,7 +29,7 @@ Verified absence of:
 
 | Credential | Where it would live | Status |
 | --- | --- | --- |
-| `VITE_GOOGLE_CLIENT_ID` | build env var | **not set** — sign-in reports "setup required" |
+| `VITE_GOOGLE_CLIENT_ID` | build env var | **removed** — no Google auth code reads it |
 | Google OAuth client *secret* | must never be in a static site | **does not exist** (GIS needs none) |
 | TMDB API key | data pipeline | **not present** — 2025/26 discovery blocked |
 | `OPENSUBTITLES_API_KEY` | subtitle pipeline | **not present** — gate defaults to reject |
@@ -37,30 +37,27 @@ Verified absence of:
 
 `.env*` files are gitignored. The build reads `import.meta.env.VITE_*` only.
 
-> A Google OAuth **client id** is intentionally public by design — it ships in
-> the browser bundle for any SPA. The **client secret** must never be added to
-> this repository, to a workflow file, or to any commit. It is not here.
+> Google OAuth was removed on 2026-12-08. No Google client id, client secret,
+> identity script, button, callback, or session key exists in the application.
 
 ---
 
 ## 3. Authentication
 
-Implemented in `src/services/auth/auth-service.ts`.
+**No authentication flow exists.** Google sign-in was removed permanently on
+2026-12-08, including the auth service, context, modal, and watch gate.
 
 | Control | Implementation |
 | --- | --- |
-| No client secret in bundle | Google Identity Services — browser-only flow, no secret exists |
-| Session storage | `localStorage`, key `cinemax.auth.session` |
-| Session keyed by | Google `sub` — **never by email address** |
-| Credential handling | JWT decoded for display only; GIS verifies the signature |
-| Storage failure | all reads/writes wrapped in `try/catch` → degrades to signed-out |
-| Cross-tab sync | `storage` event listener |
+| Account requirement | **none** — browsing and playback are open |
+| Auth provider | **none** — no Google, Supabase, or replacement provider |
+| Session storage | no auth session; local watchlist/history stays in `localStorage` |
 | Watch history exposure | per-device `localStorage`; never transmitted, never committed |
-| Force-login on browse | **none** — modal opens only on a watch action |
+| Force-login on browse or watch | **none** |
 
 **Not implemented (and why):** no server-side session store exists because
-CINEMAX is a static GitHub Pages site. Adding a backend would be a hosting
-change requiring approval.
+CINEMAX is a static GitHub Pages site. Adding a backend or auth provider would
+require explicit product approval.
 
 ---
 
@@ -74,9 +71,8 @@ origins. Notable directives:
 - `connect-src` limited to the project origin (data is same-origin JSON)
 - `object-src 'none'`, `base-uri 'self'`
 
-Google Identity Services (`accounts.google.com`) is loaded **only on demand**
-when a sign-in is attempted, and only if configured — so an unconfigured build
-makes no third-party request at all.
+No Google Identity Services script or `accounts.google.com` connection is
+allowed or requested.
 
 ---
 
@@ -192,10 +188,9 @@ only a same-origin path, and it is cleared immediately on restore.
 
 ## 12. Recommendations
 
-1. **Set `VITE_GOOGLE_CLIENT_ID`** as a repository *variable* (not secret) —
-   never commit it.
-2. **Never add a Google client secret** to this repository.
-3. Keep the subtitle licence gate closed until a written decision exists.
-4. Verify portrait licences individually before applying any image.
-5. Re-run `npm run test:policy` after every data change; it is the guard that
+1. **Keep Google sign-in removed.** Do not add an OAuth client id, secret,
+   identity script, or replacement login provider without product approval.
+2. Keep the subtitle licence gate closed until a written decision exists.
+3. Verify portrait licences individually before applying any image.
+4. Re-run `npm run test:policy` after every data change; it is the guard that
    catches a policy/catalogue mismatch.

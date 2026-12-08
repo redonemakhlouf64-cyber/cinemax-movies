@@ -141,8 +141,8 @@ completion before integration.
    raw, measured 100.4 s to first card live). The verified/public-domain path is
    fixed with `browse/watchable.json`; the remaining catalogue-wide filter still
    needs sharding or a compact index.
-3. Google sign-in is scaffolded but not wired to the Watch action; no credential
-   is configured.
+3. Google sign-in was removed on 2026-12-08; no auth provider or credential is
+   used, and browsing/playback are open. See `GOOGLE_LOGIN_REMOVAL.md`.
 4. No HD/2K/4K authorized source is verified.
 5. Cloudflare is optional and is not a dependency. `wrangler` cannot run on this
    Android/arm64 host; `cf` CLI is present but unnecessary for GitHub Pages.

@@ -138,6 +138,7 @@ const consoleErrors = []
 const pageErrors = []
 const failedRequests = []
 const requestedUrls = []
+const googleAuthRequests = []
 let browser
 
 try {
@@ -155,6 +156,9 @@ try {
   page.on('response', (response) => {
     requestedUrls.push(response.url())
     if (response.status() >= 400) failedRequests.push(`${response.status()} ${response.url()}`)
+  })
+  page.on('request', (request) => {
+    if (/accounts\.google\.com|gsi\/client/i.test(request.url())) googleAuthRequests.push(request.url())
   })
 
   // Homepage
@@ -174,6 +178,13 @@ try {
   for (const label of ['Movies', 'Television', 'Anime', 'People', 'Top rated']) {
     check(`Nav item: ${label}`, (await page.getByRole('navigation', { name: 'Primary' }).getByText(label, { exact: true }).count()) > 0)
   }
+  const googleAuthUi = await page.locator('#google-signin-button, script[src*="accounts.google.com"], iframe[src*="accounts.google.com"]').count()
+  const homepageText = await page.locator('body').innerText()
+  check(
+    'No Google sign-in UI on homepage',
+    googleAuthUi === 0 && !/sign in with google|continue with google|google sign-in/i.test(homepageText),
+    `${googleAuthUi} Google auth element(s)`,
+  )
   // The account button itself is geometrically stable (verified: 1 unique rect
   // across 90 animation frames) — what times out is measuring it while the main
   // thread is still busy laying out 38 sections.
@@ -182,9 +193,15 @@ try {
   // a fixed 250ms settle to paint it, so wait for the text itself. The
   // assertion is unchanged: if it never appears the check records the failure
   // rather than the wait throwing and aborting the run.
-  const accountBoundary = page.getByText(/Accounts are not configured for this static release/i)
+  const accountBoundary = page.getByText(/No account is required/i)
   await accountBoundary.first().waitFor({ timeout: 30000 }).catch(() => {})
   check('Account menu states the local-only boundary', (await accountBoundary.count()) > 0)
+  const accountMenuText = await page.getByRole('menu').first().innerText().catch(() => '')
+  check(
+    'Account menu is local-only and not Google auth',
+    /No account is required/i.test(accountMenuText) && !/google/i.test(accountMenuText),
+    accountMenuText.replace(/\s+/g, ' ').slice(0, 100),
+  )
   await page.keyboard.press('Escape')
   const posterCount = await page.locator('a[href*="/title/"] img').count()
   check('Homepage renders poster links', posterCount >= 12, `${posterCount} poster images`)
@@ -286,6 +303,15 @@ try {
   await page.getByTestId('watch-now').waitFor({ timeout: 30000 })
   await settle(page, 700)
   await capture(page, { path: path.join(screenshots, 'title-playable-desktop.png') })
+  await clickElement(page, page.getByTestId('watch-now'), 60000)
+  await page.waitForURL((url) => url.pathname.endsWith('/watch/m-45745'), { timeout: 60000 }).catch(() => {})
+  await page.getByTestId('internal-player').waitFor({ timeout: 60000 }).catch(() => {})
+  const signInDialogs = await page.getByRole('dialog').count()
+  check(
+    'Watch action opens without a sign-in dialog',
+    page.url().includes('/watch/m-45745') && signInDialogs === 0,
+    `${page.url()} · ${signInDialogs} dialog(s)`,
+  )
 
   // Episode metadata and season selector on a real series.
   await page.goto(`${origin}${base}title/t-86`, { waitUntil: 'domcontentloaded' })
@@ -532,6 +558,7 @@ try {
   await mobileContext.close()
 
   check('No page exceptions', pageErrors.length === 0, pageErrors.slice(0, 3).join(' | '))
+  check('No Google identity network requests', googleAuthRequests.length === 0, googleAuthRequests.slice(0, 3).join(' | ') || 'none')
   // Resource-load failures are already governed by the failed-request check
   // below (which allows known third-party poster hosts). Console messages for
   // them carry no URL, so transient network drops from those hosts — which are

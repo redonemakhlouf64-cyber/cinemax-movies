@@ -1,6 +1,6 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-08T11:43:15.901Z
+Generated: 2026-12-08T12:35:33.841Z
 
 Target: `http://127.0.0.1:4175/` (base path `/`)
 
@@ -10,10 +10,10 @@ Result: **53/53 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
-| PASS | Homepage hero renders within budget | 7781ms after DOMContentLoaded |
+| PASS | Homepage hero renders within budget | 36918ms after DOMContentLoaded |
 | PASS | Homepage HTTP 200 | 200 |
 | PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
-| PASS | Hero heading is present | Talk to Me |
+| PASS | Hero heading is present | Fast X |
 | PASS | Homepage has 24+ content sections | 38 h2 headings |
 | PASS | Home navigation is visible | — |
 | PASS | Nav item: Movies | — |
@@ -27,8 +27,8 @@ Result: **53/53 checks passed**.
 | PASS | Homepage marks verified watchable titles | 41 visible watchable badges |
 | PASS | Watch route renders the internal player | m-45745 |
 | PASS | Player uses a verified HTTPS media host | https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 |
-| PASS | Verified source actually plays | playing at 0.54s |
-| PASS | Keyboard seek advances the internal player | 0.6s → 5.6s |
+| PASS | Verified source actually plays | playing at 1.08s |
+| PASS | Keyboard seek advances the internal player | 1.8s → 6.8s |
 | PASS | Subtitle menu exposes verified languages | 16 choices |
 | PASS | Arabic subtitle renders with RTL direction | هذا النصل يملك ماضى مظلم |
 | PASS | Series shows real episode rows | 20 episodes in the selected season |
@@ -44,7 +44,7 @@ Result: **53/53 checks passed**.
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-08T11:41:57.173Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-08T12:33:35.511Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -66,9 +66,9 @@ Result: **53/53 checks passed**.
 
 ## Performance snapshot
 
-- DOMContentLoaded: 1014 ms
-- Load event: 1014 ms
-- Requests observed: 26
+- DOMContentLoaded: 904 ms
+- Load event: 905 ms
+- Requests observed: 47
 - Transfer (resource timing): 6 kB
 
 Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.

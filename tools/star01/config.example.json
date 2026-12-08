@@ -1,0 +1,12 @@
+{
+  "registry": "public/data/streaming/sources.json",
+  "max_concurrency": 2,
+  "per_host_interval_seconds": 1.0,
+  "timeout_seconds": 20,
+  "probe_bytes": 2048,
+  "retries": 2,
+  "park_after_429": 2,
+  "activation": {
+    "playback_pilot_passed": false
+  }
+}

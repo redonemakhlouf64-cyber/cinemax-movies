@@ -7,7 +7,6 @@ import { SearchProvider } from './context/SearchContext'
 import { WatchlistProvider } from './context/WatchlistContext'
 import { StreamingProvider } from './context/StreamingContext'
 import { PlaybackProvider } from './context/PlaybackContext'
-import { AuthProvider } from './context/AuthContext'
 import styles from './App.module.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -33,7 +32,6 @@ export default function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-        <AuthProvider>
         <SearchProvider>
           <WatchlistProvider>
             <StreamingProvider>
@@ -63,7 +61,6 @@ export default function App() {
             </StreamingProvider>
           </WatchlistProvider>
         </SearchProvider>
-        </AuthProvider>
       </LanguageProvider>
     </ErrorBoundary>
   )

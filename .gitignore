@@ -14,3 +14,7 @@ public/data/providers/nexstream.json
 .DS_Store
 .vite
 *.tsbuildinfo
+
+# STAR 01 local state
+tools/star01/data/
+tools/star01/config.json

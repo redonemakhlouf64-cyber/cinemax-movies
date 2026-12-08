@@ -42,6 +42,7 @@ The redesign keeps CINEMAX's editorial, evidence-led character and replaces the 
 - Hid the center play control while the verified source is still loading, preventing it from overlapping the loading status.
 - Removed the browser default `<dd>` indent from player source metadata.
 - Kept the Arabic hero copy, metadata, overview, and actions aligned to the right.
+- Preloaded the next hero backdrop and switched slides only after it finished loading, preventing a dark hero or a previous film’s still from appearing under a new title.
 
 ## Before / after screenshots
 

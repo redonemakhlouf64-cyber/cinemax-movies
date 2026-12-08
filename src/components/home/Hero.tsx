@@ -21,6 +21,11 @@ export function Hero({ items }: HeroProps) {
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
   const timer = useRef<number | null>(null)
+  const preloaded = useRef<HTMLImageElement[]>([])
+  const loadedImages = useRef(new Set<string>())
+  const loadingImages = useRef(new Set<string>())
+  const pending = useRef<number | null>(null)
+  const [imageCacheTick, setImageCacheTick] = useState(0)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -30,12 +35,65 @@ export function Hero({ items }: HeroProps) {
     return () => mq.removeEventListener('change', handler)
   }, [])
 
+  const preload = useCallback(
+    (index: number) => {
+      const item = items[index]
+      const src = item?.backdrop ?? item?.poster
+      if (!src || loadedImages.current.has(src) || loadingImages.current.has(src)) return
+      loadingImages.current.add(src)
+      const image = new Image()
+      image.decoding = 'async'
+      image.onload = () => {
+        loadingImages.current.delete(src)
+        loadedImages.current.add(src)
+        setImageCacheTick((tick) => tick + 1)
+      }
+      image.onerror = () => {
+        loadingImages.current.delete(src)
+        loadedImages.current.add(src)
+        setImageCacheTick((tick) => tick + 1)
+      }
+      image.src = src
+      preloaded.current.push(image)
+      if (preloaded.current.length > 8) preloaded.current.shift()
+    },
+    [items],
+  )
+
   const go = useCallback(
     (next: number) => {
-      setActive(((next % items.length) + items.length) % items.length)
+      const target = ((next % items.length) + items.length) % items.length
+      const item = items[target]
+      const src = item?.backdrop ?? item?.poster
+      if (src && !loadedImages.current.has(src)) {
+        pending.current = target
+        preload(target)
+        return
+      }
+      pending.current = null
+      setActive(target)
     },
-    [items.length],
+    [items, preload],
   )
+
+  useEffect(() => {
+    // Give the visible hero priority on first paint. Later slides have the full
+    // rotation window to preload; a manual slide click preloads immediately.
+    const delay = active === 0 ? 2500 : 250
+    const timer = window.setTimeout(() => preload((active + 1) % items.length), delay)
+    return () => window.clearTimeout(timer)
+  }, [active, items.length, preload])
+
+  useEffect(() => {
+    if (pending.current === null) return
+    const target = pending.current
+    const item = items[target]
+    const src = item?.backdrop ?? item?.poster
+    if (src && loadedImages.current.has(src)) {
+      pending.current = null
+      setActive(target)
+    }
+  }, [imageCacheTick, items])
 
   useEffect(() => {
     if (paused || reduced || items.length < 2) return
@@ -52,13 +110,14 @@ export function Hero({ items }: HeroProps) {
 
   return (
     <section className={styles.hero} aria-label={t('hero.eyebrow')}>
-      <div className={styles.media} key={item.id}>
+      <div className={styles.media}>
         <SmartImage
           src={item.backdrop ?? item.poster}
           alt=""
           loading="eager"
           sizes="100vw"
           className={styles.image}
+          retainPrevious
         />
       </div>
       <div className={styles.veil} aria-hidden="true" />

@@ -1,6 +1,6 @@
 # License audit
 
-Generated: 2026-12-04T16:39:30.629Z
+Generated: 2026-12-08T22:47:52.868Z
 
 | Title | Item | License | Jurisdiction | Internal playback | Evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -30,6 +30,26 @@ Generated: 2026-12-04T16:39:30.629Z
 | m-31655 | TheTerror1963 | CC0 1.0 | CC0 worldwide | allowed | https://archive.org/details/TheTerror1963 |
 | m-22733 | BeatTheDevil1953 | Public domain mark 1.0 | United States | allowed | https://archive.org/details/BeatTheDevil1953 |
 | m-961 | TheGeneral1926 | Public domain mark 1.0 | United States | allowed | https://archive.org/details/TheGeneral1926 |
+| m-95414 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-71129 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-145931 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-145961 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-145963 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-99678 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-145967 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-145969 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-145977 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-71128 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146053 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146058 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146059 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146061 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146062 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146072 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-146074 | superman-the-complete-collection-fleischerfamous-studios | Public domain mark 1.0 | United States | allowed | https://archive.org/details/superman-the-complete-collection-fleischerfamous-studios |
+| m-67713 | popeye-the-sailor-meets-sindbad-the-sailor-1936 | Public domain mark 1.0 | United States | allowed | https://archive.org/details/popeye-the-sailor-meets-sindbad-the-sailor-1936 |
+| m-145756 | aladdin-and-his-wonderful-lamp-1939 | Public domain mark 1.0 | United States | allowed | https://archive.org/details/aladdin-and-his-wonderful-lamp-1939 |
+| m-85051 | bb_minnie_the_moocher | Public domain | United States | allowed | https://archive.org/details/bb_minnie_the_moocher |
 
 ## Limitations
 

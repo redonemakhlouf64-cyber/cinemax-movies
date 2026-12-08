@@ -39,6 +39,9 @@ jobs:
       - name: Provider unit tests
         run: npm run test:providers:unit
 
+      - name: Media pilot tests
+        run: npm run test:media
+
       # Data gates run before anything is published. A push that carries a
       # broken catalogue, duplicate ids, or a REVIEW/REJECTED record must not
       # reach Pages even if the author forgot to run these locally.

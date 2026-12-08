@@ -1,8 +1,8 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-08T13:04:59.850Z
+Generated: 2026-12-08T23:06:43.308Z
 
-Target: `http://127.0.0.1:4175/` (base path `/`)
+Target: `http://127.0.0.1:4193/` (base path `/`)
 
 Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
 
@@ -10,7 +10,7 @@ Result: **57/57 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
-| PASS | Homepage hero renders within budget | 24166ms after DOMContentLoaded |
+| PASS | Homepage hero renders within budget | 4218ms after DOMContentLoaded |
 | PASS | Homepage HTTP 200 | 200 |
 | PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
 | PASS | Hero heading is present | Talk to Me |
@@ -29,11 +29,11 @@ Result: **57/57 checks passed**.
 | PASS | Homepage marks verified watchable titles | 41 visible watchable badges |
 | PASS | Watch route renders the internal player | m-45745 |
 | PASS | Player uses a verified HTTPS media host | https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 |
-| PASS | Verified source actually plays | playing at 0.52s |
-| PASS | Keyboard seek advances the internal player | 0.6s → 5.6s |
+| PASS | Verified source actually plays | playing at 0.23s |
+| PASS | Keyboard seek advances the internal player | 0.3s → 5.3s |
 | PASS | Subtitle menu exposes verified languages | 16 choices |
 | PASS | Arabic subtitle renders with RTL direction | هذا النصل يملك ماضى مظلم |
-| PASS | Watch action opens without a sign-in dialog | http://127.0.0.1:4175/watch/m-45745 · 0 dialog(s) |
+| PASS | Watch action opens without a sign-in dialog | http://127.0.0.1:4193/watch/m-45745 · 0 dialog(s) |
 | PASS | Series shows real episode rows | 20 episodes in the selected season |
 | PASS | Series exposes a season selector | 1 season tab(s) |
 | PASS | Series without an internal source never claims internal playback | internal=0 external=0 unavailable=1 |
@@ -47,7 +47,7 @@ Result: **57/57 checks passed**.
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-08T13:03:46.514Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-08T23:06:04.491Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -70,9 +70,9 @@ Result: **57/57 checks passed**.
 
 ## Performance snapshot
 
-- DOMContentLoaded: 805 ms
-- Load event: 818 ms
-- Requests observed: 41
+- DOMContentLoaded: 210 ms
+- Load event: 211 ms
+- Requests observed: 36
 - Transfer (resource timing): 6 kB
 
 Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.

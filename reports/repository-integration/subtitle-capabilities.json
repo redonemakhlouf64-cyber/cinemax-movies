@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-08",
+  "implementation": {
+    "inputs": [
+      "srt",
+      "ass",
+      "ssa",
+      "vtt"
+    ],
+    "output": "webvtt",
+    "rtlDetection": true,
+    "offsetClampMs": 30000,
+    "strictUtf8": true,
+    "cueEscaping": true
+  },
+  "testedCases": [
+    "srt html/amp escaping",
+    "srt inverted cue rejection",
+    "ass format-column parsing",
+    "ass override-tag stripping",
+    "\\N line break",
+    "arabic/hebrew rtl",
+    "offset clamp",
+    "negative offset floor",
+    "unknown format diagnostic",
+    "ms formatting"
+  ],
+  "registeredTracks": {
+    "count": 15,
+    "source": "public/data/streaming/sources.json",
+    "note": "Sintel only"
+  },
+  "notImplemented": [
+    "ASS positioning/timing tags",
+    "karaoke",
+    "font embedding",
+    "machine translation"
+  ],
+  "attribution": "required per track; SubtitleTrack.attribution already exists in src/services/streaming/types.ts"
+}

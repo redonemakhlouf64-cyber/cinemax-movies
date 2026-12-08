@@ -38,8 +38,8 @@ Updated: 2026-12-05
 
 10. Shard or compact general `/browse` so first page and facets do not require
     the 30 MB `browse/all.json`. The verified/public-domain path is fixed.
-11. Wire the Google sign-in gate to Watch/Play Episode/Continue Watching, or
-    explicitly defer it and keep the current honest boundary.
+11. Keep Google sign-in removed. Do not add an auth gate to Watch/Play Episode/
+    Continue Watching unless the product explicitly reverses this decision.
 12. Add a CI workflow for PRs that runs typecheck, lint, unit tests, data
     validation, policy proofs and build. Browser tests can remain a local or
     manual gate until CI Chromium setup is stable.

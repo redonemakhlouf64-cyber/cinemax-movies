@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-08T13:12:47.391Z",
+ "formats": {
+  "webvtt": {
+   "supported": true,
+   "note": "native <track>"
+  },
+  "srt": {
+   "supported": "import-time conversion",
+   "note": "converted to WebVTT via src/integrations/subtitles"
+  },
+  "ass_ssa": {
+   "supported": false,
+   "note": "detected and rejected in-browser; requires worker conversion"
+  }
+ },
+ "rtl": {
+  "supported": true,
+  "detection": "detectTextDirection (Arabic/Hebrew ranges)"
+ },
+ "validation": "validateWebVtt checks header, NUL bytes, timing, ordering",
+ "existingCatalogueLanguages": [
+  "ar",
+  "chs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "jp",
+  "ko",
+  "nl",
+  "pl",
+  "pt",
+  "ru",
+  "tr",
+  "zh"
+ ],
+ "catalogueTitlesWithSubtitles": 1
+}

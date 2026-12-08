@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-08T13:17:16.107Z",
+  "environment": {
+    "platform": "android",
+    "arch": "arm64",
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "sample": {
+    "width": 640,
+    "height": 360,
+    "codec": "mpeg4",
+    "audioCodec": "aac",
+    "durationSeconds": 3,
+    "inputBytes": 213246
+  },
+  "measurements": {
+    "generationMs": 3105,
+    "probeMs": 461,
+    "transcodeMs": 720,
+    "outputBytes": 160900,
+    "outputWidth": 320,
+    "outputHeight": 180
+  },
+  "interpretation": {
+    "nativeResolution": "SD",
+    "enhancedResolution": null,
+    "note": "Transcoding changes resolution; it is not evidence of AI enhancement or a native 1080p source."
+  },
+  "pass": true
+}

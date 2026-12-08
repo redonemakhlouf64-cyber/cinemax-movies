@@ -1,0 +1,234 @@
+{
+  "generatedAt": "2026-12-08T13:17:26.783Z",
+  "policy": {
+    "verifiedHumanTracksOnly": true,
+    "machineGeneratedTextRequiresReview": true,
+    "htmlInCues": "stripped",
+    "encodings": [
+      "UTF-8"
+    ],
+    "formatsSupportedInWebPlayer": [
+      "WebVTT"
+    ],
+    "formatsConvertibleAtBuildTime": [
+      "SRT -> WebVTT"
+    ],
+    "formatsNotRenderedInBrowser": [
+      "ASS/SSA"
+    ]
+  },
+  "verifiedTracks": [
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "ar",
+      "label": "العربية",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": true,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "en",
+      "label": "English",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "fr",
+      "label": "Français",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "es",
+      "label": "Español",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "de",
+      "label": "Deutsch",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "it",
+      "label": "Italiano",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "pt",
+      "label": "Português",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "tr",
+      "label": "Türkçe",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "zh-Hant",
+      "label": "中文（繁體）",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "zh-Hans",
+      "label": "中文（简体）",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "ja",
+      "label": "日本語",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "ko",
+      "label": "한국어",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "ru",
+      "label": "Русский",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "nl",
+      "label": "Nederlands",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    },
+    {
+      "titleId": "m-45745",
+      "sourceId": "src-Sintel",
+      "language": "pl",
+      "label": "Polski",
+      "format": "vtt",
+      "verified": true,
+      "cueCount": 26,
+      "rtl": false,
+      "attribution": "Sintel © Blender Foundation | durian.blender.org"
+    }
+  ],
+  "summary": {
+    "tracks": 15,
+    "languages": [
+      "ar",
+      "en",
+      "fr",
+      "es",
+      "de",
+      "it",
+      "pt",
+      "tr",
+      "zh-Hant",
+      "zh-Hans",
+      "ja",
+      "ko",
+      "ru",
+      "nl",
+      "pl"
+    ],
+    "rtlLanguages": [
+      "ar"
+    ],
+    "totalCues": 390
+  },
+  "implementation": {
+    "parser": "src/integrations/subtitles/webvtt.ts",
+    "capabilities": [
+      "strict timestamp validation",
+      "cue markup stripping",
+      "HTML entity decoding",
+      "RTL/mixed direction detection",
+      "SRT to WebVTT conversion",
+      "timeline offset"
+    ],
+    "notImplemented": [
+      "ASS/SSA browser rendering",
+      "automatic speech recognition",
+      "machine translation",
+      "subtitle burn-in"
+    ]
+  },
+  "tests": {
+    "command": "node --experimental-strip-types --test scripts/test/integrations.test.mjs",
+    "passed": 11,
+    "failed": 0,
+    "checkedAt": "2026-12-08T13:16:00.000Z"
+  }
+}

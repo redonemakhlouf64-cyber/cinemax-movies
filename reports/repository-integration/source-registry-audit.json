@@ -1,0 +1,812 @@
+{
+  "generatedAt": "2026-12-08T13:13:52.820Z",
+  "summary": {
+    "WORKING": 2,
+    "BROKEN": 0,
+    "EXPIRED": 0,
+    "WRONG_CONTENT": 0,
+    "EMBED_ONLY": 0,
+    "UNVERIFIED": 24,
+    "NO_SOURCE": 0
+  },
+  "validation": [
+    {
+      "sourceId": "src-Sintel",
+      "publishable": true,
+      "issues": []
+    },
+    {
+      "sourceId": "src-his_girl_friday",
+      "publishable": true,
+      "issues": []
+    },
+    {
+      "sourceId": "src-house_on_haunted_hill_ipod",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-suddenly",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-TheStranger_0",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-ThePhantomoftheOpera",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-gullivers_travels1939",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-lost_world",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-ScarletStreet",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-meet_john_doe",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-little_princess",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-CarnivalofSouls",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-BattleshipPotemkin",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-penny_serenade",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-Detour",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-Hitchcock_Secret_Agent",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-Haxan_tinted_and_subtitled",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-AfricaScreams",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-Night.Of.The.Living.Dead_1080p",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-Horror_Hotel",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-Kilimanjaro",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-TheLittleShopOfHorrors1960",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-TheTerror1963",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-BeatTheDevil1953",
+      "publishable": false,
+      "issues": []
+    },
+    {
+      "sourceId": "src-TheGeneral1926",
+      "publishable": false,
+      "issues": []
+    }
+  ],
+  "records": [
+    {
+      "stableMediaId": "m-45745",
+      "providerId": "blender-open-movies",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-45745",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [
+        "ar",
+        "en",
+        "fr",
+        "es",
+        "de",
+        "it",
+        "pt",
+        "tr",
+        "zh-Hant",
+        "zh-Hans",
+        "ja",
+        "ko",
+        "ru",
+        "nl",
+        "pl"
+      ],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:17.312Z",
+      "lastSuccessfulPlaybackAt": "2026-12-08T13:10:30.938Z",
+      "health": "WORKING",
+      "failureReason": null,
+      "evidenceRef": "reports/repository-integration/playback-verification.json",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.766Z"
+    },
+    {
+      "stableMediaId": "m-3085",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-3085",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:19.980Z",
+      "lastSuccessfulPlaybackAt": "2026-12-08T13:12:05.369Z",
+      "health": "WORKING",
+      "failureReason": null,
+      "evidenceRef": "reports/repository-integration/playback-verification.json",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.789Z"
+    },
+    {
+      "stableMediaId": "m-15856",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-15856",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:22.636Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:22.636Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.806Z"
+    },
+    {
+      "stableMediaId": "m-18398",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/suddenly/suddenly.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-18398",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:25.694Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:25.694Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.806Z"
+    },
+    {
+      "stableMediaId": "m-20246",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/TheStranger_0/The_Stranger.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-20246",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:28.287Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:28.287Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.806Z"
+    },
+    {
+      "stableMediaId": "m-964",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-964",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:30.476Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:30.476Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.806Z"
+    },
+    {
+      "stableMediaId": "m-42518",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-42518",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:32.711Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:32.711Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.807Z"
+    },
+    {
+      "stableMediaId": "m-2981",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/lost_world/lost_world.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-2981",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:35.342Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:35.342Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.809Z"
+    },
+    {
+      "stableMediaId": "m-234",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-234",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:38.035Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:38.035Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.810Z"
+    },
+    {
+      "stableMediaId": "m-17058",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-17058",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:40.458Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:40.458Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.811Z"
+    },
+    {
+      "stableMediaId": "m-32574",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/meet_john_doe/meet_john_doe.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-32574",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:43.217Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:43.217Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.811Z"
+    },
+    {
+      "stableMediaId": "m-26531",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/little_princess/little_princess.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-26531",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:45.920Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:45.920Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-16093",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-16093",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:50.335Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:50.335Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-643",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-643",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:54.144Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:54.144Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-43795",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/penny_serenade/penny_serenade.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-43795",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:38:56.875Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:38:56.875Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-20367",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Detour/Detour.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-20367",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:00.358Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:00.358Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-2761",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Hitchcock_Secret_Agent/Secret_Agent.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-2761",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:04.229Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:04.229Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-57283",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Haxan_tinted_and_subtitled/Haxan_512kb.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-57283",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:06.911Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:06.911Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-20278",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-20278",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:09.666Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:09.666Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.812Z"
+    },
+    {
+      "stableMediaId": "m-10331",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-10331",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:12.543Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:12.543Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    },
+    {
+      "stableMediaId": "m-39890",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Horror_Hotel/Horror_Hotel.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-39890",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:14.886Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:14.886Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    },
+    {
+      "stableMediaId": "m-4460",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/Kilimanjaro/The_Snows_of_Kilimanjaro.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-4460",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:17.972Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:17.972Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    },
+    {
+      "stableMediaId": "m-24452",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-24452",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:21.147Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:21.147Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    },
+    {
+      "stableMediaId": "m-31655",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/TheTerror1963/TheTerror_512kb.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-31655",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:24.869Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:24.869Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    },
+    {
+      "stableMediaId": "m-22733",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-22733",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "standard",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:27.595Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:27.595Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    },
+    {
+      "stableMediaId": "m-961",
+      "providerId": "internet-archive-public-domain",
+      "sourceType": "native-video",
+      "canonicalSourceUrl": "https://archive.org/download/TheGeneral1926/The_General_1926_720p.mp4",
+      "officialEmbedUrl": null,
+      "contentIdentity": {
+        "title": "m-961",
+        "year": null,
+        "type": "movie"
+      },
+      "mediaIdentity": {},
+      "language": null,
+      "subtitleCapabilities": [],
+      "declaredQuality": "high",
+      "measuredQuality": null,
+      "authorization": "INTERNAL_PLAYBACK_ALLOWED",
+      "lastVerifiedAt": "2026-12-04T16:39:30.508Z",
+      "lastSuccessfulPlaybackAt": null,
+      "health": "UNVERIFIED",
+      "failureReason": "HTTP/ranged-response evidence exists but no decoded-frame, clock-advance and audio evidence is recorded for this source",
+      "evidenceRef": "catalogue checkedAt 2026-12-04T16:39:30.508Z",
+      "adapterVersion": "cinemax-registry/1",
+      "updatedAt": "2026-12-08T13:13:52.813Z"
+    }
+  ]
+}

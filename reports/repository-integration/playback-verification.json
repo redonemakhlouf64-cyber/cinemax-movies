@@ -1,0 +1,76 @@
+[
+  {
+    "titleId": "m-45745",
+    "sourceId": "src-Sintel",
+    "url": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/watch/m-45745",
+    "checkedAt": "2026-12-08T13:10:30.938Z",
+    "before": {
+      "readyState": 0,
+      "paused": true,
+      "currentTime": 0,
+      "duration": null,
+      "videoWidth": 0,
+      "videoHeight": 0,
+      "src": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"
+    },
+    "after": {
+      "readyState": 4,
+      "paused": false,
+      "currentTime": 7.580236,
+      "duration": 888.064,
+      "videoWidth": 564,
+      "videoHeight": 240,
+      "networkState": 2,
+      "error": null,
+      "totalVideoFrames": 185,
+      "droppedVideoFrames": 15,
+      "webkitAudioDecodedByteCount": 166328,
+      "audioTracks": null
+    },
+    "decodedFrames": true,
+    "clockAdvanced": true,
+    "audioVerified": true,
+    "pass": true,
+    "verificationMethod": "Playwright-driven Chromium, live GitHub Pages, actual <video> element",
+    "browser": "Chromium via playwright-core",
+    "viewport": "1280x800",
+    "audioEvidence": "Chrome webkitAudioDecodedByteCount > 0"
+  },
+  {
+    "titleId": "m-3085",
+    "sourceId": "src-his_girl_friday",
+    "url": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/watch/m-3085",
+    "checkedAt": "2026-12-08T13:12:05.369Z",
+    "before": {
+      "readyState": 0,
+      "paused": true,
+      "currentTime": 0,
+      "duration": null,
+      "videoWidth": 0,
+      "videoHeight": 0,
+      "src": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4"
+    },
+    "after": {
+      "readyState": 4,
+      "paused": false,
+      "currentTime": 6.953524,
+      "duration": 5504.565733,
+      "videoWidth": 640,
+      "videoHeight": 480,
+      "networkState": 2,
+      "error": null,
+      "totalVideoFrames": 210,
+      "droppedVideoFrames": 154,
+      "webkitAudioDecodedByteCount": 107378,
+      "audioTracks": null
+    },
+    "decodedFrames": true,
+    "clockAdvanced": true,
+    "audioVerified": true,
+    "pass": true,
+    "verificationMethod": "Playwright-driven Chromium, live GitHub Pages, actual <video> element",
+    "browser": "Chromium via playwright-core",
+    "viewport": "1280x800",
+    "audioEvidence": "Chrome webkitAudioDecodedByteCount > 0"
+  }
+]

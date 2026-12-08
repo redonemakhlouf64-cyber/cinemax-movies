@@ -1,0 +1,1574 @@
+{
+  "generatedAt": "2026-12-08T13:30:00.000Z",
+  "counts": {
+    "total": 61,
+    "integrate": 1,
+    "adapt": 6,
+    "referenceOnly": 49,
+    "reject": 5
+  },
+  "repositories": [
+    {
+      "repository": "jikan-me/jikan",
+      "url": "https://github.com/jikan-me/jikan",
+      "category": "metadata",
+      "language": "PHP",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v5.0.0",
+      "latestUpdate": "2026-11-20T13:36:00Z",
+      "maintenance": "ACTIVE",
+      "stars": 1097,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "MyAnimeList API client concepts; use documented API server-side only"
+    },
+    {
+      "repository": "jikan-me/jikan-rest",
+      "url": "https://github.com/jikan-me/jikan-rest",
+      "category": "metadata",
+      "language": "PHP",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v4.2.4",
+      "latestUpdate": "2026-06-14T17:11:56Z",
+      "maintenance": "ACTIVE",
+      "stars": 571,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "REST API reference; no direct browser dependency"
+    },
+    {
+      "repository": "hummingbird-me/kitsu-tools",
+      "url": "https://github.com/hummingbird-me/kitsu-tools",
+      "category": "metadata",
+      "language": "HTML",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": null,
+      "latestUpdate": "2023-12-16T09:00:30Z",
+      "maintenance": "STALE",
+      "stars": 2127,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Kitsu metadata/identity reference; stale tooling"
+    },
+    {
+      "repository": "FuzzyGrim/Yamtrack",
+      "url": "https://github.com/FuzzyGrim/Yamtrack",
+      "category": "metadata",
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "latestRelease": "v0.26.3",
+      "latestUpdate": "2026-11-24T21:33:11Z",
+      "maintenance": "ACTIVE",
+      "stars": 3908,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Media tracking/progress reference; AGPL-3.0"
+    },
+    {
+      "repository": "AniList/ApiV2-GraphQL-Docs",
+      "url": "https://github.com/AniList/docs",
+      "category": "metadata",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "licenseName": "No recognised license",
+      "latestRelease": "2.8",
+      "latestUpdate": "2026-08-18T00:20:51Z",
+      "maintenance": "ACTIVE",
+      "stars": 1352,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Relevant reference; no direct reuse."
+    },
+    {
+      "repository": "wikidata/Wikidata-Toolkit",
+      "url": "https://github.com/Wikidata-Toolkit/Wikidata-Toolkit",
+      "category": "metadata",
+      "language": "Java",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v0.18.0",
+      "latestUpdate": "2026-10-24T18:08:40Z",
+      "maintenance": "ACTIVE",
+      "stars": 416,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Relevant reference; no direct reuse."
+    },
+    {
+      "repository": "OpenLibrary/openlibrary",
+      "url": "https://github.com/openlibrary/openlibrary",
+      "category": "metadata",
+      "language": "Python",
+      "license": "NOASSERTION",
+      "licenseName": "Other",
+      "latestRelease": null,
+      "latestUpdate": "2016-11-05T18:23:27Z",
+      "maintenance": "STALE",
+      "stars": 40,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Relevant reference; no direct reuse."
+    },
+    {
+      "repository": "OpenRefine/OpenRefine",
+      "url": "https://github.com/OpenRefine/OpenRefine",
+      "category": "metadata",
+      "language": "Java",
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "latestRelease": "3.10.1",
+      "latestUpdate": "2026-12-07T19:06:32Z",
+      "maintenance": "ACTIVE",
+      "stars": 12168,
+      "capabilities": [
+        "metadata lookup",
+        "identifier mapping",
+        "search/normalisation"
+      ],
+      "integrationMethod": "Reference only; documented APIs stay server-side or build-time, never secrets in VITE variables",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "API terms and attribution",
+        "no credentials in browser bundles or committed files"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Data-cleaning reference for imports; not a runtime dependency"
+    },
+    {
+      "repository": "video-dev/hls.js",
+      "url": "https://github.com/video-dev/hls.js",
+      "category": "playback",
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v1.7.4",
+      "latestUpdate": "2026-12-07T21:11:39Z",
+      "maintenance": "ACTIVE",
+      "stars": 17085,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "ADAPT",
+      "reason": "HLS capability contract reference; no new player dependency in this phase"
+    },
+    {
+      "repository": "shaka-project/shaka-player",
+      "url": "https://github.com/shaka-project/shaka-player",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v5.3.7",
+      "latestUpdate": "2026-12-07T18:22:10Z",
+      "maintenance": "ACTIVE",
+      "stars": 8294,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "ADAPT",
+      "reason": "DASH/HLS capability contract reference; Apache-2.0"
+    },
+    {
+      "repository": "Dash-Industry-Forum/dash.js",
+      "url": "https://github.com/Dash-Industry-Forum/dash.js",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause",
+      "latestRelease": "v5.3.0",
+      "latestUpdate": "2026-12-06T18:02:17Z",
+      "maintenance": "ACTIVE",
+      "stars": 5557,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "ADAPT",
+      "reason": "DASH capability contract reference; BSD licence"
+    },
+    {
+      "repository": "videojs/video.js",
+      "url": "https://github.com/videojs/video.js",
+      "category": "playback",
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "video.js@10.8.0",
+      "latestUpdate": "2026-12-07T21:44:13Z",
+      "maintenance": "ACTIVE",
+      "stars": 40299,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Player/control reference only; current CINEMAX player owner must approve any replacement"
+    },
+    {
+      "repository": "sampotts/plyr",
+      "url": "https://github.com/sampotts/plyr",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v3.8.5",
+      "latestUpdate": "2026-12-01T05:37:32Z",
+      "maintenance": "ACTIVE",
+      "stars": 29961,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Deprecated upstream; security updates only"
+    },
+    {
+      "repository": "muxinc/media-chrome",
+      "url": "https://github.com/muxinc/media-chrome",
+      "category": "playback",
+      "language": "TypeScript",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v4.19.5",
+      "latestUpdate": "2026-11-12T17:29:57Z",
+      "maintenance": "ACTIVE",
+      "stars": 2775,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Web-component control UX reference"
+    },
+    {
+      "repository": "clappr/clappr",
+      "url": "https://github.com/clappr/clappr",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "latestRelease": "@clappr/player@0.14.11",
+      "latestUpdate": "2026-11-26T05:39:37Z",
+      "maintenance": "ACTIVE",
+      "stars": 7551,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Plugin player architecture reference"
+    },
+    {
+      "repository": "videojs/http-streaming",
+      "url": "https://github.com/videojs/http-streaming",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "NOASSERTION",
+      "licenseName": "Other",
+      "latestRelease": "v3.17.6",
+      "latestUpdate": "2026-11-23T14:17:44Z",
+      "maintenance": "ACTIVE",
+      "stars": 2668,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "HLS/DASH implementation reference"
+    },
+    {
+      "repository": "mpv-player/mpv",
+      "url": "https://github.com/mpv-player/mpv",
+      "category": "playback",
+      "language": "C",
+      "license": "GPL-2.0-or-later",
+      "licenseName": "GNU GPL v2 or later",
+      "latestRelease": "v0.42.0",
+      "latestUpdate": "2026-12-06T17:35:48Z",
+      "maintenance": "ACTIVE",
+      "stars": 38493,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Native playback capability reference; not deployable to Pages"
+    },
+    {
+      "repository": "zhw2590582/ArtPlayer",
+      "url": "https://github.com/zhw2590582/ArtPlayer",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "5.4.0",
+      "latestUpdate": "2026-09-10T09:19:38Z",
+      "maintenance": "ACTIVE",
+      "stars": 4192,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "HTML5 player UI reference"
+    },
+    {
+      "repository": "mediaelement/mediaelement",
+      "url": "https://github.com/mediaelement/mediaelement",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "7.1.0",
+      "latestUpdate": "2026-11-30T08:58:04Z",
+      "maintenance": "ACTIVE",
+      "stars": 8298,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Player API reference"
+    },
+    {
+      "repository": "webtorrent/webtorrent",
+      "url": "https://github.com/webtorrent/webtorrent",
+      "category": "playback",
+      "language": "JavaScript",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v3.0.21",
+      "latestUpdate": "2026-11-29T03:00:47Z",
+      "maintenance": "ACTIVE",
+      "stars": 31497,
+      "capabilities": [
+        "media playback",
+        "streaming protocol support",
+        "player controls/capabilities"
+      ],
+      "integrationMethod": "Clean-room capability contract; do not replace the current player without its owner handoff",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "codec/DRM restrictions must be respected",
+        "do not bypass provider restrictions",
+        "library size/CSP review"
+      ],
+      "recommendation": "REJECT",
+      "reason": "P2P torrent distribution creates legal, privacy and availability risk"
+    },
+    {
+      "repository": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "category": "subtitles",
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v20250625",
+      "latestUpdate": "2026-08-31T17:19:19Z",
+      "maintenance": "ACTIVE",
+      "stars": 114417,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Optional offline ASR worker reference; no machine transcript replaces verified subtitles"
+    },
+    {
+      "repository": "SYSTRAN/faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "category": "subtitles",
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v1.2.1",
+      "latestUpdate": "2026-11-12T09:05:55Z",
+      "maintenance": "ACTIVE",
+      "stars": 27341,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Optional faster ASR worker reference"
+    },
+    {
+      "repository": "m-bain/whisperX",
+      "url": "https://github.com/m-bain/whisperX",
+      "category": "subtitles",
+      "language": "Python",
+      "license": "BSD-2-Clause",
+      "licenseName": "BSD 2-Clause \"Simplified\" License",
+      "latestRelease": "v3.8.6",
+      "latestUpdate": "2026-11-21T12:32:21Z",
+      "maintenance": "ACTIVE",
+      "stars": 26585,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Optional word-timestamp ASR worker reference"
+    },
+    {
+      "repository": "xenova/whisper-web",
+      "url": "https://github.com/xenova/whisper-web",
+      "category": "subtitles",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "licenseName": "No recognised license",
+      "latestRelease": null,
+      "latestUpdate": "2023-12-07T17:56:59Z",
+      "maintenance": "STALE",
+      "stars": 3345,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Browser ASR reference; model size and accuracy require separate approval"
+    },
+    {
+      "repository": "SubtitleEdit/subtitleedit",
+      "url": "https://github.com/SubtitleEdit/subtitleedit",
+      "category": "subtitles",
+      "language": "C#",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v5.4.0",
+      "latestUpdate": "2026-12-08T09:56:27Z",
+      "maintenance": "ACTIVE",
+      "stars": 15254,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Subtitle editing/format reference; desktop GUI"
+    },
+    {
+      "repository": "Aegisub/Aegisub",
+      "url": "https://github.com/Aegisub/Aegisub",
+      "category": "subtitles",
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause",
+      "latestRelease": "v3.2.2-migrated",
+      "latestUpdate": "2019-10-06T19:46:06Z",
+      "maintenance": "STALE",
+      "stars": 3384,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "ASS/SSA authoring reference; desktop GUI"
+    },
+    {
+      "repository": "libass/libass",
+      "url": "https://github.com/libass/libass",
+      "category": "subtitles",
+      "language": "C",
+      "license": "ISC",
+      "licenseName": "ISC License",
+      "latestRelease": "0.17.5",
+      "latestUpdate": "2026-12-08T06:03:41Z",
+      "maintenance": "ACTIVE",
+      "stars": 1217,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "ASS renderer reference; native library not bundled"
+    },
+    {
+      "repository": "videojs/vtt.js",
+      "url": "https://github.com/videojs/vtt.js",
+      "category": "subtitles",
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": null,
+      "latestUpdate": "2023-07-20T15:01:33Z",
+      "maintenance": "STALE",
+      "stars": 81,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "ADAPT",
+      "reason": "WebVTT parsing behaviour reference; CINEMAX parser is clean-room"
+    },
+    {
+      "repository": "mozilla/vtt.js",
+      "url": "https://github.com/mozilla/vtt.js",
+      "category": "subtitles",
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": null,
+      "latestUpdate": "2019-03-28T04:25:15Z",
+      "maintenance": "STALE",
+      "stars": 514,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "ADAPT",
+      "reason": "WebVTT parsing behaviour reference; Apache-2.0"
+    },
+    {
+      "repository": "gpac/gpac",
+      "url": "https://github.com/gpac/gpac",
+      "category": "subtitles",
+      "language": "C",
+      "license": "LGPL-2.1",
+      "licenseName": "GNU Lesser General Public License v2.1",
+      "latestRelease": "v26.07.0",
+      "latestUpdate": "2026-12-08T08:19:02Z",
+      "maintenance": "ACTIVE",
+      "stars": 3335,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Packaging/transcoding reference; LGPL-2.1"
+    },
+    {
+      "repository": "jellyfin/jellyfin-web",
+      "url": "https://github.com/jellyfin/jellyfin-web",
+      "category": "subtitles",
+      "language": "JavaScript",
+      "license": "GPL-2.0",
+      "licenseName": "GNU General Public License v2.0",
+      "latestRelease": "v12.4",
+      "latestUpdate": "2026-12-07T13:10:53Z",
+      "maintenance": "ACTIVE",
+      "stars": 4034,
+      "capabilities": [
+        "subtitle parsing/rendering",
+        "speech recognition or editing",
+        "synchronisation"
+      ],
+      "integrationMethod": "Clean-room WebVTT utilities; optional external ASR/format worker only",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "untrusted cue markup and encoding",
+        "machine-generated text needs review",
+        "RTL and sync validation"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Media UI/progress reference; GPL-2.0"
+    },
+    {
+      "repository": "FFmpeg/FFmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "category": "processing",
+      "language": "C",
+      "license": "LGPL-2.1-or-later",
+      "licenseName": "LGPL v2.1+ (optional GPL parts)",
+      "latestRelease": null,
+      "latestUpdate": "2026-12-08T04:20:39Z",
+      "maintenance": "ACTIVE",
+      "stars": 69117,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "INTEGRATE",
+      "reason": "External worker invokes installed ffprobe/ffmpeg; no binary is committed or bundled"
+    },
+    {
+      "repository": "HandBrake/HandBrake",
+      "url": "https://github.com/HandBrake/HandBrake",
+      "category": "processing",
+      "language": "C",
+      "license": "GPL-2.0",
+      "licenseName": "GNU GPL v2",
+      "latestRelease": "1.11.2",
+      "latestUpdate": "2026-12-08T10:39:42Z",
+      "maintenance": "ACTIVE",
+      "stars": 25280,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Transcoding reference; no browser or Pages runtime"
+    },
+    {
+      "repository": "vapoursynth/vapoursynth",
+      "url": "https://github.com/vapoursynth/vapoursynth",
+      "category": "processing",
+      "language": "C++",
+      "license": "LGPL-2.1",
+      "licenseName": "GNU Lesser General Public License v2.1",
+      "latestRelease": "R82",
+      "latestUpdate": "2026-12-05T20:13:07Z",
+      "maintenance": "ACTIVE",
+      "stars": 2141,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Scriptable processing reference; native only"
+    },
+    {
+      "repository": "xinntao/Real-ESRGAN",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "category": "processing",
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "licenseName": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "latestRelease": "v0.3.0",
+      "latestUpdate": "2024-04-02T16:39:11Z",
+      "maintenance": "STALE",
+      "stars": 38035,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Optional upscaling worker reference; GPU models not bundled"
+    },
+    {
+      "repository": "nihui/waifu2x-ncnn-vulkan",
+      "url": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+      "category": "processing",
+      "language": "C++",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "20250915",
+      "latestUpdate": "2026-02-12T02:21:19Z",
+      "maintenance": "ACTIVE",
+      "stars": 3527,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Optional Vulkan upscaling worker reference; native binary"
+    },
+    {
+      "repository": "hzwer/ECCV2022-RIFE",
+      "url": "https://github.com/hzwer/ECCV2022-RIFE",
+      "category": "processing",
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": null,
+      "latestUpdate": "2025-09-10T06:32:03Z",
+      "maintenance": "ACTIVE",
+      "stars": 5766,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Optional frame-interpolation worker reference"
+    },
+    {
+      "repository": "k4yt3x/video2x",
+      "url": "https://github.com/k4yt3x/video2x",
+      "category": "processing",
+      "language": "C++",
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "latestRelease": "6.4.0",
+      "latestUpdate": "2026-03-07T00:00:00Z",
+      "maintenance": "ACTIVE",
+      "stars": 23017,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "AGPL-3.0 upscaling framework; worker only after licence review"
+    },
+    {
+      "repository": "upscayl/upscayl",
+      "url": "https://github.com/upscayl/upscayl",
+      "category": "processing",
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "latestRelease": "v2.15.0",
+      "latestUpdate": "2026-03-27T16:33:02Z",
+      "maintenance": "ACTIVE",
+      "stars": 54012,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "AGPL-3.0 desktop upscaler; not a web dependency"
+    },
+    {
+      "repository": "TencentARC/GFPGAN",
+      "url": "https://github.com/TencentARC/GFPGAN",
+      "category": "processing",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v1.3.8",
+      "latestUpdate": "2024-04-02T16:39:30Z",
+      "maintenance": "STALE",
+      "stars": 37727,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Face restoration reference; licence needs clarification"
+    },
+    {
+      "repository": "nagadomi/waifu2x",
+      "url": "https://github.com/nagadomi/waifu2x",
+      "category": "processing",
+      "language": "Lua",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v0.13.2",
+      "latestUpdate": "2023-02-23T01:32:03Z",
+      "maintenance": "STALE",
+      "stars": 28239,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Anime upscaling reference; Lua/Torch legacy"
+    },
+    {
+      "repository": "TianZerL/Anime4KCPP",
+      "url": "https://github.com/TianZerL/Anime4KCPP",
+      "category": "processing",
+      "language": "C++",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v3.2.0",
+      "latestUpdate": "2026-07-04T17:01:27Z",
+      "maintenance": "ACTIVE",
+      "stars": 2050,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "GPL-3.0 upscaler reference; native worker only"
+    },
+    {
+      "repository": "staxrip/staxrip",
+      "url": "https://github.com/staxrip/staxrip",
+      "category": "processing",
+      "language": "Visual Basic .NET",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v2.52.6",
+      "latestUpdate": "2026-09-26T16:54:48Z",
+      "maintenance": "ACTIVE",
+      "stars": 3054,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Windows encoding GUI reference"
+    },
+    {
+      "repository": "NVIDIA/VideoProcessingFramework",
+      "url": "https://github.com/NVIDIA/VideoProcessingFramework",
+      "category": "processing",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v2.0.0",
+      "latestUpdate": "2024-06-10T08:32:49Z",
+      "maintenance": "ARCHIVED",
+      "stars": 1379,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Archived GPU processing reference"
+    },
+    {
+      "repository": "rust-av/Av1an",
+      "url": "https://github.com/rust-av/Av1an",
+      "category": "processing",
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v0.6.0",
+      "latestUpdate": "2026-12-07T21:53:40Z",
+      "maintenance": "ACTIVE",
+      "stars": 2020,
+      "capabilities": [
+        "video/image processing",
+        "upscaling or interpolation",
+        "transcoding/encoding"
+      ],
+      "integrationMethod": "Optional external worker; native binaries and GPU models stay outside the web bundle",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "native binaries cannot run on GitHub Pages",
+        "licence/patent obligations",
+        "resource and output-integrity limits"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "GPL-3.0 scene-based encoding reference"
+    },
+    {
+      "repository": "jellyfin/jellyfin",
+      "url": "https://github.com/jellyfin/jellyfin",
+      "category": "library",
+      "language": "C#",
+      "license": "GPL-2.0",
+      "licenseName": "GNU General Public License v2.0",
+      "latestRelease": "v12.4",
+      "latestUpdate": "2026-12-07T11:32:35Z",
+      "maintenance": "ACTIVE",
+      "stars": 60272,
+      "capabilities": [
+        "media library management",
+        "metadata scanning",
+        "watch progress"
+      ],
+      "integrationMethod": "Architecture reference; no new server or hosting platform is introduced",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "server-side deployment only",
+        "no torrent/usenet acquisition without separate review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Library/server architecture reference; no server introduced"
+    },
+    {
+      "repository": "xbmc/xbmc",
+      "url": "https://github.com/xbmc/xbmc",
+      "category": "library",
+      "language": "C++",
+      "license": "GPL-2.0",
+      "licenseName": "GNU General Public License v2.0",
+      "latestRelease": "21.3-Omega",
+      "latestUpdate": "2026-12-07T23:41:16Z",
+      "maintenance": "ACTIVE",
+      "stars": 21600,
+      "capabilities": [
+        "media library management",
+        "metadata scanning",
+        "watch progress"
+      ],
+      "integrationMethod": "Architecture reference; no new server or hosting platform is introduced",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "server-side deployment only",
+        "no torrent/usenet acquisition without separate review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Media center/library reference"
+    },
+    {
+      "repository": "Sonarr/Sonarr",
+      "url": "https://github.com/Sonarr/Sonarr",
+      "category": "library",
+      "language": "C#",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v4.0.20.3014",
+      "latestUpdate": "2026-12-07T13:56:44Z",
+      "maintenance": "ACTIVE",
+      "stars": 17981,
+      "capabilities": [
+        "media library management",
+        "metadata scanning",
+        "watch progress"
+      ],
+      "integrationMethod": "Architecture reference; no new server or hosting platform is introduced",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "server-side deployment only",
+        "no torrent/usenet acquisition without separate review"
+      ],
+      "recommendation": "REJECT",
+      "reason": "Torrent/usenet acquisition automation is outside approved scope"
+    },
+    {
+      "repository": "Radarr/Radarr",
+      "url": "https://github.com/Radarr/Radarr",
+      "category": "library",
+      "language": "C#",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v7.0.3.10918",
+      "latestUpdate": "2026-12-07T17:37:17Z",
+      "maintenance": "ACTIVE",
+      "stars": 14966,
+      "capabilities": [
+        "media library management",
+        "metadata scanning",
+        "watch progress"
+      ],
+      "integrationMethod": "Architecture reference; no new server or hosting platform is introduced",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "server-side deployment only",
+        "no torrent/usenet acquisition without separate review"
+      ],
+      "recommendation": "REJECT",
+      "reason": "Torrent/usenet acquisition automation is outside approved scope"
+    },
+    {
+      "repository": "Prowlarr/Prowlarr",
+      "url": "https://github.com/Prowlarr/Prowlarr",
+      "category": "library",
+      "language": "C#",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v3.1.0.5799",
+      "latestUpdate": "2026-12-08T03:26:44Z",
+      "maintenance": "ACTIVE",
+      "stars": 7737,
+      "capabilities": [
+        "media library management",
+        "metadata scanning",
+        "watch progress"
+      ],
+      "integrationMethod": "Architecture reference; no new server or hosting platform is introduced",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "server-side deployment only",
+        "no torrent/usenet acquisition without separate review"
+      ],
+      "recommendation": "REJECT",
+      "reason": "Indexer manager for torrent/usenet acquisition"
+    },
+    {
+      "repository": "MediaBrowser/Emby",
+      "url": "https://github.com/MediaBrowser/Emby",
+      "category": "library",
+      "language": "C#",
+      "license": "GPL-2.0",
+      "licenseName": "GNU General Public License v2.0",
+      "latestRelease": "3.5.2.0",
+      "latestUpdate": "2018-09-20T03:03:50Z",
+      "maintenance": "STALE",
+      "stars": 5042,
+      "capabilities": [
+        "media library management",
+        "metadata scanning",
+        "watch progress"
+      ],
+      "integrationMethod": "Architecture reference; no new server or hosting platform is introduced",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "server-side deployment only",
+        "no torrent/usenet acquisition without separate review"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Media server reference; GPL server is not part of CINEMAX Pages"
+    },
+    {
+      "repository": "mediaarea/MediaInfo",
+      "url": "https://github.com/MediaArea/MediaInfo",
+      "category": "quality",
+      "language": "C++",
+      "license": "BSD-2-Clause",
+      "licenseName": "BSD 2-Clause \"Simplified\" License",
+      "latestRelease": "v26.10",
+      "latestUpdate": "2026-12-07T08:06:47Z",
+      "maintenance": "ACTIVE",
+      "stars": 2089,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Relevant reference; no direct reuse."
+    },
+    {
+      "repository": "mediaarea/MediaInfoLib",
+      "url": "https://github.com/MediaArea/MediaInfoLib",
+      "category": "quality",
+      "language": "C++",
+      "license": "BSD-2-Clause",
+      "licenseName": "BSD 2-Clause \"Simplified\" License",
+      "latestRelease": "v26.10",
+      "latestUpdate": "2026-12-04T15:36:58Z",
+      "maintenance": "ACTIVE",
+      "stars": 807,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Relevant reference; no direct reuse."
+    },
+    {
+      "repository": "kkroening/ffmpeg-python",
+      "url": "https://github.com/kkroening/ffmpeg-python",
+      "category": "quality",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": null,
+      "latestUpdate": "2022-07-11T21:03:07Z",
+      "maintenance": "STALE",
+      "stars": 11029,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Worker scripting reference"
+    },
+    {
+      "repository": "imageio/imageio-ffmpeg",
+      "url": "https://github.com/imageio/imageio-ffmpeg",
+      "category": "quality",
+      "language": "Python",
+      "license": "BSD-2-Clause",
+      "licenseName": "BSD 2-Clause \"Simplified\" License",
+      "latestRelease": "v0.8.2",
+      "latestUpdate": "2026-11-26T14:41:59Z",
+      "maintenance": "ACTIVE",
+      "stars": 309,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Worker scripting reference"
+    },
+    {
+      "repository": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "category": "quality",
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v1.65.2",
+      "latestUpdate": "2026-12-08T02:13:51Z",
+      "maintenance": "ACTIVE",
+      "stars": 102077,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "ADAPT",
+      "reason": "Browser verification methodology already used by CINEMAX tests"
+    },
+    {
+      "repository": "dequelabs/axe-core",
+      "url": "https://github.com/dequelabs/axe-core",
+      "category": "quality",
+      "language": "HTML",
+      "license": "MPL-2.0",
+      "licenseName": "Mozilla Public License 2.0",
+      "latestRelease": "v4.14.1",
+      "latestUpdate": "2026-12-05T00:04:06Z",
+      "maintenance": "ACTIVE",
+      "stars": 7994,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Accessibility audit reference; not yet wired into CI"
+    },
+    {
+      "repository": "GoogleChrome/lighthouse",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "category": "quality",
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v13.7.0",
+      "latestUpdate": "2026-12-08T00:40:34Z",
+      "maintenance": "ACTIVE",
+      "stars": 31336,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Performance/accessibility audit reference"
+    },
+    {
+      "repository": "lycheeverse/lychee",
+      "url": "https://github.com/lycheeverse/lychee",
+      "category": "quality",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "lychee-v0.24.2",
+      "latestUpdate": "2026-11-12T20:46:07Z",
+      "maintenance": "ACTIVE",
+      "stars": 4189,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Broken-link audit reference"
+    },
+    {
+      "repository": "puppeteer/puppeteer",
+      "url": "https://github.com/puppeteer/puppeteer",
+      "category": "quality",
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "browsers-v3.3.1",
+      "latestUpdate": "2026-12-07T11:06:08Z",
+      "maintenance": "ACTIVE",
+      "stars": 95945,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REFERENCE_ONLY",
+      "reason": "Browser automation alternative; Playwright remains the project standard"
+    },
+    {
+      "repository": "mozilla/readability",
+      "url": "https://github.com/mozilla/readability",
+      "category": "quality",
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": null,
+      "latestUpdate": "2026-07-09T11:32:19Z",
+      "maintenance": "ACTIVE",
+      "stars": 11575,
+      "capabilities": [
+        "media probing",
+        "accessibility/performance testing",
+        "broken-link detection"
+      ],
+      "integrationMethod": "Worker/QA reference; test tools do not become runtime dependencies",
+      "dependencies": "See upstream manifest; no runtime dependency added by CINEMAX",
+      "securityConcerns": [
+        "test browsers and network access are limited",
+        "external checks must not hammer providers"
+      ],
+      "recommendation": "REJECT",
+      "reason": "Article readability library, outside media scope"
+    }
+  ]
+}

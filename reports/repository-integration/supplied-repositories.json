@@ -1,0 +1,382 @@
+{
+  "generatedAt": "2026-12-08T13:30:00.000Z",
+  "counts": {
+    "total": 14,
+    "integrate": 0,
+    "adapt": 1,
+    "referenceOnly": 6,
+    "reject": 7
+  },
+  "repositories": [
+    {
+      "repository": "phoenixthrush/AniWorld-Downloader",
+      "url": "https://github.com/phoenixthrush/AniWorld-Downloader",
+      "category": "supplied",
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v.5.8.2",
+      "latestUpdate": "2026-12-06T20:23:55Z",
+      "maintenance": "ACTIVE",
+      "stars": 384,
+      "recommendation": "REFERENCE_ONLY",
+      "capabilities": [
+        "anime/movie/series discovery",
+        "CLI and web UI",
+        "download queue",
+        "library naming",
+        "documented JSON/API concepts"
+      ],
+      "integrationMethod": "Study metadata, naming and library-sync concepts only; never copy provider extractors or adult models",
+      "dependencies": "Python >=3.11; Docker optional; provider extractors and third-party site access",
+      "securityConcerns": [
+        "provider extractors include hanime_tv and animeidhentai adult models",
+        "site-scraping and terms-of-service risk",
+        "download automation is out of scope for GitHub Pages"
+      ],
+      "reason": "MIT and actively maintained, but its value is provider extraction rather than a reusable metadata contract. Adult providers must remain excluded."
+    },
+    {
+      "repository": "keerthivasansa/animos",
+      "url": "https://github.com/keerthivasansa/animos",
+      "category": "supplied",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "licenseName": "No recognised license",
+      "latestRelease": "v0.5.8",
+      "latestUpdate": "2024-02-11T16:52:26Z",
+      "maintenance": "STALE",
+      "stars": 230,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "desktop anime streaming UI",
+        "standalone catalogue"
+      ],
+      "integrationMethod": "No reuse",
+      "dependencies": "Standalone desktop app; no license file detected",
+      "securityConcerns": [
+        "no explicit license means no reuse permission",
+        "stale since 2024",
+        "standalone UI does not fit the adapter architecture"
+      ],
+      "reason": "Rejected for missing license and low reuse value. The project cannot be copied safely."
+    },
+    {
+      "repository": "hitarth-gg/zenshin",
+      "url": "https://github.com/hitarth-gg/zenshin",
+      "category": "supplied",
+      "language": "JavaScript",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v3.0.0",
+      "latestUpdate": "2026-05-24T19:37:07Z",
+      "maintenance": "ACTIVE",
+      "stars": 785,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "web/Electron anime streaming",
+        "provider catalogue"
+      ],
+      "integrationMethod": "No reuse; architecture study only if a lawful provider review occurs",
+      "dependencies": "Electron/web app with third-party streaming providers",
+      "securityConcerns": [
+        "GPL-3.0 obligations",
+        "provider legality and provenance unclear",
+        "streaming app assumes providers CINEMAX has not authorized"
+      ],
+      "reason": "Relevant product, but not a clean metadata/playback library and its providers are not approved for CINEMAX."
+    },
+    {
+      "repository": "anime-dl/anime-downloader",
+      "url": "https://github.com/anime-dl/anime-downloader",
+      "category": "supplied",
+      "language": "Python",
+      "license": "Unlicense",
+      "licenseName": "The Unlicense",
+      "latestRelease": "5.0.14",
+      "latestUpdate": "2022-09-12T11:12:28Z",
+      "maintenance": "STALE",
+      "stars": 2000,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "anime download/stream CLI",
+        "provider adapters"
+      ],
+      "integrationMethod": "No reuse",
+      "dependencies": "Python; stale provider adapters",
+      "securityConcerns": [
+        "last meaningful update 2022",
+        "provider scraping and ToS risk",
+        "no verified source authorization model"
+      ],
+      "reason": "Unlicense removes legal friction but stale scrapers and unverified providers make it unsuitable for a production registry."
+    },
+    {
+      "repository": "justfoolingaround/animdl",
+      "url": "https://github.com/justfoolingaround/animdl",
+      "category": "supplied",
+      "language": "Python",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": null,
+      "latestUpdate": "2023-10-17T17:06:40Z",
+      "maintenance": "STALE",
+      "stars": 1527,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "anime stream/download CLI",
+        "provider selectors"
+      ],
+      "integrationMethod": "No reuse",
+      "dependencies": "Python; third-party provider sites",
+      "securityConcerns": [
+        "GPL-3.0 obligations",
+        "provider scraping and bypass risk",
+        "last update 2024"
+      ],
+      "reason": "A scraper-first tool. CINEMAX must only publish documented, authorized sources."
+    },
+    {
+      "repository": "metafates/mangal",
+      "url": "https://github.com/metafates/mangal",
+      "category": "supplied",
+      "language": "Go",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v4.0.6",
+      "latestUpdate": "2025-04-02T09:35:09Z",
+      "maintenance": "ARCHIVED",
+      "stars": 1737,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "manga CLI",
+        "Lua scrapers",
+        "AniList integration",
+        "export formats"
+      ],
+      "integrationMethod": "Separate future manga content type; not a video adapter",
+      "dependencies": "Go; Lua scrapers; archived upstream",
+      "securityConcerns": [
+        "archived project",
+        "manga scrapers are not video sources",
+        "mixing manga chapters with video episodes would corrupt identity"
+      ],
+      "reason": "Useful for a future manga product but explicitly out of scope for the movie/animation playback mission."
+    },
+    {
+      "repository": "mesamirh/MovieBox-Tui",
+      "url": "https://github.com/mesamirh/MovieBox-Tui",
+      "category": "supplied",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "licenseName": "Apache License 2.0",
+      "latestRelease": "v0.1.30",
+      "latestUpdate": "2026-11-27T12:23:32Z",
+      "maintenance": "ACTIVE",
+      "stars": 2983,
+      "recommendation": "REFERENCE_ONLY",
+      "capabilities": [
+        "terminal media discovery",
+        "provider abstraction",
+        "stream handoff",
+        "subtitle management"
+      ],
+      "integrationMethod": "Reference the provider abstraction and subtitle flow; do not import its providers or stream extraction",
+      "dependencies": "Rust TUI; local media players; third-party providers",
+      "securityConcerns": [
+        "provider terms and legality not established",
+        "local-player handoff is not a browser playback contract",
+        "no authorization evidence"
+      ],
+      "reason": "Apache-2.0 and well-structured, but CINEMAX cannot treat its providers as authorized sources."
+    },
+    {
+      "repository": "MALSync/MALSync",
+      "url": "https://github.com/MALSync/MALSync",
+      "category": "supplied",
+      "language": "TypeScript",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "0.13.0",
+      "latestUpdate": "2026-12-03T14:36:32Z",
+      "maintenance": "ACTIVE",
+      "stars": 3050,
+      "recommendation": "REFERENCE_ONLY",
+      "capabilities": [
+        "MAL/AniList/Kitsu/Simkl mapping",
+        "episode progress tracking",
+        "browser extension integration"
+      ],
+      "integrationMethod": "Clean-room identity and progress adapter using documented public APIs; no GPL code copied",
+      "dependencies": "Browser extension; service APIs; GPL-3.0",
+      "securityConcerns": [
+        "GPL-3.0 obligations if code is copied",
+        "OAuth/session handling must not be reintroduced",
+        "third-party tracking privacy"
+      ],
+      "reason": "Its identifier mapping and progress model are valuable, but CINEMAX will implement only a clean-room adapter."
+    },
+    {
+      "repository": "miru-project/miru-app",
+      "url": "https://github.com/miru-project/miru-app",
+      "category": "supplied",
+      "language": "Dart",
+      "license": "AGPL-3.0",
+      "licenseName": "GNU Affero General Public License v3.0",
+      "latestRelease": "v1.8.1",
+      "latestUpdate": "2024-04-16T03:49:12Z",
+      "maintenance": "ACTIVE",
+      "stars": 5834,
+      "recommendation": "REFERENCE_ONLY",
+      "capabilities": [
+        "extension/plugin architecture",
+        "library management",
+        "player integration",
+        "metadata sources"
+      ],
+      "integrationMethod": "Reference the extension contract and library model; no Flutter/AGPL code copied",
+      "dependencies": "Flutter/Dart; extension sources; AGPL-3.0",
+      "securityConcerns": [
+        "AGPL-3.0 network-copyleft obligations",
+        "untrusted third-party extensions",
+        "no source authorization review"
+      ],
+      "reason": "Good architecture reference, but bundling or adapting its extensions would import legal and supply-chain risk."
+    },
+    {
+      "repository": "5rahim/seanime",
+      "url": "https://github.com/5rahim/seanime",
+      "category": "supplied",
+      "language": "Go",
+      "license": "GPL-3.0",
+      "licenseName": "GNU General Public License v3.0",
+      "latestRelease": "v3.10.5",
+      "latestUpdate": "2026-11-21T09:08:01Z",
+      "maintenance": "ACTIVE",
+      "stars": 4387,
+      "recommendation": "REFERENCE_ONLY",
+      "capabilities": [
+        "media library scanning",
+        "metadata",
+        "watch progress",
+        "episode scheduling",
+        "player capabilities",
+        "transcoding concepts"
+      ],
+      "integrationMethod": "Architecture reference only; exclude torrent/debrid features and do not replace CINEMAX",
+      "dependencies": "Go server; desktop/web clients; GPL-3.0",
+      "securityConcerns": [
+        "GPL-3.0 obligations",
+        "torrent/debrid acquisition is outside the approved scope",
+        "server-side scanner cannot run on GitHub Pages"
+      ],
+      "reason": "Strong library/scanning reference, but not a drop-in integration and its acquisition features require separate lawful review."
+    },
+    {
+      "repository": "Sle2p/AniCh",
+      "url": "https://github.com/Sle2p/AniCh",
+      "category": "supplied",
+      "language": "Dart",
+      "license": "NOASSERTION",
+      "licenseName": "No recognised license",
+      "latestRelease": "1.5.29",
+      "latestUpdate": "2025-04-19T14:02:43Z",
+      "maintenance": "ACTIVE",
+      "stars": 9118,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "multi-platform anime app",
+        "multiple providers",
+        "danmaku comments",
+        "super-resolution"
+      ],
+      "integrationMethod": "No reuse",
+      "dependencies": "Flutter/Dart; third-party providers; no license file detected",
+      "securityConcerns": [
+        "no explicit license",
+        "unverified providers",
+        "super-resolution claims need measured evidence"
+      ],
+      "reason": "No license and provider-first design. Cannot be reused or published as a source adapter."
+    },
+    {
+      "repository": "bloc97/Anime4K",
+      "url": "https://github.com/bloc97/Anime4K",
+      "category": "supplied",
+      "language": "Jupyter Notebook",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "v4.0.1",
+      "latestUpdate": "2024-04-25T23:30:12Z",
+      "maintenance": "STALE",
+      "stars": 21725,
+      "recommendation": "ADAPT",
+      "capabilities": [
+        "real-time anime upscaling shaders",
+        "GLSL shader presets",
+        "MPC/MPV integration"
+      ],
+      "integrationMethod": "Reference shader presets and optional worker contract; native/shader runtime is not enabled in the web bundle",
+      "dependencies": "GLSL shaders; compatible player/runtime; MIT",
+      "securityConcerns": [
+        "enhanced output must never be labelled native resolution",
+        "GPU/shader runtime is outside GitHub Pages",
+        "visual quality claims require measured evidence"
+      ],
+      "reason": "MIT shaders are a credible optional enhancement source. CINEMAX records native and enhanced resolution separately and does not claim a 480p source became native 1080p."
+    },
+    {
+      "repository": "AaronFeng753/Waifu2x-Extension-GUI",
+      "url": "https://github.com/AaronFeng753/Waifu2x-Extension-GUI",
+      "category": "supplied",
+      "language": "C++",
+      "license": "NOASSERTION",
+      "licenseName": "Personal use only; commercial use requires purchase",
+      "latestRelease": "v3.144.01",
+      "latestUpdate": "2026-12-02T14:20:56Z",
+      "maintenance": "ACTIVE",
+      "stars": 17304,
+      "recommendation": "REJECT",
+      "capabilities": [
+        "desktop upscaling",
+        "frame interpolation",
+        "multiple AI backends",
+        "batch GUI"
+      ],
+      "integrationMethod": "No reuse; personal-use-only license blocks public/commercial CINEMAX integration",
+      "dependencies": "Windows-focused GUI; native backends; custom personal-use license",
+      "securityConcerns": [
+        "license is personal use only; commercial use requires purchase",
+        "large native dependencies",
+        "GPU/resource requirements cannot run in Pages"
+      ],
+      "reason": "The LICENSE file restricts use to personal use and requires a paid premium version for commercial use. CINEMAX cannot adopt it."
+    },
+    {
+      "repository": "Djdefrag/QualityScaler",
+      "url": "https://github.com/Djdefrag/QualityScaler",
+      "category": "supplied",
+      "language": "Python",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "latestRelease": "2026.4",
+      "latestUpdate": "2026-08-27T09:42:39Z",
+      "maintenance": "ACTIVE",
+      "stars": 3265,
+      "recommendation": "REFERENCE_ONLY",
+      "capabilities": [
+        "AI image/video upscaling",
+        "desktop GUI",
+        "multiple model backends"
+      ],
+      "integrationMethod": "Reference only; possible future local worker after interface and license verification",
+      "dependencies": "Python; GUI; native AI models",
+      "securityConcerns": [
+        "desktop GUI rather than a headless API",
+        "model downloads and GPU resources",
+        "output provenance must be recorded"
+      ],
+      "reason": "MIT and relevant, but not a stable worker integration in this phase."
+    }
+  ]
+}

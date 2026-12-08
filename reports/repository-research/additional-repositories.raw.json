@@ -1,0 +1,2855 @@
+[
+ {
+  "fullName": "public-apis/public-apis",
+  "htmlUrl": "https://github.com/public-apis/public-apis",
+  "description": "A collective list of free APIs",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 503655,
+  "archived": false,
+  "pushedAt": "2026-12-05T18:29:59Z",
+  "topics": [
+   "api",
+   "apis",
+   "dataset",
+   "development",
+   "free",
+   "list",
+   "lists",
+   "open-source",
+   "public",
+   "public-api",
+   "public-apis",
+   "resources",
+   "software"
+  ],
+  "categories": [
+   "A-metadata",
+   "B-anime",
+   "C-legal"
+  ]
+ },
+ {
+  "fullName": "awesome-selfhosted/awesome-selfhosted",
+  "htmlUrl": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+  "description": "A list of Free Software network services and web applications which can be hosted on your own servers",
+  "language": null,
+  "license": "NOASSERTION",
+  "stars": 344288,
+  "archived": false,
+  "pushedAt": "2026-12-06T11:51:14Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "cloud",
+   "free-software",
+   "hosting",
+   "privacy",
+   "self-hosted",
+   "selfhosted"
+  ],
+  "categories": [
+   "A-metadata",
+   "C-legal",
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "vinta/awesome-python",
+  "htmlUrl": "https://github.com/vinta/awesome-python",
+  "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+  "language": "Python",
+  "license": "NOASSERTION",
+  "stars": 338765,
+  "archived": false,
+  "pushedAt": "2026-12-05T17:10:40Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "python",
+   "python-frameworks",
+   "python-libraries",
+   "python-tools"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "trimstray/the-book-of-secret-knowledge",
+  "htmlUrl": "https://github.com/trimstray/the-book-of-secret-knowledge",
+  "description": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
+  "language": null,
+  "license": "MIT",
+  "stars": 264490,
+  "archived": false,
+  "pushedAt": "2024-11-19T14:00:38Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "bsd",
+   "cheatsheets",
+   "devops",
+   "guidelines",
+   "hacking",
+   "hacks",
+   "howtos",
+   "linux",
+   "lists",
+   "manuals",
+   "one-liners",
+   "pentesters",
+   "resources",
+   "search-engines",
+   "security",
+   "security-researchers",
+   "sysops"
+  ],
+  "categories": [
+   "C-legal"
+  ]
+ },
+ {
+  "fullName": "yt-dlp/yt-dlp",
+  "htmlUrl": "https://github.com/yt-dlp/yt-dlp",
+  "description": "A feature-rich command-line audio/video downloader",
+  "language": "Python",
+  "license": "Unlicense",
+  "stars": 213864,
+  "archived": false,
+  "pushedAt": "2026-12-08T08:37:59Z",
+  "topics": [
+   "cli",
+   "downloader",
+   "python",
+   "sponsorblock",
+   "youtube-dl",
+   "youtube-downloader",
+   "yt-dlp"
+  ],
+  "categories": [
+   "C-legal"
+  ]
+ },
+ {
+  "fullName": "avelino/awesome-go",
+  "htmlUrl": "https://github.com/avelino/awesome-go",
+  "description": "A curated list of awesome Go frameworks, libraries and software",
+  "language": "Go",
+  "license": "MIT",
+  "stars": 198396,
+  "archived": false,
+  "pushedAt": "2026-12-08T11:17:55Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "go",
+   "golang",
+   "golang-library",
+   "hacktoberfest"
+  ],
+  "categories": [
+   "A-metadata",
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "ytdl-org/youtube-dl",
+  "htmlUrl": "https://github.com/ytdl-org/youtube-dl",
+  "description": "Command-line program to download videos from YouTube.com and other video sites",
+  "language": "Python",
+  "license": "Unlicense",
+  "stars": 141741,
+  "archived": false,
+  "pushedAt": "2026-11-28T17:21:40Z",
+  "topics": [],
+  "categories": [
+   "C-legal"
+  ]
+ },
+ {
+  "fullName": "jaywcjlove/awesome-mac",
+  "htmlUrl": "https://github.com/jaywcjlove/awesome-mac",
+  "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use.",
+  "language": "Swift",
+  "license": "CC0-1.0",
+  "stars": 120482,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:00:28Z",
+  "topics": [
+   "app",
+   "apple",
+   "application",
+   "apps",
+   "awesome",
+   "awesome-list",
+   "awesome-mac",
+   "desktop-app",
+   "desktop-application",
+   "desktop-apps",
+   "list",
+   "mac",
+   "mac-osx",
+   "macos",
+   "macos-app",
+   "macos-apps",
+   "macosx",
+   "software",
+   "swift",
+   "swiftui"
+  ],
+  "categories": [
+   "C-legal",
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "openai/whisper",
+  "htmlUrl": "https://github.com/openai/whisper",
+  "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 114417,
+  "archived": false,
+  "pushedAt": "2026-08-31T17:19:19Z",
+  "topics": [],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "nexu-io/open-design",
+  "htmlUrl": "https://github.com/nexu-io/open-design",
+  "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Sha",
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "stars": 111511,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:49:57Z",
+  "topics": [
+   "agent-skills",
+   "ai-design",
+   "byok",
+   "claude-code-for-design",
+   "claude-design",
+   "codex-design",
+   "cursor-design",
+   "deepseek",
+   "deepseek-harness",
+   "design-systems",
+   "desktop-app",
+   "desktop-apps",
+   "dsh",
+   "dsh-plugin",
+   "figma-alternative",
+   "hermes-agent",
+   "local-first",
+   "prototyping",
+   "ui-generator",
+   "vibe-coding"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "punkpeye/awesome-mcp-servers",
+  "htmlUrl": "https://github.com/punkpeye/awesome-mcp-servers",
+  "description": "A collection of MCP servers.",
+  "language": null,
+  "license": "MIT",
+  "stars": 98938,
+  "archived": false,
+  "pushedAt": "2026-12-08T03:59:54Z",
+  "topics": [
+   "ai",
+   "mcp"
+  ],
+  "categories": [
+   "A-metadata",
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "fffaraz/awesome-cpp",
+  "htmlUrl": "https://github.com/fffaraz/awesome-cpp",
+  "description": "A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff.",
+  "language": null,
+  "license": "MIT",
+  "stars": 74833,
+  "archived": false,
+  "pushedAt": "2026-12-07T06:12:08Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "c",
+   "c-plus-plus",
+   "cpp",
+   "cpp-library",
+   "cppcon",
+   "libraries",
+   "list",
+   "lists",
+   "programming-tutorial",
+   "resources"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "jellyfin/jellyfin",
+  "htmlUrl": "https://github.com/jellyfin/jellyfin",
+  "description": "The Free Software Media System - Server Backend & API",
+  "language": "C#",
+  "license": "GPL-2.0",
+  "stars": 60272,
+  "archived": false,
+  "pushedAt": "2026-12-07T21:55:43Z",
+  "topics": [
+   "csharp",
+   "dotnet",
+   "hacktoberfest",
+   "jellyfin"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "dkhamsing/open-source-ios-apps",
+  "htmlUrl": "https://github.com/dkhamsing/open-source-ios-apps",
+  "description": ":iphone: Collaborative List of Open-Source iOS Apps",
+  "language": null,
+  "license": "CC0-1.0",
+  "stars": 53707,
+  "archived": false,
+  "pushedAt": "2026-12-08T00:28:46Z",
+  "topics": [
+   "app",
+   "apple",
+   "apple-tv",
+   "apple-vision-pro",
+   "awesome",
+   "cocoapods",
+   "duo",
+   "example",
+   "flutter",
+   "game",
+   "ios",
+   "ipad",
+   "iphone",
+   "list",
+   "objective-c",
+   "react-native",
+   "swift",
+   "swiftui",
+   "tvos",
+   "watchos"
+  ],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "serhii-londar/open-source-mac-os-apps",
+  "htmlUrl": "https://github.com/serhii-londar/open-source-mac-os-apps",
+  "description": "🚀 Awesome list of open source applications for macOS. https://serhii-londar.github.io/open-source-mac-os-apps https://t.me/s/opensourcemacosapps",
+  "language": "JavaScript",
+  "license": "CC0-1.0",
+  "stars": 51727,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:37:22Z",
+  "topics": [
+   "applications",
+   "apps",
+   "awesome",
+   "awesome-list",
+   "c",
+   "c-plus-plus",
+   "hacktoberfest",
+   "javascript",
+   "mac",
+   "macos",
+   "macos-application",
+   "macosx",
+   "objective-c",
+   "open-source",
+   "opensource",
+   "python",
+   "ruby",
+   "swift"
+  ],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "GitHubDaily/GitHubDaily",
+  "htmlUrl": "https://github.com/GitHubDaily/GitHubDaily",
+  "description": "坚持分享 GitHub 上高质量、有趣实用的开源技术教程、开发者工具、编程网站、技术资讯。A list cool, interesting projects of GitHub.",
+  "language": null,
+  "license": null,
+  "stars": 48651,
+  "archived": false,
+  "pushedAt": "2025-12-31T18:59:20Z",
+  "topics": [
+   "ai",
+   "algorithms-and-data-structures",
+   "backend",
+   "developer-tools",
+   "development",
+   "frontend",
+   "github",
+   "java",
+   "javascript",
+   "kubernetes",
+   "linux",
+   "markdown",
+   "open-source",
+   "python",
+   "tutorials",
+   "web"
+  ],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "videojs/video.js",
+  "htmlUrl": "https://github.com/videojs/video.js",
+  "description": "Video.js v10 - open source media player framework for HTML and React.",
+  "language": "TypeScript",
+  "license": "NOASSERTION",
+  "stars": 40299,
+  "archived": false,
+  "pushedAt": "2026-12-08T06:07:50Z",
+  "topics": [
+   "dash",
+   "hls",
+   "html",
+   "html5",
+   "html5-audio",
+   "html5-video",
+   "javascript",
+   "player",
+   "react",
+   "svelte",
+   "video",
+   "video-player",
+   "videojs",
+   "vue"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "xinntao/Real-ESRGAN",
+  "htmlUrl": "https://github.com/xinntao/Real-ESRGAN",
+  "description": "Real-ESRGAN aims at developing Practical Algorithms for General Image/Video Restoration.",
+  "language": "Python",
+  "license": "BSD-3-Clause",
+  "stars": 38035,
+  "archived": false,
+  "pushedAt": "2024-08-06T13:15:18Z",
+  "topics": [
+   "amine",
+   "denoise",
+   "esrgan",
+   "image-restoration",
+   "jpeg-compression",
+   "pytorch",
+   "real-esrgan",
+   "super-resolution"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "sahat/hackathon-starter",
+  "htmlUrl": "https://github.com/sahat/hackathon-starter",
+  "description": "A boilerplate for Node.js web applications",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 35256,
+  "archived": false,
+  "pushedAt": "2026-12-07T20:08:12Z",
+  "topics": [
+   "boilerplate",
+   "hackathon",
+   "hacktoberfest",
+   "nodejs",
+   "oauth2",
+   "starter-kit"
+  ],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "academic/awesome-datascience",
+  "htmlUrl": "https://github.com/academic/awesome-datascience",
+  "description": ":memo: An awesome Data Science repository to learn and apply for real world problems.",
+  "language": null,
+  "license": "MIT",
+  "stars": 30394,
+  "archived": false,
+  "pushedAt": "2026-12-04T20:01:11Z",
+  "topics": [
+   "analytics",
+   "awesome-list",
+   "data-mining",
+   "data-science",
+   "data-scientists",
+   "data-visualization",
+   "deep-learning",
+   "hacktoberfest",
+   "machine-learning",
+   "science"
+  ],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "sampotts/plyr",
+  "htmlUrl": "https://github.com/sampotts/plyr",
+  "description": "Deprecated in favour of Video.js 10; security updates only. Simple HTML5, YouTube and Vimeo player.",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 29961,
+  "archived": false,
+  "pushedAt": "2026-12-01T05:37:53Z",
+  "topics": [
+   "deprecated",
+   "html5-video",
+   "javascript",
+   "plyr",
+   "videojs",
+   "vimeo",
+   "youtube"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "SYSTRAN/faster-whisper",
+  "htmlUrl": "https://github.com/SYSTRAN/faster-whisper",
+  "description": "Faster Whisper transcription with CTranslate2",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 27341,
+  "archived": false,
+  "pushedAt": "2026-11-25T18:03:50Z",
+  "topics": [
+   "deep-learning",
+   "inference",
+   "openai",
+   "quantization",
+   "speech-recognition",
+   "speech-to-text",
+   "transformer",
+   "whisper"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "m-bain/whisperX",
+  "htmlUrl": "https://github.com/m-bain/whisperX",
+  "description": "WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)",
+  "language": "Python",
+  "license": "BSD-2-Clause",
+  "stars": 26585,
+  "archived": false,
+  "pushedAt": "2026-11-21T12:32:21Z",
+  "topics": [
+   "asr",
+   "speech",
+   "speech-recognition",
+   "speech-to-text",
+   "whisper"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "awesome-dsh-plugin/awesome-dsh-plugin",
+  "htmlUrl": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+  "description": "A curated list of plugins for DeepSeek Harness (dsh) · DeepSeek Harness 插件精选列表",
+  "language": "JavaScript",
+  "license": "CC0-1.0",
+  "stars": 26387,
+  "archived": false,
+  "pushedAt": "2026-12-07T22:51:20Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "deepseek-harness",
+   "dsh",
+   "dsh-plugin"
+  ],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "HandBrake/HandBrake",
+  "htmlUrl": "https://github.com/HandBrake/HandBrake",
+  "description": "HandBrake's development repository ",
+  "language": "C",
+  "license": "NOASSERTION",
+  "stars": 25280,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:39:43Z",
+  "topics": [
+   "gplv2",
+   "multi-platform",
+   "video-transcoding"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "n0shake/Public-APIs",
+  "htmlUrl": "https://github.com/n0shake/Public-APIs",
+  "description": "📚 A public list of APIs from round the web.",
+  "language": null,
+  "license": null,
+  "stars": 24178,
+  "archived": false,
+  "pushedAt": "2026-05-03T19:24:28Z",
+  "topics": [],
+  "categories": [
+   "A-metadata",
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "xbmc/xbmc",
+  "htmlUrl": "https://github.com/xbmc/xbmc",
+  "description": "Kodi is an award-winning free and open source home theater/media center software and entertainment hub for digital media. With its beautiful interface and powerful skinning engine, it's available for ",
+  "language": "C++",
+  "license": "GPL-2.0",
+  "stars": 21600,
+  "archived": false,
+  "pushedAt": "2026-12-07T23:42:01Z",
+  "topics": [
+   "android",
+   "c-plus-plus",
+   "entertainment-hub",
+   "hacktoberfest",
+   "home-theater",
+   "ios",
+   "kodi",
+   "linux",
+   "macos",
+   "media-center",
+   "media-player",
+   "multimedia",
+   "python",
+   "windows-desktop",
+   "windows-uwp",
+   "xbmc",
+   "xml"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "rothgar/awesome-tuis",
+  "htmlUrl": "https://github.com/rothgar/awesome-tuis",
+  "description": "List of projects that provide terminal user interfaces",
+  "language": null,
+  "license": null,
+  "stars": 21208,
+  "archived": false,
+  "pushedAt": "2026-12-03T16:23:09Z",
+  "topics": [],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "AaronFeng753/Waifu2x-Extension-GUI",
+  "htmlUrl": "https://github.com/AaronFeng753/Waifu2x-Extension-GUI",
+  "description": "Video, Image and GIF upscale/enlarge(Super-Resolution) and Video frame interpolation. Achieved with Waifu2x,  Real-ESRGAN, Real-CUGAN, RTX Video Super Resolution VSR, SRMD, RealSR, Anime4K, RIFE, IFRN",
+  "language": "C++",
+  "license": "NOASSERTION",
+  "stars": 17304,
+  "archived": false,
+  "pushedAt": "2026-12-02T14:20:56Z",
+  "topics": [
+   "anime",
+   "anime4k",
+   "esrgan",
+   "frame-interpolation",
+   "image-enlarger",
+   "ncnn",
+   "noise-reduction",
+   "rtx-video-super-resolution",
+   "rtx-vsr",
+   "super-resolution",
+   "upscaling",
+   "video",
+   "video-enlarger",
+   "video-frame-interpolation",
+   "video-interpolation",
+   "video-processing",
+   "video-super-resolution",
+   "vulkan",
+   "waifu2x",
+   "waifu2x-ncnn-vulkan"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "video-dev/hls.js",
+  "htmlUrl": "https://github.com/video-dev/hls.js",
+  "description": "HLS.js is a JavaScript library that plays HLS in browsers with support for MSE.",
+  "language": "TypeScript",
+  "license": "NOASSERTION",
+  "stars": 17085,
+  "archived": false,
+  "pushedAt": "2026-12-08T01:05:06Z",
+  "topics": [
+   "ecmascript6",
+   "hacktoberfest",
+   "hls",
+   "hlsjs",
+   "html5",
+   "http-live-streaming",
+   "javascript",
+   "mediasource",
+   "mediasource-extensions",
+   "native-hls",
+   "playback",
+   "player",
+   "stream",
+   "streaming",
+   "video",
+   "video-streaming"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "public-api-lists/public-api-lists",
+  "htmlUrl": "https://github.com/public-api-lists/public-api-lists",
+  "description": "A curated list of free public APIs — searchable, community-maintained, with a free JSON API.",
+  "language": null,
+  "license": "MIT",
+  "stars": 16545,
+  "archived": false,
+  "pushedAt": "2026-09-14T07:19:57Z",
+  "topics": [
+   "api",
+   "api-list",
+   "apis",
+   "awesome",
+   "awesome-list",
+   "beginner-friendly",
+   "collection",
+   "curated-list",
+   "developer-resources",
+   "developer-tools",
+   "free-api",
+   "hacktoberfest",
+   "json-api",
+   "list",
+   "open-data",
+   "open-source",
+   "public-api",
+   "public-apis",
+   "resource",
+   "rest-api"
+  ],
+  "categories": [
+   "A-metadata",
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "seerr-team/seerr",
+  "htmlUrl": "https://github.com/seerr-team/seerr",
+  "description": "Open-source media request and discovery manager for Jellyfin, Plex, and Emby.",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 13464,
+  "archived": false,
+  "pushedAt": "2026-12-08T06:09:35Z",
+  "topics": [
+   "docker",
+   "emby",
+   "jellyfin",
+   "movie",
+   "notifications",
+   "nzb",
+   "plex",
+   "radarr",
+   "sonarr",
+   "tv"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "unicodeveloper/awesome-nextjs",
+  "htmlUrl": "https://github.com/unicodeveloper/awesome-nextjs",
+  "description": ":notebook_with_decorative_cover: :books: A curated list of awesome resources : books, videos, articles about using Next.js (A minimalistic framework for universal server-rendered React applications) ",
+  "language": null,
+  "license": null,
+  "stars": 11108,
+  "archived": false,
+  "pushedAt": "2026-11-02T17:22:34Z",
+  "topics": [
+   "awesome-list",
+   "framework",
+   "isomorphic",
+   "javascript",
+   "nextjs",
+   "reactjs",
+   "routing",
+   "server-side-rendering",
+   "tutorials",
+   "universal"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "Const-me/Whisper",
+  "htmlUrl": "https://github.com/Const-me/Whisper",
+  "description": "High-performance GPGPU inference of OpenAI's Whisper automatic speech recognition (ASR) model",
+  "language": "C++",
+  "license": "MPL-2.0",
+  "stars": 10724,
+  "archived": false,
+  "pushedAt": "2026-09-22T15:47:38Z",
+  "topics": [],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "awesome-jellyfin/awesome-jellyfin",
+  "htmlUrl": "https://github.com/awesome-jellyfin/awesome-jellyfin",
+  "description": "A Collection of Awesome Jellyfin Plugins, Themes, Guides and More!",
+  "language": "Go Template",
+  "license": "CC0-1.0",
+  "stars": 10091,
+  "archived": false,
+  "pushedAt": "2026-12-01T09:50:13Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "jellyfin"
+  ],
+  "categories": [
+   "B-anime",
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "marcelscruz/public-apis",
+  "htmlUrl": "https://github.com/marcelscruz/public-apis",
+  "description": "A collaborative list of public APIs for developers",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 9820,
+  "archived": false,
+  "pushedAt": "2026-12-08T11:21:21Z",
+  "topics": [
+   "apis",
+   "awesome",
+   "awesome-list",
+   "hacktoberfest",
+   "lists",
+   "open-source",
+   "public-api",
+   "public-apis",
+   "resources"
+  ],
+  "categories": [
+   "A-metadata",
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "rfordatascience/tidytuesday",
+  "htmlUrl": "https://github.com/rfordatascience/tidytuesday",
+  "description": "Official repo for the #tidytuesday project",
+  "language": "HTML",
+  "license": "CC0-1.0",
+  "stars": 8535,
+  "archived": false,
+  "pushedAt": "2026-12-08T02:00:54Z",
+  "topics": [],
+  "categories": [
+   "A-metadata"
+  ]
+ },
+ {
+  "fullName": "shaka-project/shaka-player",
+  "htmlUrl": "https://github.com/shaka-project/shaka-player",
+  "description": "JavaScript player library / DASH & HLS client / MSE-EME player",
+  "language": "JavaScript",
+  "license": "Apache-2.0",
+  "stars": 8294,
+  "archived": false,
+  "pushedAt": "2026-12-07T18:22:11Z",
+  "topics": [],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "ddean2009/MoneyPrinterPlus",
+  "htmlUrl": "https://github.com/ddean2009/MoneyPrinterPlus",
+  "description": "AI一键批量生成各类短视频,自动批量混剪短视频,自动把视频发布到抖音,快手,小红书,视频号上,赚钱从来没有这么容易过! 支持本地语音模型chatTTS,fasterwhisper,GPTSoVITS,支持云语音：Azure,阿里云,腾讯云。支持Stable diffusion,comfyUI直接AI生图。Generate short videos with one click using AI L",
+  "language": "Python",
+  "license": "GPL-3.0",
+  "stars": 7426,
+  "archived": false,
+  "pushedAt": "2025-03-07T09:17:07Z",
+  "topics": [],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "jellyfin/jellyfin-desktop",
+  "htmlUrl": "https://github.com/jellyfin/jellyfin-desktop",
+  "description": "Jellyfin Desktop Client",
+  "language": "C++",
+  "license": "GPL-2.0",
+  "stars": 6144,
+  "archived": false,
+  "pushedAt": "2026-12-05T10:30:30Z",
+  "topics": [
+   "jellyfin",
+   "jellyfin-client"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "hzwer/ECCV2022-RIFE",
+  "htmlUrl": "https://github.com/hzwer/ECCV2022-RIFE",
+  "description": "ECCV2022 - Real-Time Intermediate Flow Estimation for Video Frame Interpolation",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 5766,
+  "archived": false,
+  "pushedAt": "2025-09-10T06:32:03Z",
+  "topics": [
+   "aigc",
+   "computer-vision",
+   "deep-learning",
+   "slomo-filter",
+   "video-interpolation"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "MahmoudAshraf97/whisper-diarization",
+  "htmlUrl": "https://github.com/MahmoudAshraf97/whisper-diarization",
+  "description": "Automatic Speech Recognition with Speaker Diarization based on OpenAI Whisper",
+  "language": "Jupyter Notebook",
+  "license": "BSD-2-Clause",
+  "stars": 5677,
+  "archived": false,
+  "pushedAt": "2026-08-15T09:11:27Z",
+  "topics": [
+   "asr",
+   "speaker-diarization",
+   "speech",
+   "speech-recognition",
+   "speech-to-text",
+   "whisper"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "Dash-Industry-Forum/dash.js",
+  "htmlUrl": "https://github.com/Dash-Industry-Forum/dash.js",
+  "description": "A reference client implementation for the playback of MPEG DASH via Javascript and compliant browsers.",
+  "language": "JavaScript",
+  "license": "NOASSERTION",
+  "stars": 5557,
+  "archived": false,
+  "pushedAt": "2026-12-06T18:02:17Z",
+  "topics": [
+   "abr",
+   "adaptive-bitrate-streaming",
+   "cmaf",
+   "dash",
+   "drm",
+   "eme",
+   "encrypted-media-extensions",
+   "javascript",
+   "media-source-extensions",
+   "mss",
+   "smooth-streaming",
+   "video"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "streamyfin/streamyfin",
+  "htmlUrl": "https://github.com/streamyfin/streamyfin",
+  "description": "A modern Jellyfin client built with Expo",
+  "language": "TypeScript",
+  "license": "MPL-2.0",
+  "stars": 5412,
+  "archived": false,
+  "pushedAt": "2026-12-08T12:50:05Z",
+  "topics": [
+   "android",
+   "androidtv",
+   "appletv",
+   "ios",
+   "jellyfin",
+   "jellyfin-client",
+   "streaming-client"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "adrianhajdin/project_mern_memories",
+  "htmlUrl": "https://github.com/adrianhajdin/project_mern_memories",
+  "description": "This is a code repository for the corresponding video tutorial. Using React, Node.js, Express & MongoDB you'll learn how to build a Full Stack MERN Application - from start to finish. The App is calle",
+  "language": "JavaScript",
+  "license": null,
+  "stars": 5122,
+  "archived": false,
+  "pushedAt": "2024-10-29T08:38:26Z",
+  "topics": [
+   "expressjs",
+   "mongodb",
+   "nodejs",
+   "reactjs",
+   "redux"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "HaveAGitGat/Tdarr",
+  "htmlUrl": "https://github.com/HaveAGitGat/Tdarr",
+  "description": "Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking (Windows, macOS, Linux & Docker)",
+  "language": "Makefile",
+  "license": "NOASSERTION",
+  "stars": 4427,
+  "archived": false,
+  "pushedAt": "2026-12-02T08:06:34Z",
+  "topics": [
+   "audio",
+   "automation",
+   "ffmpeg",
+   "handbrake",
+   "transcode",
+   "video"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "lycheeverse/lychee",
+  "htmlUrl": "https://github.com/lycheeverse/lychee",
+  "description": "⚡ Fast, async, stream-based link checker written in Rust. Finds broken URLs and mail addresses inside Markdown, HTML, reStructuredText, websites and more!",
+  "language": "Rust",
+  "license": "Apache-2.0",
+  "stars": 4189,
+  "archived": false,
+  "pushedAt": "2026-12-07T12:45:58Z",
+  "topics": [
+   "broken-links",
+   "check",
+   "link",
+   "link-checker",
+   "link-checkers",
+   "link-checking",
+   "validator"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "huggingface/distil-whisper",
+  "htmlUrl": "https://github.com/huggingface/distil-whisper",
+  "description": "Distilled variant of Whisper for speech recognition. 6x faster, 50% smaller, within 1% word error rate.",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 4116,
+  "archived": false,
+  "pushedAt": "2025-01-08T10:09:47Z",
+  "topics": [
+   "audio",
+   "speech-recognition",
+   "whisper"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "gramantin/awesome-rails",
+  "htmlUrl": "https://github.com/gramantin/awesome-rails",
+  "description": "A curated list of awesome things related to Ruby on Rails",
+  "language": null,
+  "license": "MIT",
+  "stars": 3940,
+  "archived": false,
+  "pushedAt": "2026-12-03T11:47:24Z",
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "opensource-apps",
+   "rails"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "FuzzyGrim/Yamtrack",
+  "htmlUrl": "https://github.com/FuzzyGrim/Yamtrack",
+  "description": "A self hosted media tracker.",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "stars": 3908,
+  "archived": false,
+  "pushedAt": "2026-12-08T09:35:13Z",
+  "topics": [
+   "django",
+   "docker",
+   "docker-compose",
+   "media-tracker",
+   "postgresql",
+   "self-hosted",
+   "sqlite",
+   "tailwindcss"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "dl0312/open-apis-korea",
+  "htmlUrl": "https://github.com/dl0312/open-apis-korea",
+  "description": "🇰🇷  한국어 사용자를 위한 서비스에 사용하기 위한 오픈 API 모음",
+  "language": "Python",
+  "license": null,
+  "stars": 3875,
+  "archived": false,
+  "pushedAt": "2026-07-28T04:32:42Z",
+  "topics": [
+   "api",
+   "docs",
+   "korea",
+   "korean",
+   "open-api",
+   "public-api"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "nihui/waifu2x-ncnn-vulkan",
+  "htmlUrl": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+  "description": "waifu2x converter ncnn version, runs fast on intel / amd / nvidia / apple-silicon GPU with vulkan",
+  "language": "C++",
+  "license": "MIT",
+  "stars": 3527,
+  "archived": false,
+  "pushedAt": "2026-04-13T16:04:51Z",
+  "topics": [
+   "amd",
+   "gpu",
+   "intel",
+   "linux",
+   "macos",
+   "ncnn",
+   "nvidia",
+   "vulkan",
+   "waifu2x",
+   "windows"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "cirosantilli/china-dictatorship",
+  "htmlUrl": "https://github.com/cirosantilli/china-dictatorship",
+  "description": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends who live in China and have real name on ac",
+  "language": "HTML",
+  "license": "CC-BY-SA-4.0",
+  "stars": 3400,
+  "archived": false,
+  "pushedAt": "2026-02-05T07:59:11Z",
+  "topics": [
+   "996",
+   "censorship",
+   "censorship-circumvention",
+   "china",
+   "china-dictatorship",
+   "chinese-communist-party",
+   "covid-19",
+   "covid-19-china",
+   "dictator",
+   "dictatorship",
+   "falun-gong",
+   "gfw",
+   "great-firewall",
+   "human-rights",
+   "shadowsocks",
+   "socks5",
+   "tiananmen",
+   "totalitarian",
+   "xi-jinping",
+   "xinjiang"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "xenova/whisper-web",
+  "htmlUrl": "https://github.com/xenova/whisper-web",
+  "description": "ML-powered speech recognition directly in your browser",
+  "language": "TypeScript",
+  "license": null,
+  "stars": 3345,
+  "archived": false,
+  "pushedAt": "2024-10-01T11:32:32Z",
+  "topics": [
+   "javascript",
+   "transformers",
+   "whisper"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "Purfview/whisper-standalone-win",
+  "htmlUrl": "https://github.com/Purfview/whisper-standalone-win",
+  "description": "Whisper & Faster-Whisper standalone executables for those who don't want to bother with Python. ",
+  "language": null,
+  "license": null,
+  "stars": 3265,
+  "archived": false,
+  "pushedAt": "2025-11-07T19:21:55Z",
+  "topics": [
+   "asr",
+   "ctranslate2",
+   "diarization",
+   "faster-whisper",
+   "openai",
+   "speaker-diarization",
+   "speech-recognition",
+   "speech-to-text",
+   "subtitles",
+   "transcriber",
+   "uvr",
+   "vocal-extractor",
+   "whisper",
+   "whisper-faster",
+   "whisperx"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "fluttergems/awesome-open-source-flutter-apps",
+  "htmlUrl": "https://github.com/fluttergems/awesome-open-source-flutter-apps",
+  "description": "A curated list of awesome open source Flutter apps",
+  "language": "Dart",
+  "license": "MIT",
+  "stars": 3207,
+  "archived": false,
+  "pushedAt": "2026-10-10T16:45:55Z",
+  "topics": [
+   "flutter",
+   "flutter-app",
+   "flutter-apps",
+   "flutter-desktop",
+   "flutter-examples",
+   "flutter-project",
+   "flutter-projects",
+   "flutter-ui",
+   "flutter-web",
+   "gssoc",
+   "hacktoberfest"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "CheshireCC/faster-whisper-GUI",
+  "htmlUrl": "https://github.com/CheshireCC/faster-whisper-GUI",
+  "description": "faster_whisper GUI with PySide6",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "stars": 2999,
+  "archived": false,
+  "pushedAt": "2026-08-25T17:07:07Z",
+  "topics": [
+   "asr",
+   "faster-whisper",
+   "openai",
+   "transcribe",
+   "vad",
+   "voice-transcription",
+   "whisper",
+   "whisperx"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "TransWithAI/Faster-Whisper-TransWithAI-ChickenRice",
+  "htmlUrl": "https://github.com/TransWithAI/Faster-Whisper-TransWithAI-ChickenRice",
+  "description": "",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 2673,
+  "archived": false,
+  "pushedAt": "2026-07-05T03:47:58Z",
+  "topics": [],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "videojs/http-streaming",
+  "htmlUrl": "https://github.com/videojs/http-streaming",
+  "description": "HLS, DASH, and future HTTP streaming protocols library for video.js",
+  "language": "JavaScript",
+  "license": "NOASSERTION",
+  "stars": 2668,
+  "archived": false,
+  "pushedAt": "2026-11-23T14:17:44Z",
+  "topics": [],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "tumuyan/RealSR-NCNN-Android",
+  "htmlUrl": "https://github.com/tumuyan/RealSR-NCNN-Android",
+  "description": "An Android application for super-resolution & interpolation. Contains RealSR-NCNN, SRMD-NCNN, RealCUGAN-NCNN, Real-ESRGAN-NCNN, Waifu2x-NCNN, Anime4kcpp, nearest, bilinear, bicubic, AVIR...",
+  "language": "C++",
+  "license": "NOASSERTION",
+  "stars": 2227,
+  "archived": false,
+  "pushedAt": "2026-05-30T08:52:28Z",
+  "topics": [
+   "android",
+   "anime4k",
+   "image-processing",
+   "interpolation",
+   "lanczos",
+   "mnn",
+   "ncnn",
+   "real-cugan",
+   "real-esrgan",
+   "realsr",
+   "srmd",
+   "super-resolution",
+   "waifu2x"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "gege-circle/.github",
+  "htmlUrl": "https://github.com/gege-circle/.github",
+  "description": "这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙伴们在此讨论趣事。This is GitHub grassland, and the community place for Gege circle lovers, mainly discusses anime, games, technology, lifing and other t",
+  "language": null,
+  "license": null,
+  "stars": 2146,
+  "archived": false,
+  "pushedAt": "2025-10-04T07:56:18Z",
+  "topics": [
+   "a-soul",
+   "acfun",
+   "bilibili",
+   "china",
+   "gege-circle",
+   "message-board",
+   "vtuber",
+   "vup"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "vapoursynth/vapoursynth",
+  "htmlUrl": "https://github.com/vapoursynth/vapoursynth",
+  "description": "A video processing framework with simplicity in mind",
+  "language": "C++",
+  "license": "LGPL-2.1",
+  "stars": 2141,
+  "archived": false,
+  "pushedAt": "2026-12-05T20:13:11Z",
+  "topics": [],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "rosenbjerg/FFMpegCore",
+  "htmlUrl": "https://github.com/rosenbjerg/FFMpegCore",
+  "description": "A .NET FFMpeg/FFProbe wrapper for easily integrating media analysis and conversion into your C# applications",
+  "language": "C#",
+  "license": "MIT",
+  "stars": 2111,
+  "archived": false,
+  "pushedAt": "2026-11-07T10:04:19Z",
+  "topics": [
+   "analysis",
+   "audio",
+   "conversion",
+   "ffmpeg",
+   "ffprobe",
+   "video"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "stevenvachon/broken-link-checker",
+  "htmlUrl": "https://github.com/stevenvachon/broken-link-checker",
+  "description": "Find broken links, missing images, etc within your HTML.",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 2080,
+  "archived": false,
+  "pushedAt": "2026-09-07T12:39:18Z",
+  "topics": [
+   "html5",
+   "http",
+   "link-checker",
+   "links",
+   "nodejs",
+   "seo",
+   "urls",
+   "whatwg"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "JimLiu/baocut",
+  "htmlUrl": "https://github.com/JimLiu/baocut",
+  "description": "BaoCut: an AI video agent with an editable timeline. Transcribe, subtitle, translate, dub, cut and animate.",
+  "language": "TypeScript",
+  "license": "NOASSERTION",
+  "stars": 1961,
+  "archived": false,
+  "pushedAt": "2026-12-06T22:13:06Z",
+  "topics": [
+   "agent-skill",
+   "claude-code",
+   "codex",
+   "macos",
+   "skills",
+   "subtitles",
+   "transcription"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "x007xyz/flycut-caption",
+  "htmlUrl": "https://github.com/x007xyz/flycut-caption",
+  "description": "A complete video subtitle editing React component with AI-powered speech recognition and visual editing capabilities.",
+  "language": "TypeScript",
+  "license": "NOASSERTION",
+  "stars": 1785,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:52:22Z",
+  "topics": [],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "C0nw0nk/Nginx-Lua-Anti-DDoS",
+  "htmlUrl": "https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS",
+  "description": "A Anti-DDoS script to protect Nginx web servers using Lua with a HTML Javascript based authentication puzzle inspired by Cloudflare I am under attack mode an Anti-DDoS authentication page protect your",
+  "language": "Lua",
+  "license": "MIT",
+  "stars": 1681,
+  "archived": false,
+  "pushedAt": "2026-10-16T17:39:59Z",
+  "topics": [
+   "anti-ddos",
+   "anti-ddos-script",
+   "antiddos",
+   "cloudflare",
+   "ddos",
+   "ddos-attack",
+   "ddos-attacks",
+   "ddos-mitigation",
+   "denial-of-service",
+   "distributed-denial-of-service",
+   "dos",
+   "exploit",
+   "html",
+   "javascript",
+   "lua",
+   "nginx-lua",
+   "protection",
+   "security",
+   "traffic",
+   "waf"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "TransparentLC/realesrgan-gui",
+  "htmlUrl": "https://github.com/TransparentLC/realesrgan-gui",
+  "description": "实用、美观的 Real-ESRGAN 图形界面，同时支持 Windows、Ubuntu 和 macOS 平台。现在也支持 Real-CUGAN 了！(Cross-platform GUI for image upscaler Real-ESRGAN with additional features. Now with Real-CUGAN support!)",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "stars": 1566,
+  "archived": false,
+  "pushedAt": "2026-05-02T15:45:25Z",
+  "topics": [
+   "cross-platform",
+   "gui",
+   "image-enlarger",
+   "real-esrgan",
+   "super-resolution",
+   "upscaling"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "soruly/awesome-acg",
+  "htmlUrl": "https://github.com/soruly/awesome-acg",
+  "description": "A curated list of awesome technologies related to Anime, Comic and Games",
+  "language": null,
+  "license": "CC0-1.0",
+  "stars": 1485,
+  "archived": false,
+  "pushedAt": "2026-12-08T05:57:28Z",
+  "topics": [
+   "anime",
+   "awesome",
+   "awesome-list"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "JustinBeckwith/linkinator",
+  "htmlUrl": "https://github.com/JustinBeckwith/linkinator",
+  "description": "Broken link checker that crawls websites and validates links. Find broken links, dead links, and invalid URLs in websites, documentation, and local files. Perfect for SEO audits and CI/CD.",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 1294,
+  "archived": false,
+  "pushedAt": "2026-12-07T23:53:57Z",
+  "topics": [
+   "404",
+   "broken-link-checker",
+   "broken-links",
+   "ci-cd",
+   "dead-links",
+   "html",
+   "link-checker",
+   "link-validator",
+   "nodejs",
+   "seo",
+   "seo-tools",
+   "testing",
+   "typescript",
+   "url-validator",
+   "web-crawler",
+   "website-crawler"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "libass/libass",
+  "htmlUrl": "https://github.com/libass/libass",
+  "description": "libass is a portable subtitle renderer for the ASS/SSA (Advanced Substation Alpha/Substation Alpha) subtitle format.",
+  "language": "C",
+  "license": "ISC",
+  "stars": 1217,
+  "archived": false,
+  "pushedAt": "2026-12-08T06:03:41Z",
+  "topics": [
+   "advanced-substation-alpha",
+   "ass",
+   "c",
+   "cross-platform",
+   "libass",
+   "ssa",
+   "substation-alpha",
+   "subtitle-format",
+   "subtitle-formats",
+   "subtitles"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "jlesage/docker-handbrake",
+  "htmlUrl": "https://github.com/jlesage/docker-handbrake",
+  "description": "Docker container for HandBrake",
+  "language": "Shell",
+  "license": "MIT",
+  "stars": 1184,
+  "archived": false,
+  "pushedAt": "2026-12-05T18:11:10Z",
+  "topics": [],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "hzwer/Practical-RIFE",
+  "htmlUrl": "https://github.com/hzwer/Practical-RIFE",
+  "description": "More practical frame interpolation approach.",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 1067,
+  "archived": false,
+  "pushedAt": "2026-08-27T08:13:43Z",
+  "topics": [],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "isaacbernat/netflix-to-srt",
+  "htmlUrl": "https://github.com/isaacbernat/netflix-to-srt",
+  "description": "Rip, extract and convert subtitles to .srt closed captions from .xml/dfxp/ttml and .vtt/WebVTT (e.g. Netflix, YouTube)",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 871,
+  "archived": false,
+  "pushedAt": "2026-04-22T09:28:11Z",
+  "topics": [
+   "closed-captioning",
+   "closed-captions",
+   "dfxp",
+   "hacktoberfest",
+   "javascript",
+   "js",
+   "netflix",
+   "python",
+   "python3",
+   "regex",
+   "srt",
+   "subrip",
+   "subtitle",
+   "subtitles",
+   "vtt",
+   "vtt-to-srt",
+   "webvtt",
+   "youtube",
+   "youtube-dl"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "Sandmann79/xbmc",
+  "htmlUrl": "https://github.com/Sandmann79/xbmc",
+  "description": "Prime Video Addon for Kodi Media Center",
+  "language": "Python",
+  "license": "GPL-3.0",
+  "stars": 823,
+  "archived": false,
+  "pushedAt": "2026-12-07T22:04:54Z",
+  "topics": [
+   "addon",
+   "kodi",
+   "streaming"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "TheNickOfTime/handbrake-web",
+  "htmlUrl": "https://github.com/TheNickOfTime/handbrake-web",
+  "description": "A self-hosted platform to use HandBrake on your headless devices via a bespoke web interface. Harness the processing power of multiple devices to work on a single queue.",
+  "language": "TypeScript",
+  "license": "AGPL-3.0",
+  "stars": 810,
+  "archived": false,
+  "pushedAt": "2026-03-27T02:31:22Z",
+  "topics": [
+   "docker",
+   "foss",
+   "handbrake",
+   "nodejs",
+   "react",
+   "self-hosted",
+   "typescript",
+   "video-processing",
+   "video-transcoding"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "asticode/go-astisub",
+  "htmlUrl": "https://github.com/asticode/go-astisub",
+  "description": "Manipulate subtitles in GO (.srt, .ssa/.ass, .stl, .ttml, .vtt (webvtt), teletext, etc.)",
+  "language": "Go",
+  "license": "MIT",
+  "stars": 728,
+  "archived": false,
+  "pushedAt": "2026-12-02T11:07:42Z",
+  "topics": [
+   "go",
+   "golang",
+   "golang-library",
+   "srt",
+   "stl",
+   "subtitle",
+   "ttml",
+   "webvtt"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "HaveAGitGat/HBBatchBeast",
+  "htmlUrl": "https://github.com/HaveAGitGat/HBBatchBeast",
+  "description": "A free GUI application for HandBrake and FFmpeg/FFprobe with an emphasis on batch conversion (including recursive folder scans and folder watching) -Windows, macOS, Linux & Docker",
+  "language": "HTML",
+  "license": "GPL-3.0",
+  "stars": 707,
+  "archived": false,
+  "pushedAt": "2026-05-11T07:46:19Z",
+  "topics": [],
+  "categories": [
+   "E-processing",
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "FFMS/ffms2",
+  "htmlUrl": "https://github.com/FFMS/ffms2",
+  "description": "An FFmpeg based source library and Avisynth/VapourSynth plugin for easy frame accurate access",
+  "language": "C++",
+  "license": "NOASSERTION",
+  "stars": 664,
+  "archived": false,
+  "pushedAt": "2026-04-27T14:26:19Z",
+  "topics": [],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "75lb/handbrake-js",
+  "htmlUrl": "https://github.com/75lb/handbrake-js",
+  "description": "Video encoding / transcoding / converting for node.js",
+  "language": "JavaScript",
+  "license": "NOASSERTION",
+  "stars": 589,
+  "archived": false,
+  "pushedAt": "2026-11-24T15:15:05Z",
+  "topics": [
+   "batch",
+   "ffmpeg",
+   "handbrake",
+   "javascript",
+   "nodejs",
+   "video",
+   "video-encoding"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "kokorin/Jaffree",
+  "htmlUrl": "https://github.com/kokorin/Jaffree",
+  "description": "Java ffmpeg and ffprobe command-line wrapper",
+  "language": "Java",
+  "license": "Apache-2.0",
+  "stars": 552,
+  "archived": false,
+  "pushedAt": "2026-03-17T12:53:10Z",
+  "topics": [
+   "ffmpeg",
+   "ffprobe",
+   "java",
+   "video",
+   "wrapper"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "lycheeverse/lychee-action",
+  "htmlUrl": "https://github.com/lycheeverse/lychee-action",
+  "description": "Github action to check for broken links in Markdown, HTML, and text files using lychee, a fast link checker written in Rust.",
+  "language": "Shell",
+  "license": "Apache-2.0",
+  "stars": 534,
+  "archived": false,
+  "pushedAt": "2026-07-09T16:03:07Z",
+  "topics": [
+   "action",
+   "continuous-integration",
+   "github-actions",
+   "link-checker"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "akFace/mpv.config",
+  "htmlUrl": "https://github.com/akFace/mpv.config",
+  "description": "The configuration file of the mpv player supports Windows, macOS, Linux & Multiple shaders, Anime4K/FSRCNNX/CuNNy/ArtCNN, VapourSynth, SVP | mpv播放器配置整合包懒人版&液态玻璃主题皮肤(theme | skin) 轻量级/支持全网弹幕/在线字幕/插帧/补帧",
+  "language": "GLSL",
+  "license": "LGPL-2.1",
+  "stars": 529,
+  "archived": false,
+  "pushedAt": "2026-11-28T05:25:37Z",
+  "topics": [
+   "anime4k",
+   "cunny",
+   "fsrcnnx",
+   "liquid-glass",
+   "lite",
+   "media-player",
+   "mpv",
+   "mpv-config",
+   "mpv-gui",
+   "mpv-skin",
+   "mpvnet",
+   "osc",
+   "svpflow"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "chintan9/plyr-react",
+  "htmlUrl": "https://github.com/chintan9/plyr-react",
+  "description": "A simple, accessible and customisable react media player for Video, Audio, YouTube and Vimeo",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 525,
+  "archived": false,
+  "pushedAt": "2026-10-30T19:12:52Z",
+  "topics": [
+   "accessibility",
+   "hacktoberfest",
+   "hook",
+   "javascript",
+   "media",
+   "player",
+   "plyr",
+   "react",
+   "react-hook",
+   "react-hooks",
+   "reactjs",
+   "typescript",
+   "video",
+   "vimeo",
+   "youtube"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "Ch00k/ffmpy",
+  "htmlUrl": "https://github.com/Ch00k/ffmpy",
+  "description": "Pythonic interface for FFmpeg/FFprobe command line",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 521,
+  "archived": false,
+  "pushedAt": "2025-11-11T06:23:28Z",
+  "topics": [
+   "ffmpeg",
+   "ffmpeg-wrapper",
+   "ffprobe",
+   "transcoding",
+   "wrapper"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "hadley/plyr",
+  "htmlUrl": "https://github.com/hadley/plyr",
+  "description": "A R package for splitting, applying and combining large problems into simpler problems",
+  "language": "R",
+  "license": "NOASSERTION",
+  "stars": 504,
+  "archived": false,
+  "pushedAt": "2024-11-06T16:18:00Z",
+  "topics": [],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "AmusementClub/vs-mlrt",
+  "htmlUrl": "https://github.com/AmusementClub/vs-mlrt",
+  "description": "Efficient CPU/GPU ML Runtimes for VapourSynth (with built-in support for waifu2x, DPIR, RealESRGANv2/v3, Real-CUGAN, RIFE, SCUNet, ArtCNN and more!)",
+  "language": "C++",
+  "license": "GPL-3.0",
+  "stars": 494,
+  "archived": false,
+  "pushedAt": "2026-11-19T02:47:53Z",
+  "topics": [
+   "artificial-intelligence",
+   "cuda",
+   "deep-learning",
+   "directml",
+   "dpir",
+   "gpu",
+   "migraphx",
+   "ncnn",
+   "neural-network",
+   "onnx",
+   "onnxruntime",
+   "openvino",
+   "real-cugan",
+   "real-esrgan",
+   "rife",
+   "tensorrt",
+   "vapoursynth",
+   "vulkan",
+   "waifu2x"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "URUWorks/TeroSubtitler",
+  "htmlUrl": "https://github.com/URUWorks/TeroSubtitler",
+  "description": "Tero Subtitler is an open source, cross-platform, and free subtitle editing software.",
+  "language": "Pascal",
+  "license": "MPL-2.0",
+  "stars": 477,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:42:26Z",
+  "topics": [
+   "ai",
+   "audio-to-text",
+   "blu-ray",
+   "captions",
+   "editor",
+   "ffmpeg",
+   "free",
+   "linux",
+   "macos",
+   "mpv",
+   "open-source",
+   "smpte",
+   "subtitle-editor",
+   "subtitler",
+   "subtitles",
+   "tero",
+   "transcription",
+   "whisper",
+   "windows",
+   "yt-dlp"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "tkarabela/pysubs2",
+  "htmlUrl": "https://github.com/tkarabela/pysubs2",
+  "description": "A Python library for editing subtitle files",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 461,
+  "archived": false,
+  "pushedAt": "2026-11-10T23:08:49Z",
+  "topics": [
+   "closed-captions",
+   "microdvd",
+   "mpl2",
+   "openai-whisper",
+   "python",
+   "sami",
+   "srt",
+   "substation-alpha",
+   "subtitles",
+   "subtitles-parsing",
+   "ttml",
+   "webvtt"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "serverlesspub/ffmpeg-aws-lambda-layer",
+  "htmlUrl": "https://github.com/serverlesspub/ffmpeg-aws-lambda-layer",
+  "description": "FFmpeg/FFprobe AWS Lambda layer",
+  "language": "JavaScript",
+  "license": "NOASSERTION",
+  "stars": 439,
+  "archived": false,
+  "pushedAt": "2024-06-05T12:57:10Z",
+  "topics": [
+   "aws-lambda",
+   "claudiajs",
+   "ffmpeg",
+   "serverless"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "notepower2k1/CapCap",
+  "htmlUrl": "https://github.com/notepower2k1/CapCap",
+  "description": "CapCap is a Windows desktop app for short-form video localization and dubbing. It brings transcription, translation, subtitle styling, voice generation, timeline editing, preview, and export into a si",
+  "language": "Python",
+  "license": "Apache-2.0",
+  "stars": 424,
+  "archived": false,
+  "pushedAt": "2026-12-07T15:44:05Z",
+  "topics": [
+   "ai",
+   "capcap",
+   "capcut",
+   "dubbing",
+   "ffmpeg",
+   "free",
+   "local",
+   "local-ai",
+   "opensource",
+   "speech-to-text",
+   "text-to-speech",
+   "video-transcription",
+   "video-translation",
+   "voice-cloning",
+   "windows"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "styler00dollar/VSGAN-tensorrt-docker",
+  "htmlUrl": "https://github.com/styler00dollar/VSGAN-tensorrt-docker",
+  "description": "Using VapourSynth with super resolution and interpolation models and speeding them up with TensorRT.",
+  "language": "Python",
+  "license": "BSD-3-Clause",
+  "stars": 360,
+  "archived": false,
+  "pushedAt": "2026-11-29T04:01:05Z",
+  "topics": [],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "DanCooper/Ember-MM-Newscraper",
+  "htmlUrl": "https://github.com/DanCooper/Ember-MM-Newscraper",
+  "description": "New Ember Media Manager - The all in one media manager for Kodi and other media centers",
+  "language": "Visual Basic .NET",
+  "license": null,
+  "stars": 329,
+  "archived": false,
+  "pushedAt": "2024-06-21T08:22:11Z",
+  "topics": [],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "adultmm/AdultMediaManager",
+  "htmlUrl": "https://github.com/adultmm/AdultMediaManager",
+  "description": "Adult Media Manager is the ultimate media manager for your adult movies and videos. Organize your content for Kodi, Plex, and other media centers.",
+  "language": null,
+  "license": null,
+  "stars": 303,
+  "archived": false,
+  "pushedAt": "2026-08-28T20:51:30Z",
+  "topics": [
+   "adult-contents",
+   "media-manager",
+   "metadata-extraction"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "WINOFFRG/limeplay",
+  "htmlUrl": "https://github.com/WINOFFRG/limeplay",
+  "description": "Modern UI Library for Video Players in React. @shaka-project for player engine and @shadcn-ui for installation. Beautifully designed & accessible components, packed with hooks.",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 291,
+  "archived": false,
+  "pushedAt": "2026-11-13T21:00:41Z",
+  "topics": [
+   "dash",
+   "drm",
+   "headless",
+   "hls",
+   "library",
+   "modern",
+   "player",
+   "reactjs",
+   "shadcn",
+   "shadcn-ui",
+   "shaka-player",
+   "streaming",
+   "ui",
+   "video-player"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "xbmc/Official-Kodi-Remote-iOS",
+  "htmlUrl": "https://github.com/xbmc/Official-Kodi-Remote-iOS",
+  "description": "Full-featured remote control for XBMC Media Center.  It features library browsing, now playing informations and a direct remote control.",
+  "language": "Objective-C",
+  "license": "NOASSERTION",
+  "stars": 262,
+  "archived": false,
+  "pushedAt": "2026-12-02T06:39:42Z",
+  "topics": [
+   "hacktoberfest",
+   "kodi"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "Ivan-Ayub97/Warlock-Studio",
+  "htmlUrl": "https://github.com/Ivan-Ayub97/Warlock-Studio",
+  "description": "Suite for Windows with Real-ESRGAN, RealESRNet, RealESRAnime, BSRGAN , IRCNN, GFPGAN & RIFE. Upscaling, face restoration, frame interpolation, denoising, batch processing & GPU acceleration in one too",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 259,
+  "archived": false,
+  "pushedAt": "2026-03-17T02:53:00Z",
+  "topics": [
+   "artificial-intelligence",
+   "esrgan",
+   "face-restoration",
+   "ffmpeg",
+   "gfpgan",
+   "image-processing",
+   "machine-learning",
+   "onnx",
+   "onnx-models",
+   "python",
+   "python3",
+   "real-esrgan",
+   "rife",
+   "upscale-video",
+   "upscalerimage",
+   "upscaling",
+   "video",
+   "video-interpolation",
+   "windows"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "sandflow/ttconv",
+  "htmlUrl": "https://github.com/sandflow/ttconv",
+  "description": "Subtitle conversion library and CLI tool. Converts between STL, SRT, TTML, SCC, TTML and WebVTT files.",
+  "language": "Python",
+  "license": "BSD-2-Clause",
+  "stars": 242,
+  "archived": false,
+  "pushedAt": "2026-11-27T21:53:51Z",
+  "topics": [
+   "608",
+   "708",
+   "caption",
+   "converter",
+   "ebu-stl",
+   "format",
+   "imsc",
+   "scc",
+   "smpte-tt",
+   "srt",
+   "stl",
+   "ttml",
+   "webvtt"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "glut23/webvtt-py",
+  "htmlUrl": "https://github.com/glut23/webvtt-py",
+  "description": "Read, write, convert and segment WebVTT caption files in Python.",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 238,
+  "archived": false,
+  "pushedAt": "2026-12-06T11:10:01Z",
+  "topics": [
+   "captions",
+   "hls",
+   "python",
+   "sbv",
+   "srt",
+   "subtitles",
+   "subtitles-parsing",
+   "webvtt"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "captioning/captioning",
+  "htmlUrl": "https://github.com/captioning/captioning",
+  "description": "A collection of tools made to help you create and edit subtitles in different formats (Subrip, WebVTT, Substation Alpha...)",
+  "language": "PHP",
+  "license": "MIT",
+  "stars": 227,
+  "archived": false,
+  "pushedAt": "2024-06-07T18:12:11Z",
+  "topics": [
+   "srt",
+   "subrip",
+   "substation-alpha",
+   "subtitle",
+   "webvtt"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "AIVFI/Video-Frame-Interpolation-Rankings-and-Video-Deblurring-Rankings",
+  "htmlUrl": "https://github.com/AIVFI/Video-Frame-Interpolation-Rankings-and-Video-Deblurring-Rankings",
+  "description": "ABME AdaFNIO AMT BiM-VFI BiT CBBD CDFI CtxSyn DBVI DC-BVFI DQBC DRVI DvP EAFI EBME EDC EDEN EDENVFI EDSC EMA-VFI FGDCN FILM FLAVR GIMM-VFI HFD HiFI H-VFI IFRNet InterpAny-Clearer IQ-VFI JNMR LADDER M2",
+  "language": null,
+  "license": null,
+  "stars": 159,
+  "archived": false,
+  "pushedAt": "2025-11-07T21:50:12Z",
+  "topics": [
+   "artificial-intelligence",
+   "awesome",
+   "computer-vision",
+   "cvpr2025",
+   "deblurring",
+   "deep-learning",
+   "frame-interpolation",
+   "interpolation",
+   "low-level-vision",
+   "machine-learning",
+   "motion-blur",
+   "motion-deblurring",
+   "restoration",
+   "rife",
+   "vapoursynth",
+   "video-deblurring",
+   "video-frame-interpolation",
+   "video-interpolation",
+   "video-processing",
+   "video-restoration"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "tidyomics/plyranges",
+  "htmlUrl": "https://github.com/tidyomics/plyranges",
+  "description": "A grammar of genomic data transformation",
+  "language": "R",
+  "license": null,
+  "stars": 155,
+  "archived": false,
+  "pushedAt": "2026-12-04T05:44:39Z",
+  "topics": [
+   "bioconductor",
+   "data-analysis",
+   "dplyr",
+   "genomic-ranges",
+   "genomics",
+   "tidy-data"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "MrUjjwalG/movi-player",
+  "htmlUrl": "https://github.com/MrUjjwalG/movi-player",
+  "description": "Open-source HTML5 video player, an alternative to Video.js, Shaka Player, JW Player and Plyr that needs no transcoding server: MKV, HEVC/H.265, AV1 and 4K HDR files play as they are, right in the brow",
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "stars": 119,
+  "archived": false,
+  "pushedAt": "2026-10-07T04:29:07Z",
+  "topics": [
+   "4k",
+   "av1",
+   "dash",
+   "ffmpeg",
+   "h265",
+   "hdr-video",
+   "hevc",
+   "hls",
+   "html5-video",
+   "media-player",
+   "mkv",
+   "mkv-player",
+   "shaka-player",
+   "subtitles",
+   "video-player",
+   "video-streaming",
+   "videojs",
+   "web-components",
+   "webassembly",
+   "webcodecs"
+  ],
+  "categories": [
+   "D-playback"
+  ]
+ },
+ {
+  "fullName": "XyLe-GBP/waifu2x-ncnn-vulkan-GUI-Edition-Reloaded",
+  "htmlUrl": "https://github.com/XyLe-GBP/waifu2x-ncnn-vulkan-GUI-Edition-Reloaded",
+  "description": "GUI-based Super-Resolution Convolutional Neural Network（SRCNN）Utility.",
+  "language": "C#",
+  "license": "MIT",
+  "stars": 108,
+  "archived": false,
+  "pushedAt": "2026-09-22T11:40:23Z",
+  "topics": [
+   "amd",
+   "csharp",
+   "ffmpeg",
+   "gui-application",
+   "intel",
+   "magick-net",
+   "multilanguage-support",
+   "net5",
+   "net6",
+   "neural-network",
+   "nvidia",
+   "opencvsharp4",
+   "radeon",
+   "real-cugan",
+   "real-esrgan",
+   "waifu2x",
+   "waifu2x-ncnn-vulkan",
+   "waifu2x-video"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "mhajder/iina-jellyfin",
+  "htmlUrl": "https://github.com/mhajder/iina-jellyfin",
+  "description": "IINA plugin for Jellyfin: browse movies, TV shows and music in a sidebar and play them in IINA, auto-download subtitles in your languages, sync playback progress and watched status, and autoplay the n",
+  "language": "JavaScript",
+  "license": "GPL-3.0",
+  "stars": 99,
+  "archived": false,
+  "pushedAt": "2026-12-07T12:11:27Z",
+  "topics": [
+   "home-media",
+   "iina",
+   "iina-plugin",
+   "javascript",
+   "jellyfin",
+   "jellyfin-client",
+   "macos",
+   "media-player",
+   "media-server",
+   "mpv",
+   "self-hosted",
+   "streaming",
+   "subtitles",
+   "video-player"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "Lasikiewicz/plekt",
+  "htmlUrl": "https://github.com/Lasikiewicz/plekt",
+  "description": "Plekt: self-hosted watch history and playstate sync across Plex, Jellyfin, Emby and Trakt, keeping watched status and resume progress in step across all your servers.",
+  "language": "JavaScript",
+  "license": "AGPL-3.0",
+  "stars": 72,
+  "archived": false,
+  "pushedAt": "2026-12-08T10:05:35Z",
+  "topics": [
+   "docker",
+   "emby",
+   "fanarttv",
+   "jellyfin",
+   "media-server",
+   "plex",
+   "self-hosted",
+   "sqlite",
+   "sync",
+   "tmdb",
+   "trakt",
+   "tvdb",
+   "watch-history"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "tonquer/sr-vulkan",
+  "htmlUrl": "https://github.com/tonquer/sr-vulkan",
+  "description": "waifu2x-ncnn-vulkan-python, use nihui/waifu2x-ncnn-vulkan",
+  "language": "C++",
+  "license": "MIT",
+  "stars": 58,
+  "archived": false,
+  "pushedAt": "2026-11-21T12:03:03Z",
+  "topics": [
+   "python",
+   "vulkan",
+   "waifu2x",
+   "waifu2x-ncnn-vulkan",
+   "waifu2x-ncnn-vulkan-python",
+   "waifu2x-vulkan"
+  ],
+  "categories": [
+   "E-processing"
+  ]
+ },
+ {
+  "fullName": "ruzickap/action-my-broken-link-checker",
+  "htmlUrl": "https://github.com/ruzickap/action-my-broken-link-checker",
+  "description": "A GitHub Action for checking broken links",
+  "language": "Shell",
+  "license": "Apache-2.0",
+  "stars": 50,
+  "archived": false,
+  "pushedAt": "2026-12-08T09:21:40Z",
+  "topics": [
+   "actions",
+   "broken-links",
+   "checker",
+   "github-action",
+   "github-actions",
+   "link-checker",
+   "link-checking",
+   "links",
+   "public",
+   "url-checker",
+   "url-checking",
+   "website"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "Ansu216/Anisu",
+  "htmlUrl": "https://github.com/Ansu216/Anisu",
+  "description": "Track anime with AniList, check the airing schedule, and more.",
+  "language": "Kotlin",
+  "license": "GPL-3.0",
+  "stars": 30,
+  "archived": false,
+  "pushedAt": "2026-12-08T12:35:26Z",
+  "topics": [],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "totigm/humanjs",
+  "htmlUrl": "https://github.com/totigm/humanjs",
+  "description": "Humanize browser automation for AI agents, QA tests, and demos. Playwright-first — record sessions to video or runnable tests, and drive it over MCP from your favorite AI.",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 30,
+  "archived": false,
+  "pushedAt": "2026-12-06T09:06:43Z",
+  "topics": [
+   "agents",
+   "ai-agents",
+   "anthropic",
+   "browser-automation",
+   "chromium",
+   "claude",
+   "cursor",
+   "e2e-testing",
+   "humanize",
+   "mcp",
+   "mcp-server",
+   "model-context-protocol",
+   "nodejs",
+   "playwright",
+   "playwright-test",
+   "qa-testing",
+   "test-automation",
+   "typescript"
+  ],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "datafloem/runcast",
+  "htmlUrl": "https://github.com/datafloem/runcast",
+  "description": "AI plugin that turns Playwright flows into demo videos and end-to-end tests, for Claude Code, Codex and Antigravity",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 19,
+  "archived": false,
+  "pushedAt": "2026-12-01T14:41:43Z",
+  "topics": [],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "robertdevore/media-copyright-scanner",
+  "htmlUrl": "https://github.com/robertdevore/media-copyright-scanner",
+  "description": "Scans the media library for filenames, title text, alt text, and description text matching common stock image patterns.",
+  "language": "PHP",
+  "license": "GPL-2.0",
+  "stars": 12,
+  "archived": false,
+  "pushedAt": "2025-02-04T01:49:48Z",
+  "topics": [],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "Lzyct/media_scanner",
+  "htmlUrl": "https://github.com/Lzyct/media_scanner",
+  "description": "Media scanner is library for scan new Media in Gallery",
+  "language": "Dart",
+  "license": "MIT",
+  "stars": 9,
+  "archived": false,
+  "pushedAt": "2026-03-08T16:07:15Z",
+  "topics": [],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "skyaara/suitecut",
+  "htmlUrl": "https://github.com/skyaara/suitecut",
+  "description": "Build narrated product videos directly from Playwright tests.",
+  "language": "C++",
+  "license": "MIT",
+  "stars": 8,
+  "archived": false,
+  "pushedAt": "2026-12-07T23:40:20Z",
+  "topics": [],
+  "categories": [
+   "H-testing"
+  ]
+ },
+ {
+  "fullName": "infinitezerone/MiniBgm",
+  "htmlUrl": "https://github.com/infinitezerone/MiniBgm",
+  "description": "A modern Bangumi (bgm.tv) on-air schedule & anime tracking client built with Jetpack Compose & KMP",
+  "language": "Kotlin",
+  "license": "MIT",
+  "stars": 5,
+  "archived": false,
+  "pushedAt": "2026-11-04T16:45:26Z",
+  "topics": [],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "LumeraD3v/assrender",
+  "htmlUrl": "https://github.com/LumeraD3v/assrender",
+  "description": "ASS/SSA subtitle renderer for Android Media3/ExoPlayer — libass rendering with full styling, fonts, and animations",
+  "language": "C",
+  "license": "Apache-2.0",
+  "stars": 5,
+  "archived": false,
+  "pushedAt": "2026-04-03T05:02:15Z",
+  "topics": [],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "Anandadevnath/Shirayuki-Closed",
+  "htmlUrl": "https://github.com/Anandadevnath/Shirayuki-Closed",
+  "description": "Shirayuki is a modern anime streaming platform with advanced search, seasonal schedules, A-Z browsing, and high-quality HLS streaming. It features multi-server support, subtitles, user authentication,",
+  "language": "JavaScript",
+  "license": "MIT",
+  "stars": 4,
+  "archived": false,
+  "pushedAt": "2026-06-10T21:01:59Z",
+  "topics": [],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "wiedymi/subframe",
+  "htmlUrl": "https://github.com/wiedymi/subframe",
+  "description": "Deterministic subtitle renderer for Subforge documents with libass-style ASS/SSA parity goals on web and Bun",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 4,
+  "archived": false,
+  "pushedAt": "2026-08-01T13:56:54Z",
+  "topics": [
+   "ass",
+   "bun",
+   "libass",
+   "ssa",
+   "subforge",
+   "subtitle-renderer",
+   "subtitles",
+   "typescript",
+   "webgl",
+   "webgpu"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "lurking-walrus/macos-media-scanner",
+  "htmlUrl": "https://github.com/lurking-walrus/macos-media-scanner",
+  "description": "A CLI tool for analyzing and cleaning up large macOS Photos libraries. Finds duplicate and near-duplicate photos/videos, surfaces quality issues, and provides library health insights.",
+  "language": "Python",
+  "license": "MIT",
+  "stars": 4,
+  "archived": false,
+  "pushedAt": "2026-12-08T04:38:44Z",
+  "topics": [
+   "cli",
+   "deduplication",
+   "macos",
+   "photokit",
+   "photos",
+   "python"
+  ],
+  "categories": [
+   "G-library"
+  ]
+ },
+ {
+  "fullName": "Mahakali-sys/EstenyacList",
+  "htmlUrl": "https://github.com/Mahakali-sys/EstenyacList",
+  "description": "Portable anime and manga list manager for Windows with AniList sync, airing schedule, release tracking, and built-in torrent streaming.",
+  "language": "TypeScript",
+  "license": "GPL-3.0",
+  "stars": 3,
+  "archived": false,
+  "pushedAt": "2026-11-27T20:54:11Z",
+  "topics": [
+   "anilist",
+   "anime",
+   "manga",
+   "mpv",
+   "myanimelist",
+   "streaming",
+   "tauri",
+   "torrent",
+   "windows"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "editinghero/Koka",
+  "htmlUrl": "https://github.com/editinghero/Koka",
+  "description": "A calm, full-stack anime and manga tracking workspace with AI news digests, custom tag search, airing schedule notifications, markdown notes, and serverless Cloudflare Pages SSR + D1 Database",
+  "language": "TypeScript",
+  "license": null,
+  "stars": 3,
+  "archived": false,
+  "pushedAt": "2026-12-07T01:47:27Z",
+  "topics": [
+   "ai",
+   "anilist",
+   "anilist-api",
+   "anilist-library",
+   "anime",
+   "anime-ai",
+   "anime-api",
+   "anime-list",
+   "anime-scraper",
+   "animeai",
+   "manga",
+   "manga-api",
+   "manga-scraper"
+  ],
+  "categories": [
+   "B-anime"
+  ]
+ },
+ {
+  "fullName": "cgyihai/SubVox",
+  "htmlUrl": "https://github.com/cgyihai/SubVox",
+  "description": "Cross-platform Blu-ray subtitle toolbox — render ASS/SSA/SRT with VSFilterMod, encode & convert PGS/SUP/BDN+XML. GUI + CLI for Windows, Linux, macOS. 蓝光字幕渲染与编码工具箱（跨平台 GUI + 命令行）",
+  "language": "Rust",
+  "license": "GPL-3.0",
+  "stars": 2,
+  "archived": false,
+  "pushedAt": "2026-12-06T17:54:38Z",
+  "topics": [
+   "ass-subtitles",
+   "bdmv",
+   "bdn",
+   "blu-ray",
+   "bluray",
+   "cross-platform",
+   "egui",
+   "pgs",
+   "rust",
+   "srt",
+   "ssa",
+   "subtitle",
+   "subtitles",
+   "sup",
+   "video-subtitles",
+   "vsfilter",
+   "vsfiltermod"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "inwebo/archive.org-item-metadata-api",
+  "htmlUrl": "https://github.com/inwebo/archive.org-item-metadata-api",
+  "description": "PHP client library for the Internet Archive Item Metadata API",
+  "language": "PHP",
+  "license": "NOASSERTION",
+  "stars": 1,
+  "archived": false,
+  "pushedAt": "2026-11-12T14:12:47Z",
+  "topics": [
+   "archive-org",
+   "metadata-api",
+   "wayback-machine"
+  ],
+  "categories": [
+   "C-legal"
+  ]
+ },
+ {
+  "fullName": "Pulsariums/PAR",
+  "htmlUrl": "https://github.com/Pulsariums/PAR",
+  "description": "PAR — Pulsar ASS Renderer: zero-dependency, plug-and-play ASS/SSA subtitle renderer for the browser (DOM/SVG, karaoke, \\t, \\clip, drawings). Live playground.",
+  "language": "TypeScript",
+  "license": "MIT",
+  "stars": 1,
+  "archived": false,
+  "pushedAt": "2026-12-04T18:07:15Z",
+  "topics": [
+   "aegisub",
+   "ass",
+   "browser",
+   "html5-video",
+   "karaoke",
+   "ssa",
+   "subtitle-renderer",
+   "subtitles",
+   "typescript",
+   "zero-dependencies"
+  ],
+  "categories": [
+   "F-subtitles"
+  ]
+ },
+ {
+  "fullName": "ceto/filmio-mapping",
+  "htmlUrl": "https://github.com/ceto/filmio-mapping",
+  "description": "Filmio -> TMDB/IMDb id mapping for an unofficial personal Kodi add-on",
+  "language": "Python",
+  "license": null,
+  "stars": 0,
+  "archived": false,
+  "pushedAt": "2026-12-07T04:11:52Z",
+  "topics": [],
+  "categories": [
+   "A-metadata"
+  ]
+ }
+]

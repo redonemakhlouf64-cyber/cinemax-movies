@@ -26,6 +26,7 @@ export function Hero({ items }: HeroProps) {
   const loadingImages = useRef(new Set<string>())
   const pending = useRef<number | null>(null)
   const [imageCacheTick, setImageCacheTick] = useState(0)
+  const [rotationEpoch, setRotationEpoch] = useState(0)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -76,6 +77,15 @@ export function Hero({ items }: HeroProps) {
     [items, preload],
   )
 
+  const select = useCallback(
+    (index: number) => {
+      if (timer.current) window.clearTimeout(timer.current)
+      setRotationEpoch((epoch) => epoch + 1)
+      go(index)
+    },
+    [go],
+  )
+
   useEffect(() => {
     // Give the visible hero priority on first paint. Later slides have the full
     // rotation window to preload; a manual slide click preloads immediately.
@@ -101,7 +111,7 @@ export function Hero({ items }: HeroProps) {
     return () => {
       if (timer.current) window.clearTimeout(timer.current)
     }
-  }, [active, paused, reduced, go, items.length])
+  }, [active, paused, reduced, go, items.length, rotationEpoch])
 
   if (!items.length) return null
   const item = items[active]
@@ -193,7 +203,7 @@ export function Hero({ items }: HeroProps) {
                 aria-selected={index === active}
                 aria-label={`${t('hero.slide')} ${index + 1}: ${slide.title}`}
                 className={`${styles.slideBtn} ${index === active ? styles.slideActive : ''}`}
-                onClick={() => go(index)}
+                onClick={() => select(index)}
               >
                 <span className={styles.slideIndex}>{String(index + 1).padStart(2, '0')}</span>
                 <span className={styles.slideTitle}>{slide.title}</span>

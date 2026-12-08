@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-08T11:43:15.901Z",
+  "generatedAt": "2026-12-08T13:04:59.850Z",
   "site": "http://127.0.0.1:4175/",
   "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 1014,
-    "load": 1014,
-    "resources": 26,
+    "domContentLoaded": 805,
+    "load": 818,
+    "resources": 41,
     "transferKb": 6
   },
   "checks": [
     {
       "name": "Homepage hero renders within budget",
       "passed": true,
-      "detail": "7781ms after DOMContentLoaded"
+      "detail": "24166ms after DOMContentLoaded"
     },
     {
       "name": "Homepage HTTP 200",
@@ -66,9 +66,19 @@
       "detail": ""
     },
     {
+      "name": "No Google sign-in UI on homepage",
+      "passed": true,
+      "detail": "0 Google auth element(s)"
+    },
+    {
       "name": "Account menu states the local-only boundary",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "Account menu is local-only and not Google auth",
+      "passed": true,
+      "detail": "Local profile LOCAL ONLY · NO TRACKING No account is required. Your watchlist and personal ratings a"
     },
     {
       "name": "Homepage renders poster links",
@@ -98,7 +108,7 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.54s"
+      "detail": "playing at 0.52s"
     },
     {
       "name": "Keyboard seek advances the internal player",
@@ -114,6 +124,11 @@
       "name": "Arabic subtitle renders with RTL direction",
       "passed": true,
       "detail": "هذا النصل يملك ماضى مظلم"
+    },
+    {
+      "name": "Watch action opens without a sign-in dialog",
+      "passed": true,
+      "detail": "http://127.0.0.1:4175/watch/m-45745 · 0 dialog(s)"
     },
     {
       "name": "Series shows real episode rows",
@@ -183,7 +198,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T11:41:57.173Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T13:03:46.514Z\"}"
     },
     {
       "name": "Community data is not fabricated",
@@ -266,6 +281,11 @@
       "detail": ""
     },
     {
+      "name": "No Google identity network requests",
+      "passed": true,
+      "detail": "none"
+    },
+    {
       "name": "No console errors",
       "passed": true,
       "detail": ""
@@ -276,7 +296,7 @@
       "detail": ""
     }
   ],
-  "passed": 53,
+  "passed": 57,
   "failed": 0,
   "consoleErrors": [],
   "pageErrors": [],

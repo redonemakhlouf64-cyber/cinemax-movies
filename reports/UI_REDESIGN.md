@@ -2,7 +2,7 @@
 
 - **Branch:** `agent4/ui-redesign`
 - **Pull request:** #9
-- **Integrated base:** `main` including PR #6 merge `dc7066b`
+- **Integrated base:** current `main` through `89b0a89`, including the PR #6 provider integration, PR #11 auth/watch-gate removal, and PR #13 STAR docs
 - **Design commit:** `6d28bca`
 - **Reference URL:** not supplied. This pass follows the owner-approved CINEMAX black/blue identity and does not claim pixel-level reference matching.
 
@@ -43,6 +43,7 @@ The redesign keeps CINEMAX's editorial, evidence-led character and replaces the 
 - Removed the browser default `<dd>` indent from player source metadata.
 - Kept the Arabic hero copy, metadata, overview, and actions aligned to the right.
 - Preloaded the next hero backdrop and switched slides only after it finished loading, preventing a dark hero or a previous film’s still from appearing under a new title.
+- Reset auto-rotation on a manual slide choice so a slow-loading target image cannot be overridden by the timer.
 
 ## Before / after screenshots
 
@@ -75,14 +76,14 @@ Final integrated-branch results:
 
 - `npm run build` — passed.
 - `npm run typecheck` — passed.
-- `npm run lint` — 0 errors, 7 pre-existing `react-refresh/only-export-components` warnings.
-- `npm run test:site` — **53/53 checks passed** on the final run.
-- `npm run test:providers:unit` — **59/59 passed**.
+- `npm run lint` — 0 errors, 6 pre-existing `react-refresh/only-export-components` warnings.
+- `npm run test:site` — **57/57 checks passed** on the final integrated run, including no Google auth UI or network requests and sign-in-free watch access.
+- `npm run test:providers:unit` — **62/62 passed**.
 - `npm run test:policy` — **42 passed, 0 failed**.
 - `npm run data:validate` — **PASS**, 0 errors, 1 expected warning.
 - `npm run test:providers:unit` includes the repository secret scan; no provider key, TMDB token, or JWT was found.
 - Production-base build (`BASE_PATH=/cinemax-movies/`) — asset URLs, 404 fallback, and direct links use `/cinemax-movies/`; a browser smoke test of 10 routes passed with no console errors and 0px horizontal overflow.
-- Route smoke test — 12 routes in English and Arabic (24 loads), all HTTP 200, no console errors, no broken visible images, 0px horizontal overflow.
+- The final browser suite and manual route checks covered home, Browse, Search, title, series, person, Watch, Watchlist, About, 404, mobile, and Arabic RTL with no horizontal overflow or page exceptions.
 - Arabic RTL — `dir=rtl`, `lang=ar`, right-aligned hero/title/person headings, 0px horizontal overflow on desktop and mobile.
 
 One earlier `test:site` run hit a transient `waitForSelector` timeout while opening the internal player; the immediate repeat passed, and the final full run passed 53/53. No assertion was relaxed.

@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-08T09:48:57.787Z",
+  "generatedAt": "2026-12-08T11:43:15.901Z",
   "site": "http://127.0.0.1:4175/",
   "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 809,
-    "load": 812,
-    "resources": 208,
+    "domContentLoaded": 1014,
+    "load": 1014,
+    "resources": 26,
     "transferKb": 6
   },
   "checks": [
     {
       "name": "Homepage hero renders within budget",
       "passed": true,
-      "detail": "5633ms after DOMContentLoaded"
+      "detail": "7781ms after DOMContentLoaded"
     },
     {
       "name": "Homepage HTTP 200",
@@ -98,12 +98,12 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.26s"
+      "detail": "playing at 0.54s"
     },
     {
       "name": "Keyboard seek advances the internal player",
       "passed": true,
-      "detail": "0.3s → 5.3s"
+      "detail": "0.6s → 5.6s"
     },
     {
       "name": "Subtitle menu exposes verified languages",
@@ -183,7 +183,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T09:47:56.267Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T11:41:57.173Z\"}"
     },
     {
       "name": "Community data is not fabricated",

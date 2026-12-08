@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cinemax.local/schemas/star01-audit.schema.json",
+  "title": "STAR 01 scan audit",
+  "type": "object",
+  "required": ["schemaVersion", "scanId", "startedAt", "finishedAt", "registry", "summary", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "scanId": { "type": "string", "pattern": "^scan-[0-9]{8}T[0-9]{6}Z-[a-z0-9]{6}$" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "dryRun": { "type": "boolean" },
+    "registry": {
+      "type": "object",
+      "required": ["path", "count", "generatedAt"],
+      "properties": {
+        "path": { "type": "string" },
+        "count": { "type": "integer", "minimum": 0 },
+        "generatedAt": { "type": ["string", "null"] },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "working", "broken", "expired", "wrongContent", "embedOnly", "unverified", "noSource"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "working": { "type": "integer", "minimum": 0 },
+        "broken": { "type": "integer", "minimum": 0 },
+        "expired": { "type": "integer", "minimum": 0 },
+        "wrongContent": { "type": "integer", "minimum": 0 },
+        "embedOnly": { "type": "integer", "minimum": 0 },
+        "unverified": { "type": "integer", "minimum": 0 },
+        "noSource": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceId", "url", "status", "stageReached", "checks"],
+        "additionalProperties": false,
+        "properties": {
+          "sourceId": { "type": "string" },
+          "providerId": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "finalUrl": { "type": ["string", "null"], "format": "uri" },
+          "status": {
+            "enum": ["WORKING", "BROKEN", "EXPIRED", "WRONG_CONTENT", "EMBED_ONLY", "UNVERIFIED", "NO_SOURCE"]
+          },
+          "identity": {
+            "enum": ["VERIFIED", "VERIFIED_WITH_SECONDARY_SOURCE", "REVIEW", "UNKNOWN", "REJECTED"]
+          },
+          "stageReached": { "type": "integer", "minimum": 0, "maximum": 7 },
+          "httpStatus": { "type": ["integer", "null"] },
+          "contentType": { "type": ["string", "null"] },
+          "contentLength": { "type": ["integer", "null"], "minimum": 0 },
+          "rangeSupport": { "type": ["boolean", "null"] },
+          "container": { "enum": ["mp4", "webm", "matroska", "unknown", null] },
+          "durationSeconds": { "type": ["number", "null"], "minimum": 0 },
+          "durationDeltaPct": { "type": ["number", "null"] },
+          "declaredQuality": { "enum": ["standard", "high", "1080p", "2k", "4k", "unknown"] },
+          "reason": { "type": ["string", "null"] },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["stage", "name", "ok"],
+              "additionalProperties": false,
+              "properties": {
+                "stage": { "type": "integer", "minimum": 1, "maximum": 7 },
+                "name": {
+                  "enum": ["reachability", "response", "range", "container", "duration", "identity", "hosting"]
+                },
+                "ok": { "type": ["boolean", "null"] },
+                "detail": { "type": ["string", "null"] },
+                "elapsedMs": { "type": ["integer", "null"], "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["providerId", "total", "working", "parked"],
+        "additionalProperties": false,
+        "properties": {
+          "providerId": { "type": "string" },
+          "total": { "type": "integer" },
+          "working": { "type": "integer" },
+          "parked": { "type": "boolean" },
+          "parkReason": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

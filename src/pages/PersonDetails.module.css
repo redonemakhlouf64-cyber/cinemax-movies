@@ -79,6 +79,7 @@ html[dir='rtl'] .name {
   font-size: clamp(30px, 4vw, 50px);
   line-height: 1.35;
   font-weight: 500;
+  text-align: right;
 }
 
 .meta {

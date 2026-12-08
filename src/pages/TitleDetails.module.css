@@ -141,6 +141,12 @@ html[dir='rtl'] .title {
   font-size: clamp(32px, 4.4vw, 58px);
   line-height: 1.3;
   font-weight: 500;
+  text-align: right;
+}
+
+html[dir='rtl'] .original,
+html[dir='rtl'] .overview {
+  text-align: right;
 }
 
 .original {
@@ -841,6 +847,12 @@ html[dir='rtl'] .episodeUnavailable span { max-width: 160px; }
   font-size: 20px;
   font-weight: 400;
   line-height: 1.2;
+}
+
+.availabilityCard h3 svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .availabilityCard p { color: var(--text-secondary); font-size: 11px; line-height: 1.6; }

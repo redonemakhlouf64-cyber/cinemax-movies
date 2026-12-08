@@ -74,7 +74,7 @@
 .sourceCard p { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
 .sourceCard dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 18px; }
 .sourceCard dt { color: var(--text-tertiary); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; }
-.sourceCard dd { margin-top: 3px; color: var(--text-primary); font-size: 11px; }
+.sourceCard dd { margin: 3px 0 0; color: var(--text-primary); font-size: 11px; }
 .evidenceLink { display: inline-flex; align-items: center; gap: 5px; margin-top: 16px; color: var(--accent); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 
 .notice { display: flex; gap: 13px; align-items: flex-start; color: var(--accent); }

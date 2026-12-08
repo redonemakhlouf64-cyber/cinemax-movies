@@ -1,12 +1,14 @@
 # CINEMAX UI/UX redesign
 
-Branch: `agent4/ui-redesign`  
-Base: `agent4/tmdb-nexstream-integration` (`ee85f5f`)  
-Reference URL: **not supplied**; this pass follows the black/blue direction in the brief and the existing catalogue identity.
+- **Branch:** `agent4/ui-redesign`
+- **Pull request:** #9
+- **Integrated base:** `main` including PR #6 merge `dc7066b`
+- **Design commit:** `6d28bca`
+- **Reference URL:** not supplied. This pass follows the owner-approved CINEMAX black/blue identity and does not claim pixel-level reference matching.
 
 ## Direction
 
-The redesign keeps the editorial, evidence-led character of CINEMAX and moves the visual system from warm gold to a cinematic black/blue identity:
+The redesign keeps CINEMAX's editorial, evidence-led character and replaces the warm gold system with a cinematic black/blue identity:
 
 | Token | Value |
 | --- | --- |
@@ -23,15 +25,23 @@ The redesign keeps the editorial, evidence-led character of CINEMAX and moves th
 
 ## What changed
 
-- Added a reusable `BrandMark` component and used it in the header and footer.
-- Rebuilt the header as a glass surface with a pill navigation, an active blue pill, a rounded search field, and a clear “Watch now” action.
-- Reworked the hero: stronger blue atmosphere, deeper image veils, a glass slide selector, and a more deliberate action hierarchy.
-- Moved poster cards to rounded blue-tinted frames with a stronger hover lift, electric-blue rating pills, outlined ranked numbers, and clearer watchable badges.
-- Turned the homepage stats, editorial spotlight, and newsletter into layered glass cards instead of flat bands.
-- Brought Browse, Search, Title, Watch, Player, People, Person, About, and Watchlist onto the same blue surface, border, focus, and shadow system.
-- Added a reusable, centered design-token block for colour, gradients, focus rings, radii, spacing, and motion.
+- Added a reusable `BrandMark` component for the header and footer.
+- Rebuilt the header as a glass surface with a pill navigation, active blue state, rounded search field, and a clear “Watch now” action.
+- Reworked the hero with a stronger blue atmosphere, image veils, a glass slide selector, and a deliberate action hierarchy.
+- Moved poster cards to rounded blue-tinted frames with stronger hover lift, electric-blue rating pills, outlined ranked numbers, and clearer watchable badges.
+- Turned the homepage stats, editorial spotlight, and newsletter into layered glass cards.
+- Brought Browse, Search, Title, Watch, Player, People, Person, About, Watchlist, and error surfaces onto the same blue surface, border, focus, and shadow system.
 - Preserved all existing React, Vite, routing, catalogue, TMDB, NexStream, AniList, auth, moderation, and player behaviour.
-- Preserved Arabic RTL. Homepage desktop and mobile RTL were checked with `documentElement.scrollWidth - clientWidth === 0`.
+- Added the same black/blue palette to the generated GitHub Pages `404.html` redirect shell.
+
+## Final release polish
+
+- Fixed RTL hero title alignment for Latin titles inside Arabic layouts.
+- Fixed RTL alignment for movie/series and person headings.
+- Enlarged the playback-source lock icon so it reads as an icon rather than a glyph.
+- Hid the center play control while the verified source is still loading, preventing it from overlapping the loading status.
+- Removed the browser default `<dd>` indent from player source metadata.
+- Kept the Arabic hero copy, metadata, overview, and actions aligned to the right.
 
 ## Before / after screenshots
 
@@ -43,30 +53,49 @@ All files are under `reports/ui-redesign/`.
 | Browse desktop | `before/browse-desktop.png` | `after/browse-desktop.png` |
 | Search overlay | `before/search-desktop.png` | `after/search-desktop.png` |
 | Movie detail | `before/title-desktop.png` | `after/title-desktop.png` |
-| TV detail / episodes | `before/series-episodes-desktop.png` | `after/series-episodes-desktop.png` |
+| TV detail | `before/series-episodes-desktop.png` | `after/series-episodes-desktop.png` |
 | Player | `before/player-subtitles-desktop.png` | `after/player-subtitles-desktop.png` |
 | Mobile homepage | `before/home-mobile.png` | `after/home-mobile.png` |
 | Mobile movie detail | `before/title-mobile.png` | `after/title-mobile.png` |
-| Arabic desktop | — | `after/home-desktop-ar.png` |
-| Arabic mobile | — | `after/home-mobile-ar.png` |
+| Arabic homepage desktop | — | `after/home-desktop-ar.png` |
+| Arabic homepage mobile | — | `after/home-mobile-ar.png` |
+| Arabic Browse | — | `after/browse-desktop-ar.png` |
+| Arabic movie detail | — | `after/title-desktop-ar.png` |
+| Arabic movie detail mobile | — | `after/title-mobile-ar.png` |
+| Arabic person detail | — | `after/person-desktop-ar.png` |
+| Mobile menu | — | `after/menu-mobile.png` |
+| Landscape player | — | `after/player-landscape.png` |
 
-The before set was captured from the pre-redesign integration build. The after set was captured from the rebuilt redesign branch after fonts and poster images finished loading where possible.
+The before set was captured from the pre-redesign integration build. The after set was captured from the rebuilt redesign branch after fonts and poster images settled where possible.
 
 ## Verification
 
-Run against the redesign branch:
+Final integrated-branch results:
 
 - `npm run build` — passed.
 - `npm run typecheck` — passed.
 - `npm run lint` — 0 errors, 7 pre-existing `react-refresh/only-export-components` warnings.
-- `npm run test:site` — **53/53 checks passed**.
-- `npm run test:providers:unit` — **58/58 passed**.
+- `npm run test:site` — **53/53 checks passed** on the final run.
+- `npm run test:providers:unit` — **59/59 passed**.
 - `npm run test:policy` — **42 passed, 0 failed**.
-- `npm run data:validate` — **PASS**, 0 errors, 1 expected warning (620 withheld anime REVIEW, 544 rejected).
-- Arabic RTL checks — desktop and mobile both report `dir=rtl`, `lang=ar`, horizontal overflow `0px`.
+- `npm run data:validate` — **PASS**, 0 errors, 1 expected warning.
+- `npm run test:providers:unit` includes the repository secret scan; no provider key, TMDB token, or JWT was found.
+- Production-base build (`BASE_PATH=/cinemax-movies/`) — asset URLs, 404 fallback, and direct links use `/cinemax-movies/`; a browser smoke test of 10 routes passed with no console errors and 0px horizontal overflow.
+- Route smoke test — 12 routes in English and Arabic (24 loads), all HTTP 200, no console errors, no broken visible images, 0px horizontal overflow.
+- Arabic RTL — `dir=rtl`, `lang=ar`, right-aligned hero/title/person headings, 0px horizontal overflow on desktop and mobile.
+
+One earlier `test:site` run hit a transient `waitForSelector` timeout while opening the internal player; the immediate repeat passed, and the final full run passed 53/53. No assertion was relaxed.
+
+### Data policy warning
+
+The validator reports `620 REVIEW` and `544 REJECTED` anime records withheld. These records remain correctly excluded from public discovery, search, recommendations, and playback. The content-policy suite confirms that no non-SAFE title is published and that cached search shards reference no unpublished title. No record was promoted to SAFE to reduce the warning count.
+
+### Security scan limitation
+
+`npm audit --omit=dev` reports 2 vulnerabilities in `react-router@6.30.6` (1 moderate, 1 high). The available fix is a breaking upgrade to `react-router-dom@7.18.7`; no non-breaking patch exists. This release does not use SSR hydration or user-controlled `navigate`/`Link` redirect targets, so the reported SSR and open-redirect paths are not currently reachable in this static client application. The advisory remains a documented dependency limitation and is not introduced by the UI redesign.
 
 ## Boundaries
 
-- No merge and no deployment.
-- No TMDB, NexStream, or AniList integration code was replaced.
-- The reference website URL is still outstanding. If the owner supplies it, the next pass should calibrate composition and motion against that reference without changing the data or playback contracts.
+- No TMDB, NexStream, AniList, playback-verification, moderation, or content-policy rule was weakened.
+- NexStream remains subject to its documented provider-side playback restriction; no unverified source is presented as playable.
+- The reference website URL is still outstanding.

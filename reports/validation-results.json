@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-07T20:03:15.222Z",
+  "generatedAt": "2026-12-08T09:48:57.787Z",
   "site": "http://127.0.0.1:4175/",
   "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 633,
-    "load": 647,
-    "resources": 39,
+    "domContentLoaded": 809,
+    "load": 812,
+    "resources": 208,
     "transferKb": 6
   },
   "checks": [
     {
       "name": "Homepage hero renders within budget",
       "passed": true,
-      "detail": "5954ms after DOMContentLoaded"
+      "detail": "5633ms after DOMContentLoaded"
     },
     {
       "name": "Homepage HTTP 200",
@@ -98,7 +98,7 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.28s"
+      "detail": "playing at 0.26s"
     },
     {
       "name": "Keyboard seek advances the internal player",
@@ -126,9 +126,9 @@
       "detail": "1 season tab(s)"
     },
     {
-      "name": "Unplayable series explicitly says so",
+      "name": "Series without an internal source never claims internal playback",
       "passed": true,
-      "detail": ""
+      "detail": "internal=0 external=0 unavailable=1"
     },
     {
       "name": "Season selector changes the real episode list",
@@ -183,7 +183,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-07T20:02:15.680Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T09:47:56.267Z\"}"
     },
     {
       "name": "Community data is not fabricated",

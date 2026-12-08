@@ -429,7 +429,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
         onClick={togglePlay}
       />
 
-      {!playing && !failure ? (
+      {ready && !playing && !buffering && !failure ? (
         <button type="button" className={styles.bigPlay} onClick={togglePlay} aria-label="Play">
           <Play size={32} fill="currentColor" aria-hidden="true" />
         </button>

@@ -114,7 +114,7 @@ export default function Watch() {
         <div className="error-panel">
           <h1>{t('browse.error.title')}</h1>
           <p>{t('browse.error.body')}</p>
-          <button type="button" className="btn btn--gold" onClick={retry}>{t('browse.retry')}</button>
+          <button type="button" className="btn btn--primary" onClick={retry}>{t('browse.retry')}</button>
         </div>
       </div>
     )

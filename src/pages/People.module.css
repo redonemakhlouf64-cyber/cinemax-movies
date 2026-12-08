@@ -4,8 +4,10 @@
 
 .masthead {
   padding-block: calc(var(--header-height) + clamp(46px, 7vw, 82px)) clamp(30px, 4vw, 46px);
-  border-bottom: 1px solid var(--border);
-  background: radial-gradient(90% 130% at 15% 0%, rgba(214, 183, 122, 0.05) 0%, rgba(8, 10, 15, 0) 60%);
+  border-bottom: 1px solid var(--border-soft);
+  background:
+    radial-gradient(80% 130% at 12% -10%, rgba(22, 119, 255, 0.18) 0%, rgba(5, 7, 13, 0) 60%),
+    linear-gradient(180deg, rgba(10, 16, 32, 0.4), transparent 72%);
 }
 
 .title {
@@ -47,12 +49,14 @@ html[dir='rtl'] .title {
   flex: 1;
   height: 46px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border-radius: var(--radius-md);
+  background: rgba(10, 16, 32, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .searchBox:focus-within {
   border-color: var(--accent-muted);
+  box-shadow: 0 0 0 4px var(--accent-faint);
 }
 
 .searchBox input {
@@ -148,9 +152,10 @@ html[dir='rtl'] .sortBox > span {
 .stateBox {
   padding: 70px 30px;
   text-align: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-md);
 }
 
 .stateBox h2 {

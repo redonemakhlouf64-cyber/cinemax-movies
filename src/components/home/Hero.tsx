@@ -105,16 +105,16 @@ export function Hero({ items }: HeroProps) {
             {item.language ? <span>{languageName(item.language, lang)}</span> : null}
           </div>
 
-          <p className={styles.overview}>{item.overview || item.tagline || t('details.noOverview')}</p>
+          <p className={styles.overview} dir="auto">{item.overview || item.tagline || t('details.noOverview')}</p>
 
           <div className={styles.actions}>
             {watchable ? (
-              <Link to={`/watch/${item.id}`} className="btn btn--gold" data-testid="hero-watch-now">
+              <Link to={`/watch/${item.id}`} className="btn btn--primary" data-testid="hero-watch-now">
                 <Play size={15} fill="currentColor" aria-hidden="true" />
                 {t('player.watchNow')}
               </Link>
             ) : null}
-            <Link to={`/title/${item.id}`} className={watchable ? 'btn btn--ghost' : 'btn btn--gold'}>
+            <Link to={`/title/${item.id}`} className={watchable ? 'btn btn--ghost' : 'btn btn--primary'}>
               {t('hero.explore')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

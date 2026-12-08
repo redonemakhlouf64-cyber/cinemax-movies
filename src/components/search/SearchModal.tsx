@@ -215,7 +215,8 @@ export function SearchModal() {
                               <img
                                 src={entry.p}
                                 alt=""
-                                loading="lazy"
+                                loading="eager"
+                                decoding="async"
                                 onError={(event) => {
                                   event.currentTarget.style.display = 'none'
                                 }}
@@ -258,7 +259,8 @@ export function SearchModal() {
                               <img
                                 src={person.img}
                                 alt=""
-                                loading="lazy"
+                                loading="eager"
+                                decoding="async"
                                 onError={(event) => {
                                   event.currentTarget.style.display = 'none'
                                 }}

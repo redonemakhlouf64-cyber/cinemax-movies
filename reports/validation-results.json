@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-07T18:25:45.204Z",
-  "site": "http://127.0.0.1:4175/cinemax-movies/",
-  "base": "/cinemax-movies/",
+  "generatedAt": "2026-12-08T09:48:57.787Z",
+  "site": "http://127.0.0.1:4175/",
+  "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 240,
-    "load": 241,
-    "resources": 22,
+    "domContentLoaded": 809,
+    "load": 812,
+    "resources": 208,
     "transferKb": 6
   },
   "checks": [
     {
       "name": "Homepage hero renders within budget",
       "passed": true,
-      "detail": "5800ms after DOMContentLoaded"
+      "detail": "5633ms after DOMContentLoaded"
     },
     {
       "name": "Homepage HTTP 200",
@@ -98,7 +98,7 @@
     {
       "name": "Verified source actually plays",
       "passed": true,
-      "detail": "playing at 0.27s"
+      "detail": "playing at 0.26s"
     },
     {
       "name": "Keyboard seek advances the internal player",
@@ -128,7 +128,7 @@
     {
       "name": "Series without an internal source never claims internal playback",
       "passed": true,
-      "detail": "internal=0 external=1 unavailable=0"
+      "detail": "internal=0 external=0 unavailable=1"
     },
     {
       "name": "Season selector changes the real episode list",
@@ -143,7 +143,7 @@
     {
       "name": "Unverified title never claims internal playback",
       "passed": true,
-      "detail": "internal=0 external=1 unavailable=0"
+      "detail": "internal=0 external=0 unavailable=1"
     },
     {
       "name": "Search surfaces watchable results",
@@ -183,7 +183,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-07T18:24:59.654Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T09:47:56.267Z\"}"
     },
     {
       "name": "Community data is not fabricated",

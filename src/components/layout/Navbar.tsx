@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Bookmark, ChevronDown, Globe, Menu, Search, User, X } from 'lucide-react'
+import { Bookmark, ChevronDown, Globe, Menu, Play, Search, User, X } from 'lucide-react'
+import { BrandMark } from '../ui/BrandMark'
 import { useLanguage } from '../../context/LanguageContext'
 import { useSearch } from '../../context/SearchContext'
 import { useWatchlist } from '../../context/WatchlistContext'
@@ -105,11 +106,7 @@ export function Navbar() {
       </a>
       <header className={`${styles.header} ${scrolled || mobileOpen ? styles.solid : ''}`}>
         <div className={`container ${styles.top}`}>
-          <Link to="/" className={styles.logo} aria-label="CINEMAX — home">
-            <span className={styles.wordmark}>CINEMAX</span>
-            <span className={styles.logoRule} aria-hidden="true" />
-            <span className={styles.logoSub}>Catalogue</span>
-          </Link>
+          <BrandMark />
 
           <button type="button" className={styles.searchBar} onClick={openSearch} aria-label={t('nav.openSearch')}>
             <Search size={16} aria-hidden="true" />
@@ -211,6 +208,10 @@ export function Navbar() {
                 </div>
               ) : null}
             </div>
+            <Link to="/browse?watchable=1" className={styles.navCta}>
+              <Play size={11} fill="currentColor" aria-hidden="true" />
+              {t('player.watchNow')}
+            </Link>
           </nav>
         </div>
       </header>

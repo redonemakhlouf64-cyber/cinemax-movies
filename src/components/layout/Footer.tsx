@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { useAsync } from '../../hooks/useAsync'
 import { getManifest } from '../../services/data'
+import { BrandMark } from '../ui/BrandMark'
 import styles from './Footer.module.css'
 
 export function Footer() {
@@ -14,7 +15,7 @@ export function Footer() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brandCol}>
-            <span className={styles.wordmark}>CINEMAX</span>
+            <BrandMark />
             <p className={styles.tagline}>{t('brand.tagline')}</p>
             <p className={styles.lede}>{t('stats.noFabrication')}</p>
             {manifest ? (

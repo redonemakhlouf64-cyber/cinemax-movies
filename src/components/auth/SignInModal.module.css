@@ -57,8 +57,8 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(150deg, #d6b77a, #a8873f);
-  color: #080a0f;
+  background: linear-gradient(150deg, #2998ff, #1677ff);
+  color: #05070d;
   font-family: var(--font-display, Georgia, serif);
   font-size: 24px;
   font-weight: 700;
@@ -92,7 +92,7 @@
 }
 
 .action strong {
-  color: var(--gold, #d6b77a);
+  color: var(--accent, #2998ff);
   font-weight: 600;
 }
 
@@ -127,7 +127,7 @@
 .pending {
   padding: 16px;
   margin-bottom: 6px;
-  background: var(--bg-secondary, #0d1118);
+  background: var(--bg-secondary, #0a1020);
   border: 1px solid var(--border, #252b35);
   border-radius: 10px;
   text-align: left;
@@ -139,7 +139,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--gold, #d6b77a);
+  color: var(--accent, #2998ff);
 }
 
 .pendingBody {
@@ -163,13 +163,13 @@
 
 .guide {
   font-size: 13px;
-  color: var(--gold, #d6b77a);
+  color: var(--accent, #2998ff);
   text-decoration: none;
-  border-bottom: 1px solid rgba(214, 183, 122, 0.35);
+  border-bottom: 1px solid rgba(41, 152, 255, 0.35);
 }
 
 .guide:hover {
-  border-bottom-color: var(--gold, #d6b77a);
+  border-bottom-color: var(--accent, #2998ff);
 }
 
 .note {

@@ -15,7 +15,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(101, 183, 255, 0.1);
   box-shadow: var(--shadow-sm);
   transition: transform 0.45s var(--ease-out), border-color 0.35s var(--ease-out),
     box-shadow 0.45s var(--ease-out);
@@ -26,21 +26,23 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(214, 183, 122, 0);
+  box-shadow: inset 0 0 0 1px rgba(41, 152, 255, 0);
   transition: box-shadow 0.35s var(--ease-out);
   pointer-events: none;
 }
 
 .link:hover .frame, .bodyLink:hover ~ .posterWrap .frame,
 .link:focus-visible .frame {
-  transform: translateY(-6px);
-  border-color: rgba(214, 183, 122, 0.4);
-  box-shadow: 0 28px 50px -30px rgba(0, 0, 0, 0.95);
+  transform: translateY(-8px);
+  border-color: rgba(101, 183, 255, 0.42);
+  box-shadow:
+    0 34px 70px -34px rgba(22, 119, 255, 0.42),
+    0 26px 48px -30px rgba(0, 0, 0, 0.98);
 }
 
 .link:hover .frame::after,
 .link:focus-visible .frame::after {
-  box-shadow: inset 0 0 0 1px rgba(214, 183, 122, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(41, 152, 255, 0.28);
 }
 
 .frame :global(.smart-image img) {
@@ -54,7 +56,7 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 10, 15, 0.28) 0%, rgba(8, 10, 15, 0) 30%, rgba(8, 10, 15, 0) 62%, rgba(8, 10, 15, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.28) 0%, rgba(5, 7, 13, 0) 30%, rgba(5, 7, 13, 0) 62%, rgba(5, 7, 13, 0.72) 100%);
   pointer-events: none;
 }
 
@@ -67,13 +69,13 @@
   gap: 4px;
   padding: 4px 8px;
   border-radius: var(--radius-pill);
-  background: rgba(8, 10, 15, 0.78);
-  border: 1px solid rgba(214, 183, 122, 0.28);
-  color: var(--accent);
+  background: rgba(5, 7, 13, 0.82);
+  border: 1px solid rgba(101, 183, 255, 0.34);
+  color: var(--accent-muted);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.02em;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
 }
 
 .type {
@@ -82,14 +84,14 @@
   inset-inline-start: 12px;
   padding: 4px 8px;
   border-radius: var(--radius-xs);
-  background: rgba(8, 10, 15, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(5, 7, 13, 0.78);
+  border: 1px solid rgba(101, 183, 255, 0.22);
   color: var(--text-primary);
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
 }
 
 html[dir='rtl'] .type {
@@ -104,10 +106,10 @@ html[dir='rtl'] .type {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--text-primary);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  color: var(--accent-muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0;
   transform: translateY(6px);
@@ -127,15 +129,16 @@ html[dir='rtl'] .hoverLabel {
 
 .rank {
   position: absolute;
-  inset-block-end: -4px;
-  inset-inline-start: 8px;
+  inset-block-end: -2px;
+  inset-inline-start: 6px;
   font-family: var(--font-display);
-  font-size: 58px;
-  font-weight: 300;
-  line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.9;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  font-size: 66px;
+  font-weight: 500;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 247, 252, 0.78);
+  opacity: 0.95;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.72);
 }
 
 .body {
@@ -144,9 +147,9 @@ html[dir='rtl'] .hoverLabel {
 
 .title {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.16;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -197,7 +200,7 @@ html[dir='rtl'] .title {
   height: 30px;
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 50%;
-  background: rgba(8, 10, 15, .78);
+  background: rgba(5, 7, 13, .78);
   color: var(--text-primary);
   opacity: 0;
   transform: translateY(4px);
@@ -216,7 +219,7 @@ html[dir='rtl'] .title {
 .save:focus-visible {
   color: var(--accent);
   border-color: var(--accent-muted);
-  background: rgba(8, 10, 15, .94);
+  background: rgba(5, 7, 13, .94);
 }
 
 .saved.save {
@@ -237,9 +240,9 @@ html[dir='rtl'] .title {
   align-items: center;
   gap: 4px;
   padding: 3px 7px;
-  border: 1px solid rgba(214, 183, 122, .4);
+  border: 1px solid rgba(41, 152, 255, .4);
   border-radius: var(--radius-xs);
-  background: rgba(8, 10, 15, .82);
+  background: rgba(5, 7, 13, .82);
   color: var(--accent);
   font-size: 8px;
   font-weight: 600;

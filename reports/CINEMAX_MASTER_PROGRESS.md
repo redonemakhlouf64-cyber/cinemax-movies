@@ -15,7 +15,7 @@ Baseline commit: `f0706e8`
 | 4 | Classic animation collection | ✅ done | 8 dedicated rails + `CLASSIC_ANIMATION_REPORT.md` |
 | 5 | Series / seasons / episodes | ✅ done | `EPISODE_COMPLETENESS_REPORT.md`, 99.95% coverage |
 | 6 | Internal video player | ✅ existing, verified | `test:site` 52/52; playback registry intact |
-| 7 | Google sign-in (watch-only) | ⚠️ **code complete, blocked on credential** | `GOOGLE_AUTH_IMPLEMENTATION_REPORT.md` |
+| 7 | Google sign-in (watch-only) | ✅ **removed permanently** | `GOOGLE_LOGIN_REMOVAL.md` |
 | 8 | User accounts & personal features | 🟡 local-only | watchlist/history in `localStorage` (pre-existing) |
 | 9 | Real actor profiles & portraits | ⚠️ pipeline built, 0 applied | `ACTOR_PORTRAIT_REPORT.md` |
 | 10 | API & provider integration | ✅ registry audited | `API_PROVIDER_INTEGRATION_REPORT.md` |
@@ -83,13 +83,14 @@ Baseline commit: `f0706e8`
 
 Only three blockers, each requiring an action **only the account owner can take**.
 
-### 3.1 Google sign-in — needs an OAuth client id
+### 3.1 Google sign-in — removed
 
-- **Code:** complete (`auth-service.ts`, `AuthContext`, `SignInModal`, gating in `TitleDetails`)
-- **Missing:** `VITE_GOOGLE_CLIENT_ID` repository variable
-- **Exact setup:** `reports/GOOGLE_AUTH_IMPLEMENTATION_REPORT.md` §4
-- **Behaviour until then:** modal shows a "One-time setup required" panel naming the env var. **Nothing else is affected** — browsing, search, detail pages and playback all work.
-- **Not invented:** no client id, secret or project number exists anywhere in this repo.
+- **Status:** removed permanently on 2026-12-08.
+- **Removed:** Google Identity Services loader, `AuthContext`, `SignInModal`, auth service, and the watch gate in `TitleDetails`.
+- **Behaviour:** browsing, search, detail pages, playback and local watchlist/ratings work without any account.
+- **Provider config:** no Google OAuth client id, secret, callback, Supabase auth provider, or dashboard setting is used.
+- **Evidence:** `reports/GOOGLE_LOGIN_REMOVAL.md`.
+- **Do not reintroduce** Google login or a replacement provider without explicit product approval.
 
 ### 3.2 Fresh 2025–2026 titles — needs a TMDB API key
 
@@ -121,7 +122,8 @@ Only **22 titles from 2025** and **4 from 2026** clear the import gates. Cause i
 | `CATALOG_EXPANSION_REPORT.md` | ✅ new |
 | `CLASSIC_ANIMATION_REPORT.md` | ✅ new |
 | `EPISODE_COMPLETENESS_REPORT.md` | ✅ new |
-| `GOOGLE_AUTH_IMPLEMENTATION_REPORT.md` | ✅ new |
+| `GOOGLE_AUTH_IMPLEMENTATION_REPORT.md` | ✅ superseded — Google login removed |
+| `GOOGLE_LOGIN_REMOVAL.md` | ✅ new |
 | `CONTENT_MODERATION_REPORT.md` | ✅ new |
 | `ACTOR_PORTRAIT_REPORT.md` | ✅ new |
 | `API_PROVIDER_INTEGRATION_REPORT.md` | ✅ new |
@@ -152,7 +154,7 @@ Only **22 titles from 2025** and **4 from 2026** clear the import gates. Cause i
 ## 7. Recommended next steps
 
 1. **Publish this release** — every check is green.
-2. Set `VITE_GOOGLE_CLIENT_ID` to activate sign-in.
+2. Keep Google sign-in removed; no OAuth client id is required.
 3. Add a scheduled sync workflow for 2025–2026 discovery.
 4. Decide the subtitle licence policy to unblock OpenSubtitles.
 5. Run the portrait dry-run at scale before applying any image.

@@ -27,10 +27,11 @@ export default function Home() {
     description: t('about.lede'),
   })
 
-  const { data, loading, error, retry } = useAsync(async () => {
-    const [home, people] = await Promise.all([getHome(), getPeopleIndex()])
-    return { home, people }
-  }, [])
+  // The hero must not wait for the 2.7 MB people index. Load the home payload
+  // first and let the below-the-fold people strip fill in when its own request
+  // resolves. This turns one slow compound request into two independent ones.
+  const { data: home, loading, error, retry } = useAsync(() => getHome(), [])
+  const { data: people } = useAsync(() => getPeopleIndex(), [])
 
   if (loading) {
     return (
@@ -50,13 +51,13 @@ export default function Home() {
     )
   }
 
-  if (error || !data) {
+  if (error || !home) {
     return (
       <div className="container page">
         <div className="error-panel" style={{ marginTop: 160 }}>
           <h2>{t('browse.error.title')}</h2>
           <p>{t('browse.error.body')}</p>
-          <button type="button" className="btn btn--gold" onClick={retry}>
+          <button type="button" className="btn btn--primary" onClick={retry}>
             {t('browse.retry')}
           </button>
         </div>
@@ -64,8 +65,7 @@ export default function Home() {
     )
   }
 
-  const { home, people } = data
-  const peopleTop = [...people].sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0)).slice(0, 8)
+  const peopleTop = people ? [...people].sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0)).slice(0, 8) : []
 
   return (
     <div className="page">
@@ -122,6 +122,7 @@ export default function Home() {
         }
         if (!section.items.length) return null
         if (section.key === 'people') {
+          if (!peopleTop.length) return null
           return (
             <section key={section.key} className="section section--tight">
               <div className="container">

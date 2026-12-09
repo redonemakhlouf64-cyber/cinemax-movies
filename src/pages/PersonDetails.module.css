@@ -5,9 +5,10 @@
 .hero {
   position: relative;
   background:
-    radial-gradient(70% 120% at 20% 0%, rgba(214, 183, 122, 0.06) 0%, rgba(8, 10, 15, 0) 65%),
+    radial-gradient(60% 120% at 18% -10%, rgba(22, 119, 255, 0.2) 0%, rgba(5, 7, 13, 0) 65%),
+    linear-gradient(180deg, rgba(10, 16, 32, 0.55), transparent 80%),
     var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .heroInner {
@@ -47,10 +48,11 @@ html[dir='rtl'] .back {
 .portrait {
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(101, 183, 255, 0.3);
   padding: 8px;
   max-width: 300px;
   background: var(--surface);
+  box-shadow: 0 28px 70px -34px rgba(22, 119, 255, 0.5);
 }
 
 .portrait :global(.smart-image) {
@@ -77,6 +79,7 @@ html[dir='rtl'] .name {
   font-size: clamp(30px, 4vw, 50px);
   line-height: 1.35;
   font-weight: 500;
+  text-align: right;
 }
 
 .meta {
@@ -167,7 +170,7 @@ html[dir='rtl'] .sectionHead h2 {
 
 .credit:hover .poster {
   transform: translateY(-4px);
-  border-color: rgba(214, 183, 122, 0.4);
+  border-color: rgba(41, 152, 255, 0.4);
 }
 
 .creditTitle {

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T13:22:56.203Z",
+  "method": "Seeded documented examples plus server-side verification of existing movie TMDB source ids and TMDB /find (IMDb) / strict search for TV/anime. No title-name guesswork in the browser.",
+  "titles": {
+    "m-597": {
+      "tmdbId": 597,
+      "mediaType": "movie",
+      "evidence": "Documented NexStream movie example /embed/movie/597; catalogue title Titanic (1997), IMDb tt0120338."
+    },
+    "t-82": {
+      "tmdbId": 1399,
+      "mediaType": "tv",
+      "evidence": "Documented NexStream TV example /embed/tv/1399/1/1; catalogue title Game of Thrones (2011), IMDb tt0944947."
+    },
+    "a-1535": {
+      "tmdbId": 13916,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 13916; catalogue title \"Death Note\" (2006), IMDb not recorded."
+    },
+    "a-21459": {
+      "tmdbId": 65930,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65930; catalogue title \"My Hero Academia\" (2016), IMDb not recorded."
+    },
+    "a-21087": {
+      "tmdbId": 63926,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 63926; catalogue title \"One-Punch Man\" (2015), IMDb not recorded."
+    },
+    "a-21": {
+      "tmdbId": 37854,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 37854; catalogue title \"ONE PIECE\" (1999), IMDb not recorded."
+    },
+    "a-20": {
+      "tmdbId": 46260,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 46260; catalogue title \"Naruto\" (2002), IMDb not recorded."
+    },
+    "a-11757": {
+      "tmdbId": 45782,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45782; catalogue title \"Sword Art Online\" (2012), IMDb not recorded."
+    },
+    "m-345887": {
+      "tmdbId": 345887,
+      "mediaType": "movie",
+      "evidence": "Existing TMDB sourceId /movie/345887 verified with exact title/year; catalogue title \"The Equalizer 2\" (2018), IMDb tt3766354."
+    },
+    "m-128": {
+      "tmdbId": 128,
+      "mediaType": "movie",
+      "evidence": "Existing TMDB sourceId /movie/128 verified with exact title/year; catalogue title \"Princess Mononoke\" (1997), IMDb tt0119698."
+    },
+    "t-86": {
+      "tmdbId": 60796,
+      "mediaType": "tv",
+      "evidence": "IMDb tt3560094 → TMDB TV 60796 (title/year match); catalogue title \"Stalker\" (2014), IMDb tt3560094."
+    },
+    "t-4129": {
+      "tmdbId": 3308,
+      "mediaType": "tv",
+      "evidence": "IMDb tt0310460 → TMDB TV 3308 (title/year match); catalogue title \"George Lopez\" (2002), IMDb tt0310460."
+    },
+    "t-2714": {
+      "tmdbId": 63610,
+      "mediaType": "tv",
+      "evidence": "IMDb tt4671682 → TMDB TV 63610 (title/year match); catalogue title \"Ties That Bind\" (2015), IMDb tt4671682."
+    },
+    "m-843": {
+      "tmdbId": 843,
+      "mediaType": "movie",
+      "evidence": "Existing TMDB sourceId /movie/843 verified with exact title/year; catalogue title \"In the Mood for Love\" (2000), IMDb tt0118694."
+    },
+    "t-5544": {
+      "tmdbId": 68151,
+      "mediaType": "tv",
+      "evidence": "IMDb tt2368518 → TMDB TV 68151 (title/year match); catalogue title \"Hunting Season\" (2012), IMDb tt2368518."
+    },
+    "m-7453": {
+      "tmdbId": 7453,
+      "mediaType": "movie",
+      "evidence": "Existing TMDB sourceId /movie/7453 verified with exact title/year; catalogue title \"The Hitchhiker's Guide to the Galaxy\" (2005), IMDb tt0371724."
+    },
+    "m-379": {
+      "tmdbId": 379,
+      "mediaType": "movie",
+      "evidence": "Existing TMDB sourceId /movie/379 verified with exact title/year; catalogue title \"Miller's Crossing\" (1990), IMDb tt0100150."
+    },
+    "m-369885": {
+      "tmdbId": 369885,
+      "mediaType": "movie",
+      "evidence": "Existing TMDB sourceId /movie/369885 verified with exact title/year; catalogue title \"Allied\" (2016), IMDb tt3640424."
+    }
+  }
+}

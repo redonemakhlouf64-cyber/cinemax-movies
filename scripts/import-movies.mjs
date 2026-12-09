@@ -448,10 +448,27 @@ for (const movie of dedupedMovies) {
   }
 }
 
+// Portrait URLs come from a snapshot, and the CDN removes files over time. A
+// dead URL renders as a broken image and produces a console error on every
+// profile view, so the import drops any portrait that
+// scripts/verify-portrait-urls.mjs has confirmed no longer resolves. Without a
+// cache file nothing is dropped — this step never probes the network itself.
+// The file is committed (not in the gitignored cache) so a CI rebuild reaches
+// the same result as a local build.
+let portraitHealth = {}
+try {
+  portraitHealth = JSON.parse(await readFile(path.resolve('data-sources/portrait-health.json'), 'utf8'))
+} catch {
+  portraitHealth = {}
+}
+const deadPortraits = Object.values(portraitHealth).filter((alive) => alive === false).length
+if (deadPortraits > 0) logStep(`portrait health: dropping ${deadPortraits} dead image url(s) from cache`)
+const livePortrait = (url) => (url && portraitHealth[url] !== false ? url : undefined)
+
 const peopleRecords = rankedPeople.map((person) => ({
   id: person.id,
   name: person.name,
-  image: person.image,
+  image: livePortrait(person.image),
   department: person.department,
   popularity: person.popularity,
   gender: person.gender,
@@ -866,6 +883,8 @@ const browseMovie = dedupedMovies.map(browseEntry).sort((a, b) => (b.popularity 
 const browseSeries = series.map(browseEntry).sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
 const browseAnime = anime.map(browseEntry).sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
 const browseAll = [...browseMovie, ...browseSeries, ...browseAnime].sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
+const verifiedPlaybackSet = new Set(verifiedPlaybackIds)
+const browseWatchable = browseAll.filter((entry) => verifiedPlaybackSet.has(entry.id))
 
 const search = allTitles.map((title) => ({
   i: title.id,
@@ -947,6 +966,7 @@ await writeFile(path.join(OUT, 'browse/movie.json'), JSON.stringify(browseMovie)
 await writeFile(path.join(OUT, 'browse/series.json'), JSON.stringify(browseSeries))
 await writeFile(path.join(OUT, 'browse/anime.json'), JSON.stringify(browseAnime))
 await writeFile(path.join(OUT, 'browse/all.json'), JSON.stringify(browseAll))
+await writeFile(path.join(OUT, 'browse/watchable.json'), JSON.stringify(browseWatchable))
 for (const [key, entries] of searchShards) {
   await writeFile(path.join(OUT, `search/${key}.json`), JSON.stringify(entries))
 }

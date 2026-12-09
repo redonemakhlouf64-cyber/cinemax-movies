@@ -3,14 +3,31 @@
 }
 
 .masthead {
+  position: relative;
+  overflow: hidden;
   padding-block: calc(var(--header-height) + clamp(46px, 7vw, 82px)) clamp(30px, 4vw, 46px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-soft);
   background:
-    radial-gradient(90% 130% at 85% 0%, rgba(214, 183, 122, 0.055) 0%, rgba(8, 10, 15, 0) 60%),
+    radial-gradient(80% 130% at 88% -10%, rgba(22, 119, 255, 0.2) 0%, rgba(5, 7, 13, 0) 58%),
+    linear-gradient(180deg, rgba(10, 16, 32, 0.42), transparent 70%),
     var(--bg);
 }
 
+.masthead::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -220px;
+  inset-inline-end: -120px;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(101, 183, 255, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 .mastheadInner {
+  position: relative;
+  z-index: 1;
   max-width: var(--container);
 }
 
@@ -72,11 +89,11 @@ html[dir='rtl'] .tab {
 .tabActive {
   background: var(--accent);
   border-color: var(--accent);
-  color: #12100b;
+  color: #04101f;
 }
 
 .tabActive:hover {
-  color: #12100b;
+  color: #04101f;
   border-color: var(--accent);
 }
 
@@ -95,9 +112,10 @@ html[dir='rtl'] .tab {
   flex-direction: column;
   gap: 20px;
   padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .sidebarHead {
@@ -154,15 +172,15 @@ html[dir='rtl'] .field > span {
 .field select,
 .sortBox select {
   width: 100%;
-  height: 40px;
-  padding-inline: 10px;
-  background: var(--surface);
+  height: 42px;
+  padding-inline: 12px;
+  background: rgba(10, 16, 32, 0.62);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 12px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .field select:hover,
@@ -217,13 +235,15 @@ html[dir='rtl'] .field > span {
   min-width: 0;
   height: 46px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  transition: border-color 0.2s;
+  border-radius: var(--radius-md);
+  background: rgba(10, 16, 32, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .searchBox:focus-within {
   border-color: var(--accent-muted);
+  box-shadow: 0 0 0 4px var(--accent-faint);
 }
 
 .searchBox input {
@@ -483,7 +503,7 @@ html[dir='rtl'] .errorState h2 {
 .toggleGroup { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .filterToggleChip { padding: 8px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: 9px; letter-spacing: .04em; line-height: 1.35; text-align: start; }
 .filterToggleChip:hover { color: var(--accent); border-color: var(--accent-muted); }
-.filterToggleActive { color: var(--accent); border-color: var(--accent); background: rgba(214, 183, 122, .08); }
+.filterToggleActive { color: var(--accent); border-color: var(--accent); background: rgba(41, 152, 255, .08); }
 html[dir='rtl'] .filterToggleChip { font-family: var(--font-arabic); font-size: 10px; letter-spacing: 0; }
 .rangeFields { display: flex; align-items: center; gap: 6px; }
 .rangeFields input { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text-primary); font-size: 11px; }

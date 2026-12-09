@@ -71,7 +71,7 @@ export function RatingWidget({ titleId, title }: { titleId: string; title: strin
       </label>
 
       <div className={styles.actions}>
-        <button type="button" className="btn btn--gold" onClick={save} disabled={!score}>
+        <button type="button" className="btn btn--primary" onClick={save} disabled={!score}>
           <Check size={15} aria-hidden="true" />
           {t('ratings.save')}
         </button>

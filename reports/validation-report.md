@@ -1,15 +1,16 @@
 # CINEMAX automated browser validation
 
-Generated: 2026-12-05T12:56:15.570Z
+Generated: 2026-12-08T23:06:43.308Z
 
-Target: `http://127.0.0.1:4175/cinemax-movies/` (base path `/cinemax-movies/`)
+Target: `http://127.0.0.1:4193/` (base path `/`)
 
 Browser: local Chromium launched through Playwright (`scripts/lib/browser.mjs`), desktop 1440×900 and mobile 390×844.
 
-Result: **52/52 checks passed**.
+Result: **57/57 checks passed**.
 
 | Result | Check | Evidence |
 | --- | --- | --- |
+| PASS | Homepage hero renders within budget | 4218ms after DOMContentLoaded |
 | PASS | Homepage HTTP 200 | 200 |
 | PASS | Homepage title | CINEMAX — Cinema, television and anime, curated |
 | PASS | Hero heading is present | Talk to Me |
@@ -20,7 +21,9 @@ Result: **52/52 checks passed**.
 | PASS | Nav item: Anime | — |
 | PASS | Nav item: People | — |
 | PASS | Nav item: Top rated | — |
+| PASS | No Google sign-in UI on homepage | 0 Google auth element(s) |
 | PASS | Account menu states the local-only boundary | — |
+| PASS | Account menu is local-only and not Google auth | Local profile LOCAL ONLY · NO TRACKING No account is required. Your watchlist and personal ratings a |
 | PASS | Homepage renders poster links | 613 poster images |
 | PASS | No broken visible images on homepage | — |
 | PASS | Homepage marks verified watchable titles | 41 visible watchable badges |
@@ -30,20 +33,21 @@ Result: **52/52 checks passed**.
 | PASS | Keyboard seek advances the internal player | 0.3s → 5.3s |
 | PASS | Subtitle menu exposes verified languages | 16 choices |
 | PASS | Arabic subtitle renders with RTL direction | هذا النصل يملك ماضى مظلم |
+| PASS | Watch action opens without a sign-in dialog | http://127.0.0.1:4193/watch/m-45745 · 0 dialog(s) |
 | PASS | Series shows real episode rows | 20 episodes in the selected season |
 | PASS | Series exposes a season selector | 1 season tab(s) |
-| PASS | Unplayable series explicitly says so | — |
+| PASS | Series without an internal source never claims internal playback | internal=0 external=0 unavailable=1 |
 | PASS | Season selector changes the real episode list | 13 rows / 13 rows, titles changed: true |
 | PASS | Episode search filters the selected season | 1 row(s) |
-| PASS | Unverified title shows no watch button | — |
+| PASS | Unverified title never claims internal playback | internal=0 external=0 unavailable=1 |
 | PASS | Search surfaces watchable results | 1 watch badge(s) |
-| PASS | Search returns title results | 6 results |
+| PASS | Search returns title results | 1 results |
 | PASS | Search loads segmented shards, not the full index | 2 shard request(s) |
 | PASS | Search navigates to title detail | The Matrix |
 | PASS | Detail page shows cast | 14 person links |
 | PASS | No broken visible images on detail | — |
 | PASS | Watchlist save control toggles | — |
-| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-05T12:55:27.208Z"} |
+| PASS | Rating 1–10 persists locally | {"titleId":"m-603","score":8,"updatedAt":"2026-12-08T23:06:04.491Z"} |
 | PASS | Community data is not fabricated | — |
 | PASS | Person detail route loads | Keanu Reeves |
 | PASS | Person page has known-for credits | — |
@@ -60,14 +64,15 @@ Result: **52/52 checks passed**.
 | PASS | Mobile player has no horizontal overflow | 0px overflow |
 | PASS | Landscape player has no horizontal overflow | 0px overflow |
 | PASS | No page exceptions | — |
+| PASS | No Google identity network requests | none |
 | PASS | No console errors | — |
 | PASS | No failed app/data requests | — |
 
 ## Performance snapshot
 
-- DOMContentLoaded: 233 ms
-- Load event: 234 ms
-- Requests observed: 63
+- DOMContentLoaded: 210 ms
+- Load event: 211 ms
+- Requests observed: 36
 - Transfer (resource timing): 6 kB
 
 Resource timing does not include third-party images that omit timing data, and this is a local preview rather than a production network measurement.

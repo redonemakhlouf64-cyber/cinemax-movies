@@ -1,7 +1,20 @@
 node_modules
 dist
+dist-a11y
+dist-perf
+dist-test
+playwright-report
+test-results
 .data-cache
 *.local
+.env
+.env.*
+!.env.example
+public/data/providers/nexstream.json
 .DS_Store
 .vite
 *.tsbuildinfo
+
+# STAR 01 local state
+tools/star01/data/
+tools/star01/config.json

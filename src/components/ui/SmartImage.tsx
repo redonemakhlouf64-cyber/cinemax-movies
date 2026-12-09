@@ -7,6 +7,7 @@ interface SmartImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src
   sizes?: string
   ratio?: string
   tmdbWidths?: boolean
+  retainPrevious?: boolean
 }
 
 export function SmartImage({
@@ -18,6 +19,7 @@ export function SmartImage({
   ratio,
   tmdbWidths = true,
   loading = 'lazy',
+  retainPrevious = false,
   ...rest
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false)
@@ -33,9 +35,9 @@ export function SmartImage({
       : undefined
 
   useEffect(() => {
-    setLoaded(false)
+    if (!retainPrevious) setLoaded(false)
     setFailed(false)
-  }, [src])
+  }, [src, retainPrevious])
 
   useEffect(() => {
     const image = imageRef.current

@@ -51,6 +51,9 @@ for (const media of raw.media) {
     }))
     .filter((person) => person.name !== 'Unknown')
   const studios = (media.studios?.nodes ?? []).filter((studio) => studio.isAnimationStudio !== false).map((studio) => studio.name)
+  const trailerKey = String(media.trailer?.site ?? '').toLowerCase() === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(String(media.trailer?.id ?? ''))
+    ? String(media.trailer.id)
+    : undefined
   const year = media.startDate?.year ?? media.seasonYear ?? yearFromDate(media.startDate?.year)
   const releaseDate = year ? `${year}-${String(media.startDate?.month ?? 1).padStart(2, '0')}-${String(media.startDate?.day ?? 1).padStart(2, '0')}` : undefined
 
@@ -98,6 +101,7 @@ for (const media of raw.media) {
     writers,
     studios: studios.slice(0, 4),
     status: media.status ?? undefined,
+    trailerUrl: trailerKey ? `https://www.youtube.com/watch?v=${trailerKey}` : undefined,
     animeFormat: media.format ?? undefined,
     safety: 'SAFE',
     safetyReason: 'Passed conservative metadata classification',
@@ -107,7 +111,7 @@ for (const media of raw.media) {
       sourceName: 'AniList',
       sourceUrl: 'https://anilist.co/',
       license: 'AniList API Terms of Use — attribution required',
-      fields: ['title', 'description', 'startDate', 'genres', 'averageScore', 'popularity', 'coverImage', 'bannerImage'],
+      fields: ['title', 'description', 'startDate', 'genres', 'averageScore', 'popularity', 'coverImage', 'bannerImage', 'trailer'],
     },
   })
 }

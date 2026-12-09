@@ -14,10 +14,10 @@ const redirectPage = `<!doctype html>
     <title>CINEMAX — Redirecting</title>
     <meta name="robots" content="noindex" />
     <style>
-      html,body{margin:0;height:100%;background:#080A0F;color:#F5F3EE;font-family:Helvetica,Arial,sans-serif;display:grid;place-items:center}
-      .m{text-align:center;letter-spacing:.3em;font-size:12px;color:#9299A6}
-      .l{margin-top:18px;width:80px;height:1px;background:#252B35;position:relative;overflow:hidden}
-      .l::after{content:"";position:absolute;inset:0;background:#D6B77A;animation:p 1.4s infinite cubic-bezier(.65,0,.35,1)}
+      html,body{margin:0;height:100%;background:#05070D;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;display:grid;place-items:center}
+      .m{text-align:center;letter-spacing:.3em;font-size:12px;color:#A7B3C7}
+      .l{margin-top:18px;width:80px;height:1px;background:#1A2A40;position:relative;overflow:hidden}
+      .l::after{content:"";position:absolute;inset:0;background:#1677FF;animation:p 1.4s infinite cubic-bezier(.65,0,.35,1)}
       @keyframes p{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
     </style>
     <script>

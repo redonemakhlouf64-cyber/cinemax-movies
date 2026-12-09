@@ -21,6 +21,12 @@ export function Hero({ items }: HeroProps) {
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
   const timer = useRef<number | null>(null)
+  const preloaded = useRef<HTMLImageElement[]>([])
+  const loadedImages = useRef(new Set<string>())
+  const loadingImages = useRef(new Set<string>())
+  const pending = useRef<number | null>(null)
+  const [imageCacheTick, setImageCacheTick] = useState(0)
+  const [rotationEpoch, setRotationEpoch] = useState(0)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -30,12 +36,74 @@ export function Hero({ items }: HeroProps) {
     return () => mq.removeEventListener('change', handler)
   }, [])
 
+  const preload = useCallback(
+    (index: number) => {
+      const item = items[index]
+      const src = item?.backdrop ?? item?.poster
+      if (!src || loadedImages.current.has(src) || loadingImages.current.has(src)) return
+      loadingImages.current.add(src)
+      const image = new Image()
+      image.decoding = 'async'
+      image.onload = () => {
+        loadingImages.current.delete(src)
+        loadedImages.current.add(src)
+        setImageCacheTick((tick) => tick + 1)
+      }
+      image.onerror = () => {
+        loadingImages.current.delete(src)
+        loadedImages.current.add(src)
+        setImageCacheTick((tick) => tick + 1)
+      }
+      image.src = src
+      preloaded.current.push(image)
+      if (preloaded.current.length > 8) preloaded.current.shift()
+    },
+    [items],
+  )
+
   const go = useCallback(
     (next: number) => {
-      setActive(((next % items.length) + items.length) % items.length)
+      const target = ((next % items.length) + items.length) % items.length
+      const item = items[target]
+      const src = item?.backdrop ?? item?.poster
+      if (src && !loadedImages.current.has(src)) {
+        pending.current = target
+        preload(target)
+        return
+      }
+      pending.current = null
+      setActive(target)
     },
-    [items.length],
+    [items, preload],
   )
+
+  const select = useCallback(
+    (index: number) => {
+      if (timer.current) window.clearTimeout(timer.current)
+      setRotationEpoch((epoch) => epoch + 1)
+      go(index)
+    },
+    [go],
+  )
+
+  useEffect(() => {
+    // Give the visible hero priority on first paint. Later slides have the full
+    // rotation window to preload; a manual slide click preloads immediately.
+    const delay = active === 0 ? 2500 : 250
+    const timer = window.setTimeout(() => preload((active + 1) % items.length), delay)
+    return () => window.clearTimeout(timer)
+  }, [active, items.length, preload])
+
+  useEffect(() => {
+    if (pending.current === null) return
+    const target = pending.current
+    const item = items[target]
+    const src = item?.backdrop ?? item?.poster
+    if (src && loadedImages.current.has(src)) {
+      pending.current = null
+      setActive(target)
+    }
+  }, [imageCacheTick, items])
 
   useEffect(() => {
     if (paused || reduced || items.length < 2) return
@@ -43,7 +111,7 @@ export function Hero({ items }: HeroProps) {
     return () => {
       if (timer.current) window.clearTimeout(timer.current)
     }
-  }, [active, paused, reduced, go, items.length])
+  }, [active, paused, reduced, go, items.length, rotationEpoch])
 
   if (!items.length) return null
   const item = items[active]
@@ -52,13 +120,14 @@ export function Hero({ items }: HeroProps) {
 
   return (
     <section className={styles.hero} aria-label={t('hero.eyebrow')}>
-      <div className={styles.media} key={item.id}>
+      <div className={styles.media}>
         <SmartImage
           src={item.backdrop ?? item.poster}
           alt=""
           loading="eager"
           sizes="100vw"
           className={styles.image}
+          retainPrevious
         />
       </div>
       <div className={styles.veil} aria-hidden="true" />
@@ -105,16 +174,16 @@ export function Hero({ items }: HeroProps) {
             {item.language ? <span>{languageName(item.language, lang)}</span> : null}
           </div>
 
-          <p className={styles.overview}>{item.overview || item.tagline || t('details.noOverview')}</p>
+          <p className={styles.overview} dir="auto">{item.overview || item.tagline || t('details.noOverview')}</p>
 
           <div className={styles.actions}>
             {watchable ? (
-              <Link to={`/watch/${item.id}`} className="btn btn--gold" data-testid="hero-watch-now">
+              <Link to={`/watch/${item.id}`} className="btn btn--primary" data-testid="hero-watch-now">
                 <Play size={15} fill="currentColor" aria-hidden="true" />
                 {t('player.watchNow')}
               </Link>
             ) : null}
-            <Link to={`/title/${item.id}`} className={watchable ? 'btn btn--ghost' : 'btn btn--gold'}>
+            <Link to={`/title/${item.id}`} className={watchable ? 'btn btn--ghost' : 'btn btn--primary'}>
               {t('hero.explore')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
@@ -134,7 +203,7 @@ export function Hero({ items }: HeroProps) {
                 aria-selected={index === active}
                 aria-label={`${t('hero.slide')} ${index + 1}: ${slide.title}`}
                 className={`${styles.slideBtn} ${index === active ? styles.slideActive : ''}`}
-                onClick={() => go(index)}
+                onClick={() => select(index)}
               >
                 <span className={styles.slideIndex}>{String(index + 1).padStart(2, '0')}</span>
                 <span className={styles.slideTitle}>{slide.title}</span>

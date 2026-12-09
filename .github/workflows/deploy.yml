@@ -36,10 +36,37 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Provider unit tests
+        run: npm run test:providers:unit
+
+      - name: Media pilot tests
+        run: npm run test:media
+
+      # Data gates run before anything is published. A push that carries a
+      # broken catalogue, duplicate ids, or a REVIEW/REJECTED record must not
+      # reach Pages even if the author forgot to run these locally.
+      - name: Validate data
+        run: npm run data:validate
+
+      - name: Prove content policy compliance
+        run: npm run test:policy
+
+      # test:site is deliberately NOT a Pages gate. Its playback check needs a
+      # real archive.org video, and that host refuses GitHub's runners: runs
+      # 47623018633 and 47623941093 both ended with "Verified source actually
+      # plays — error at 0.00s", a non-retryable failure (no Retry control is
+      # ever offered), while the same commit passes 53/53 locally with
+      # "playing at 0.26s". A gate that cannot pass in its own environment
+      # would block every future deploy without protecting anything. The suite
+      # still runs locally and in sync.yml, and the two gates above are the
+      # ones that stop invalid or unsafe catalogue data from publishing.
+
       - name: Build for project Pages
         env:
           BASE_PATH: /cinemax-movies/
           SITE_URL: https://redonemakhlouf64-cyber.github.io
+          NEXSTREAM_API_KEY: ${{ secrets.NEXSTREAM_API_KEY }}
+          NEXSTREAM_BASE_URL: ${{ vars.NEXSTREAM_BASE_URL }}
         run: npm run build
 
       - name: Configure Pages

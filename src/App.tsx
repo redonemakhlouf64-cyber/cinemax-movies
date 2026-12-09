@@ -7,7 +7,6 @@ import { SearchProvider } from './context/SearchContext'
 import { WatchlistProvider } from './context/WatchlistContext'
 import { StreamingProvider } from './context/StreamingContext'
 import { PlaybackProvider } from './context/PlaybackContext'
-import { AuthProvider } from './context/AuthContext'
 import styles from './App.module.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -18,6 +17,7 @@ const TitleDetails = lazy(() => import('./pages/TitleDetails'))
 const PersonDetails = lazy(() => import('./pages/PersonDetails'))
 const About = lazy(() => import('./pages/About'))
 const Watch = lazy(() => import('./pages/Watch'))
+const EpisodeWatch = lazy(() => import('./pages/EpisodeWatch'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function Loading() {
@@ -33,7 +33,6 @@ export default function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-        <AuthProvider>
         <SearchProvider>
           <WatchlistProvider>
             <StreamingProvider>
@@ -52,7 +51,7 @@ export default function App() {
                   <Route path="watchlist" element={<Watchlist />} />
                   <Route path="title/:id" element={<TitleDetails />} />
                   <Route path="watch/:id" element={<Watch />} />
-                  <Route path="watch/:id/season/:season/episode/:episode" element={<Watch />} />
+                  <Route path="watch/:id/season/:season/episode/:episode" element={<EpisodeWatch />} />
                   <Route path="person/:id" element={<PersonDetails />} />
                   <Route path="about" element={<About />} />
                   <Route path="*" element={<NotFound />} />
@@ -64,7 +63,6 @@ export default function App() {
             </StreamingProvider>
           </WatchlistProvider>
         </SearchProvider>
-        </AuthProvider>
       </LanguageProvider>
     </ErrorBoundary>
   )

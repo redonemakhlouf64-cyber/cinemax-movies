@@ -1,7 +1,8 @@
 # Playback source audit
 
-Generated: 2026-12-05
+Generated: 2026-12-08
 Registry: `public/data/streaming/sources.json` · Policy: `config/public-domain-films.json`
+Pilot evidence: `reports/animation-pilot-verification.md` · `config/media-pilot-evidence.json`
 
 ---
 
@@ -9,17 +10,18 @@ Registry: `public/data/streaming/sources.json` · Policy: `config/public-domain-
 
 | Metric | Count |
 | --- | ---: |
-| Registered playback sources | **26** |
-| `INTERNAL_PLAYBACK_ALLOWED` | **26 (100%)** |
+| Registered playback sources | **46** |
+| `INTERNAL_PLAYBACK_ALLOWED` | **46 (100%)** |
 | `EXTERNAL_ONLY` | 0 |
 | `PERMISSION_UNKNOWN` | 0 |
 | `NOT_AUTHORIZED` | 0 |
 | `BROKEN` | 0 |
 | `UNAVAILABLE` | 0 |
-| Sources with recorded licence evidence | **26 (100%)** |
-| Sources with recorded rights holder | **26 (100%)** |
-| Sources with ranged-request proof (HTTP 206) | **26 (100%)** |
-| Titles publicly playable | **26 / 87,227** |
+| Sources with recorded licence evidence | **46 (100%)** |
+| Sources with recorded rights holder | **46 (100%)** |
+| Sources with ranged-request proof (HTTP 206) | **46 (100%)** |
+| Titles publicly playable | **46 / 87,227** |
+| Animation pilot titles browser-verified | **20 / 20** |
 
 **Only sources that cleared every check are playable.** Nothing is playable by
 default.
@@ -30,14 +32,15 @@ default.
 
 | Licence | Sources |
 | --- | ---: |
-| Public domain mark 1.0 | **24** |
+| Public domain mark 1.0 | **43** |
+| Public domain | **1** (Minnie the Moocher) |
 | CC BY 3.0 | **1** (Sintel) |
 | CC0 1.0 | **1** |
-| **Total** | **26** |
+| **Total** | **46** |
 
 | Provider | Sources |
 | --- | ---: |
-| Internet Archive | **25** |
+| Internet Archive | **45** |
 | Blender Foundation open movie | **1** |
 
 Every source is either public domain or Creative Commons. **No commercial,
@@ -73,11 +76,12 @@ From `config/public-domain-films.json` → `policy`:
 
 | Check | Result |
 | --- | --- |
-| URL is HTTPS | ✅ 26/26 |
-| Ranged request succeeds (206) | ✅ 26/26 |
-| Browser-compatible MIME (`video/mp4`) | ✅ 26/26 |
-| File integrity (MD5 recorded) | ✅ 26/26 |
-| Duration known | ✅ 26/26 |
+| URL is HTTPS | ✅ 46/46 |
+| Ranged request succeeds (206) | ✅ 46/46 |
+| Browser-compatible MIME (`video/mp4`) | ✅ 46/46 |
+| File integrity (MD5 and SHA-1 recorded) | ✅ 46/46 |
+| Duration known | ✅ 46/46 |
+| 20 animation pilot titles: decoded dimensions, duration and advancing clock | ✅ 20/20 |
 
 ---
 
@@ -85,7 +89,7 @@ From `config/public-domain-films.json` → `policy`:
 
 | Status | Meaning | Count | Why zero |
 | --- | --- | ---: | --- |
-| `INTERNAL_PLAYBACK_ALLOWED` | licence + technical checks passed | **26** | — |
+| `INTERNAL_PLAYBACK_ALLOWED` | licence + technical checks passed | **46** | — |
 | `EXTERNAL_ONLY` | may link out, not embed | 0 | no source is merely link-only |
 | `PERMISSION_UNKNOWN` | not yet assessed | 0 | nothing was registered unassessed |
 | `NOT_AUTHORIZED` | assessed and refused | 0 | refused items are never registered |
@@ -104,10 +108,13 @@ that nothing was rejected. Rejections happen *before* registration, in
 | | Count |
 | --- | ---: |
 | Titles in catalogue | 87,227 |
-| **Titles with internal playback** | **26** |
-| **Titles without** | **87,201** |
+| **Titles with internal playback** | **46** |
+| **Titles without** | **87,181** |
+| Animation pilot, fully integrated and browser-verified | **20** |
+| Animation pilot, rehosted to CINEMAX-owned storage | **0** |
+| Animation pilot, full-file SHA-256 acquired | **0** |
 
-For every one of those 87,201 titles the player renders:
+For every one of those 87,181 titles the player renders:
 
 > **"Not currently available for internal playback."**
 
@@ -140,9 +147,11 @@ A source is only embedded when:
 2. `source.providerId === provider.id`, **and**
 3. `source.type === 'native-video'` (our own `<video>` element, not a third-party iframe)
 
-`embedding: "native"` on all 26 sources means CINEMAX serves the `<video>`
+`embedding: "native"` on all 46 sources means CINEMAX serves the `<video>`
 element itself — no third-party player, no tracking frame, no external
-controls.
+controls. The 20 animation-pilot sources use the archive item's delivery host
+for playback (canonical `/download/` URL retained in `evidence.canonicalUrl`)
+because the redirect node intermittently exceeded the browser timeout.
 
 ---
 
@@ -158,7 +167,41 @@ controls.
 
 ---
 
-## 8. Recommendations
+## 8. Animation media pilot (20 assets)
+
+| Metric | Result |
+| --- | ---: |
+| Pilot titles | **20** |
+| Actual provider files identified | **20** |
+| Unique IA MD5s | **20** |
+| Total provider bytes | **1,073,219,355** (≈1.07 GB) |
+| Browser-played on `/watch/{id}` | **20/20** |
+| Decoded dimensions and duration matched | **20/20** |
+| Advancing playback clock observed | **20/20** |
+| Rehosted/uploaded by CINEMAX | **0** |
+| Full-file SHA-256 computed | **0** |
+
+The pilot is 17 Fleischer/Famous Superman shorts plus *Popeye the Sailor Meets
+Sindbad the Sailor*, *Aladdin and His Wonderful Lamp* and *Minnie the Moocher*.
+Exact files, byte sizes, MD5, SHA-1, duration and dimensions are in
+`config/media-pilot-evidence.json`.
+
+### Explicit acquisition limitation
+
+The files are real, playable Internet Archive assets, not candidate links.
+They remain provider-hosted. This repository has **no CINEMAX-owned media
+bucket and no write-authorized upload credential**. The available Cloudflare
+account contains only two unrelated buckets and refused bucket creation/CORS
+with HTTP 403. Measured archive.org throughput on this device was about
+**71 KB/s**, so a full 1.07 GB download would take roughly four hours; the
+release did not claim a completed download, upload or SHA-256 that did not
+happen. Completing that branch requires an approved CINEMAX bucket and a
+bandwidth window, after which the existing `scripts/ingest-media.mjs` pipeline
+can record size/MD5 checks, MP4 signature, FFprobe, SHA-256 and deduplication.
+
+---
+
+## 9. Recommendations
 
 1. **Expand only along licence lines** — public-domain and CC-licensed works
    can be added without a per-title rights review.
@@ -167,13 +210,13 @@ controls.
 3. **Never promote a source to `INTERNAL_PLAYBACK_ALLOWED` on reachability
    alone.**
 4. **Keep the playable count stated separately from the catalogue count** —
-   26 playable of 87,227 must never be blended into a single number.
+   46 playable of 87,227 must never be blended into a single number.
 5. Record `jurisdiction` for every new public-domain claim; US public-domain
    status does not automatically hold worldwide.
 
 ---
 
-## 9. Reproducing
+## 10. Reproducing
 
 ```bash
 npm run data:validate

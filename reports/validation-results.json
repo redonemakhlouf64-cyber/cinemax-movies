@@ -1,15 +1,20 @@
 {
-  "generatedAt": "2026-12-05T12:56:15.570Z",
-  "site": "http://127.0.0.1:4175/cinemax-movies/",
-  "base": "/cinemax-movies/",
+  "generatedAt": "2026-12-08T23:06:43.308Z",
+  "site": "http://127.0.0.1:4193/",
+  "base": "/",
   "viewport": "1440x900 desktop / 390x844 mobile",
   "performance": {
-    "domContentLoaded": 233,
-    "load": 234,
-    "resources": 63,
+    "domContentLoaded": 210,
+    "load": 211,
+    "resources": 36,
     "transferKb": 6
   },
   "checks": [
+    {
+      "name": "Homepage hero renders within budget",
+      "passed": true,
+      "detail": "4218ms after DOMContentLoaded"
+    },
     {
       "name": "Homepage HTTP 200",
       "passed": true,
@@ -61,9 +66,19 @@
       "detail": ""
     },
     {
+      "name": "No Google sign-in UI on homepage",
+      "passed": true,
+      "detail": "0 Google auth element(s)"
+    },
+    {
       "name": "Account menu states the local-only boundary",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "Account menu is local-only and not Google auth",
+      "passed": true,
+      "detail": "Local profile LOCAL ONLY · NO TRACKING No account is required. Your watchlist and personal ratings a"
     },
     {
       "name": "Homepage renders poster links",
@@ -111,6 +126,11 @@
       "detail": "هذا النصل يملك ماضى مظلم"
     },
     {
+      "name": "Watch action opens without a sign-in dialog",
+      "passed": true,
+      "detail": "http://127.0.0.1:4193/watch/m-45745 · 0 dialog(s)"
+    },
+    {
       "name": "Series shows real episode rows",
       "passed": true,
       "detail": "20 episodes in the selected season"
@@ -121,9 +141,9 @@
       "detail": "1 season tab(s)"
     },
     {
-      "name": "Unplayable series explicitly says so",
+      "name": "Series without an internal source never claims internal playback",
       "passed": true,
-      "detail": ""
+      "detail": "internal=0 external=0 unavailable=1"
     },
     {
       "name": "Season selector changes the real episode list",
@@ -136,9 +156,9 @@
       "detail": "1 row(s)"
     },
     {
-      "name": "Unverified title shows no watch button",
+      "name": "Unverified title never claims internal playback",
       "passed": true,
-      "detail": ""
+      "detail": "internal=0 external=0 unavailable=1"
     },
     {
       "name": "Search surfaces watchable results",
@@ -148,7 +168,7 @@
     {
       "name": "Search returns title results",
       "passed": true,
-      "detail": "6 results"
+      "detail": "1 results"
     },
     {
       "name": "Search loads segmented shards, not the full index",
@@ -178,7 +198,7 @@
     {
       "name": "Rating 1–10 persists locally",
       "passed": true,
-      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-05T12:55:27.208Z\"}"
+      "detail": "{\"titleId\":\"m-603\",\"score\":8,\"updatedAt\":\"2026-12-08T23:06:04.491Z\"}"
     },
     {
       "name": "Community data is not fabricated",
@@ -261,6 +281,11 @@
       "detail": ""
     },
     {
+      "name": "No Google identity network requests",
+      "passed": true,
+      "detail": "none"
+    },
+    {
       "name": "No console errors",
       "passed": true,
       "detail": ""
@@ -271,7 +296,7 @@
       "detail": ""
     }
   ],
-  "passed": 52,
+  "passed": 57,
   "failed": 0,
   "consoleErrors": [],
   "pageErrors": [],

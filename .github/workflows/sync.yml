@@ -49,6 +49,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # ── Rebuild the inputs the importers read ───────────────────────────
+      # Everything the importers consume lives in .data-cache/, which is
+      # gitignored — a fresh checkout has none of it, so the import would fail
+      # on its first readFile without this step. Every URL here is public and
+      # requires no credential.
+      - name: Fetch source datasets
+        run: npm run data:fetch
+
       # ── Reapply moderation ──────────────────────────────────────────────
       # Re-screening happens inside the import; nothing is auto-approved.
       # Anime reclassification is driven by scripts/lib/moderation.mjs, the
@@ -56,14 +64,20 @@ jobs:
       - name: Reapply content policy to anime
         run: node scripts/import-anime.mjs
 
+      - name: Refresh AniList trailer map
+        run: npm run anilist:trailers
+
       - name: Import catalogue and screen every record
         run: node scripts/import-movies.mjs
 
       - name: Reconcile episodes with the published catalogue
         run: node scripts/prune-episodes.mjs
 
-      - name: Re-apply CC0 enrichment (additive only)
-        run: node scripts/import-filmmap.mjs
+      # Filmmap is deliberately NOT re-run here. Its input CSVs are not
+      # published by data:fetch (they live only in the gitignored cache), and
+      # the enrichment it produces is static Phase 1 data — re-importing it
+      # would either fail outright or rewrite committed output for no gain.
+      # Run scripts/import-filmmap.mjs locally when that dataset changes.
 
       # ── Gates ───────────────────────────────────────────────────────────
       # Any failure here aborts before a commit is ever created.
@@ -131,6 +145,17 @@ jobs:
           - No playback URL was registered by this run.
           - All gates ran before any commit was created.
           EOF
+
+      # The log above is written after the commit step, so it is never part of
+      # that commit — publish it as an artifact instead of silently discarding
+      # the only record of what the run did.
+      - name: Publish sync log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-log
+          path: reports/sync-log.md
+          if-no-files-found: ignore
 
       - name: Open an issue if the run failed
         if: failure()

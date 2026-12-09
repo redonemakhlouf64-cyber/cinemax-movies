@@ -62,9 +62,12 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
   }, [debounced])
 
   const { data, loading, error, retry } = useAsync(async () => {
-    const [manifest, index] = await Promise.all([getManifest(), getBrowseIndex(validType)])
+    // Only verified titles can satisfy either filter, so never download the
+    // 30 MB all-titles index just to throw away all but 26 rows.
+    const indexType = watchableOnly || publicDomainOnly ? 'watchable' : validType
+    const [manifest, index] = await Promise.all([getManifest(), getBrowseIndex(indexType)])
     return { manifest, index }
-  }, [validType])
+  }, [validType, watchableOnly, publicDomainOnly])
 
   const filtered = useMemo(() => {
     if (!data) return []
@@ -456,7 +459,7 @@ export default function Browse({ presetType }: { presetType?: 'all' | MediaType 
             <div className={styles.errorState}>
               <h2>{t('browse.error.title')}</h2>
               <p>{t('browse.error.body')}</p>
-              <button type="button" className="btn btn--gold" onClick={retry}>
+              <button type="button" className="btn btn--primary" onClick={retry}>
                 {t('browse.retry')}
               </button>
             </div>

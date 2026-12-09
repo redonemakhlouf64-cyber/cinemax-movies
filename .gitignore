@@ -10,7 +10,6 @@ test-results
 .env
 .env.*
 !.env.example
-public/data/providers/nexstream.json
 .DS_Store
 .vite
 *.tsbuildinfo

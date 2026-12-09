@@ -11,7 +11,6 @@ import {
   Clock,
   ExternalLink,
   Film,
-  Globe2,
   Layers,
   Lock,
   Play,
@@ -25,11 +24,9 @@ import { useLanguage } from '../context/LanguageContext'
 import { useWatchlist } from '../context/WatchlistContext'
 import { useStreaming } from '../context/StreamingContext'
 import { useAsync } from '../hooks/useAsync'
-import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
 import { episodeWatchPath } from '../services/playback/episode-navigation'
-import { resolveTitleTmdbId, isExternalPlaybackEligible } from '../services/providers/tmdb/id-map'
 import { loadTitleExtras, providerLogoUrl } from '../services/providers/title-extras'
 import { formatDate, formatNumber, formatRating, genreLabel, languageName } from '../i18n'
 import { SmartImage } from '../components/ui/SmartImage'
@@ -61,7 +58,6 @@ export default function TitleDetails() {
     [item?.id, item?.type],
   )
   const resolved = useMemo(() => (item ? resolve(item.id) : null), [item, resolve])
-  const nexStream = useNexStream()
   const { data: extras } = useAsync(
     () => (item ? loadTitleExtras(item) : Promise.resolve(null)),
     [item?.id, item?.type],
@@ -169,25 +165,8 @@ export default function TitleDetails() {
 
   const isSeries = item.type !== 'movie'
   const internalWatchable = Boolean(resolved?.sources.length)
-  const tmdbId = resolveTitleTmdbId(item, nexStream.idMap)
-  const externalEligible = nexStream.status === 'ready' && Boolean(tmdbId) && isExternalPlaybackEligible(item)
-  const firstExternalEpisode = isSeries
-    ? episodeData?.seasons
-        .filter((entry) => entry.season > 0)
-        .map((entry) => {
-          const episode = entry.episodes.find((candidate) => Number.isSafeInteger(candidate.number) && (candidate.number ?? 0) > 0)
-          return episode ? { season: entry.season, episode } : null
-        })
-        .find((entry) => entry !== null) ?? null
-    : null
-  const externalMovie = externalEligible && !isSeries
-  const externalSeries = externalEligible && isSeries && Boolean(firstExternalEpisode)
-  const canWatch = internalWatchable || externalMovie || externalSeries
-  const watchHref = internalWatchable
-    ? `/watch/${item.id}`
-    : externalSeries && firstExternalEpisode
-      ? episodeWatchPath(item.id, firstExternalEpisode)
-      : `/watch/${item.id}`
+  const canWatch = internalWatchable
+  const watchHref = `/watch/${item.id}`
   const activeSeason = episodeData?.seasons.find((entry) => entry.season === season) ?? episodeData?.seasons[0]
   const episodeNeedle = episodeQuery.trim().toLowerCase()
   const visibleEpisodes = activeSeason?.episodes.filter((episode) => {
@@ -248,8 +227,7 @@ export default function TitleDetails() {
                 {item.status ? <span className={styles.status}>{item.status}</span> : null}
                 {canWatch ? (
                   <span className={styles.watchableBadge}>
-                    {internalWatchable ? <BadgeCheck size={12} aria-hidden="true" /> : <Globe2 size={12} aria-hidden="true" />}{' '}
-                    {internalWatchable ? t('player.available') : t('player.externalAvailable')}
+                    <BadgeCheck size={12} aria-hidden="true" /> {t('player.available')}
                   </span>
                 ) : null}
               </div>
@@ -312,10 +290,10 @@ export default function TitleDetails() {
                     <Link
                       to={watchHref}
                       className={`btn btn--primary ${styles.watchNow}`}
-                      data-testid={internalWatchable ? 'watch-now' : 'external-watch-now'}
+                      data-testid="watch-now"
                     >
                       <Play size={15} fill="currentColor" aria-hidden="true" />
-                      {internalWatchable ? t('player.watchNow') : t('player.externalWatch')}
+                      {t('player.watchNow')}
                     </Link>
                   ) : (
                     <span className={styles.unavailableButton} data-testid="playback-unavailable">
@@ -508,8 +486,8 @@ export default function TitleDetails() {
                     <span>{visibleEpisodes.length} / {activeSeason.episodes.length}</span>
                   </label>
                   <p className={styles.episodeNotice} data-testid="episode-metadata-only-notice">
-                    {externalSeries ? <Globe2 size={13} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}
-                    {externalSeries ? t('player.externalSourceBody') : t('player.allEpisodesUnavailable')}
+                    <Lock size={13} aria-hidden="true" />
+                    {t('player.allEpisodesUnavailable')}
                   </p>
                   <ol className={styles.episodes} data-testid="episode-list">
                     {visibleEpisodes.map((episode) => {
@@ -532,17 +510,10 @@ export default function TitleDetails() {
                               {episode.runtime ? <span>{episode.runtime} min</span> : null}
                               {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
                             </span>
-                            {externalSeries ? (
-                              <span className={styles.episodeExternalLink} title={t('player.externalSourceBody')}>
-                                <Globe2 size={12} aria-hidden="true" />
-                                <span>{t('player.externalWatch')}</span>
-                              </span>
-                            ) : (
-                              <span className={styles.episodeUnavailable} title={t('episode.metadataOnlyTitle')}>
-                                <Lock size={12} aria-hidden="true" />
-                                <span>{t('episode.metadataOnly')}</span>
-                              </span>
-                            )}
+                            <span className={styles.episodeUnavailable} title={t('episode.metadataOnlyTitle')}>
+                              <Lock size={12} aria-hidden="true" />
+                              <span>{t('episode.metadataOnly')}</span>
+                            </span>
                           </Link>
                         </li>
                       )
@@ -579,26 +550,21 @@ export default function TitleDetails() {
             {canWatch ? (
               <>
                 <h3>
-                  {internalWatchable ? <BadgeCheck size={16} aria-hidden="true" /> : <Globe2 size={16} aria-hidden="true" />}{' '}
-                  {internalWatchable ? t('player.available') : t('player.externalAvailable')}
+                  <BadgeCheck size={16} aria-hidden="true" /> {t('player.available')}
                 </h3>
-                <p>
-                  {internalWatchable
-                    ? `${resolved?.sources[0]?.providerName} · ${resolved?.sources[0]?.license}`
-                    : t('player.externalSourceBody')}
-                </p>
+                <p>{`${resolved?.sources[0]?.providerName} · ${resolved?.sources[0]?.license}`}</p>
                 <p className={styles.availabilityMeta}>
-                  {internalWatchable && resolved?.sources[0]?.subtitles.length ? (
+                  {resolved?.sources[0]?.subtitles.length ? (
                     <span><Captions size={12} aria-hidden="true" /> {resolved.sources[0].subtitles.length} {t('player.languages')}</span>
                   ) : null}
-                  {internalWatchable ? <span>{resolved?.sources[0]?.jurisdiction}</span> : <span>{t('player.externalStatus')}</span>}
+                  <span>{resolved?.sources[0]?.jurisdiction}</span>
                 </p>
                 <Link to={watchHref} className="btn btn--primary">{t('player.watch')}</Link>
               </>
             ) : (
               <>
                 <h3><Lock size={15} aria-hidden="true" /> {t('player.notAvailable')}</h3>
-                <p>{isSeries && !tmdbId ? t('player.externalMissingId') : t('player.unavailableBody')}</p>
+                <p>{t('player.unavailableBody')}</p>
               </>
             )}
           </div>

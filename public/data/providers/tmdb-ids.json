@@ -6,12 +6,12 @@
     "m-597": {
       "tmdbId": 597,
       "mediaType": "movie",
-      "evidence": "Documented NexStream movie example /embed/movie/597; catalogue title Titanic (1997), IMDb tt0120338."
+      "evidence": "TMDB id 597 maps to Titanic (1997), IMDb tt0120338."
     },
     "t-82": {
       "tmdbId": 1399,
       "mediaType": "tv",
-      "evidence": "Documented NexStream TV example /embed/tv/1399/1/1; catalogue title Game of Thrones (2011), IMDb tt0944947."
+      "evidence": "TMDB id 1399 maps to Game of Thrones (2011), IMDb tt0944947."
     },
     "a-1535": {
       "tmdbId": 13916,

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-09T00:00:00.000Z",
+  "policy": "Only real, rights-cleared, browser-verified episode sources may be listed. Keys are `${titleId}:${episodeId}`. Entries that are not INTERNAL_PLAYBACK_ALLOWED native HTTPS video are ignored by the client. No fake URLs, no generic series links, no mismatched episodes.",
+  "sources": {}
+}

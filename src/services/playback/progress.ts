@@ -27,6 +27,10 @@ function finiteNonNegative(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null
 }
 
+function nonNegativeInteger(value: unknown): number | null {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : null
+}
+
 /** A position at or beyond this point is treated as finished, never resumed. */
 export function completionThreshold(duration: number): number {
   const safe = Number.isFinite(duration) && duration > 0 ? duration : 0
@@ -105,6 +109,9 @@ export function sanitizeProgressEntry(entry: PlaybackProgress | null | undefined
 
   const episodeId = safeText(entry.episodeId, 200) ?? undefined
   const episodeLabel = safeText(entry.episodeLabel, 200) ?? undefined
+  const episodeTitle = safeText(entry.episodeTitle, 300) ?? undefined
+  const seasonNumber = nonNegativeInteger(entry.seasonNumber)
+  const episodeNumber = nonNegativeInteger(entry.episodeNumber)
   const poster = safePoster(entry.poster)
   const clamped = duration > 0 ? Math.min(position, duration) : position
 
@@ -116,6 +123,9 @@ export function sanitizeProgressEntry(entry: PlaybackProgress | null | undefined
     type,
     ...(episodeId ? { episodeId } : {}),
     ...(episodeLabel ? { episodeLabel } : {}),
+    ...(episodeTitle ? { episodeTitle } : {}),
+    ...(seasonNumber !== null ? { seasonNumber } : {}),
+    ...(episodeNumber !== null ? { episodeNumber } : {}),
     position: clamped,
     duration,
     updatedAt,
@@ -133,6 +143,9 @@ export interface ProgressInput {
   poster?: string
   episodeId?: string
   episodeLabel?: string
+  seasonNumber?: number
+  episodeNumber?: number
+  episodeTitle?: string
   completed?: boolean
   now?: Date
 }
@@ -148,6 +161,9 @@ export function createProgressEntry(input: ProgressInput): PlaybackProgress | nu
     ...(input.poster ? { poster: input.poster } : {}),
     ...(input.episodeId ? { episodeId: input.episodeId } : {}),
     ...(input.episodeLabel ? { episodeLabel: input.episodeLabel } : {}),
+    ...(input.seasonNumber !== undefined ? { seasonNumber: input.seasonNumber } : {}),
+    ...(input.episodeNumber !== undefined ? { episodeNumber: input.episodeNumber } : {}),
+    ...(input.episodeTitle ? { episodeTitle: input.episodeTitle } : {}),
     completed: Boolean(input.completed),
     updatedAt: (input.now ?? new Date()).toISOString(),
   })

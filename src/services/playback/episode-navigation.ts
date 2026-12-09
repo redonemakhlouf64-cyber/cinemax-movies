@@ -91,12 +91,24 @@ export function seasonNumbers(seasons: SeasonRecord[] | null | undefined): numbe
 
 /** "S5E1" when the season is known, otherwise "E1"; never "E—". */
 export function episodeLabel(episode: EpisodeRecord, season?: number): string {
-  const number = typeof episode.number === 'number' && episode.number > 0 ? `E${String(episode.number).padStart(2, '0')}` : '—'
+  const number = typeof episode.number === 'number' && episode.number >= 0 ? `E${String(episode.number).padStart(2, '0')}` : '—'
   return typeof season === 'number' ? `S${season}${number}` : number
 }
 
 export function episodeProgressKey(titleId: string, ref: EpisodeRef): string {
   return `${titleId}:${ref.season}:${ref.episode.id}`
+}
+
+/**
+ * Canonical watch path for an episode. Numbered episodes use their number so
+ * the route reads naturally; unnumbered specials fall back to the stable
+ * episode id instead of inventing a number.
+ */
+export function episodeWatchPath(titleId: string, ref: Pick<EpisodeRef, 'season' | 'episode'>): string {
+  const segment = typeof ref.episode.number === 'number'
+    ? String(ref.episode.number)
+    : encodeURIComponent(ref.episode.id)
+  return `/watch/${encodeURIComponent(titleId)}/season/${ref.season}/episode/${segment}`
 }
 
 /** Fields the current data model cannot supply. Used by the UI/report, not rendered as fake values. */

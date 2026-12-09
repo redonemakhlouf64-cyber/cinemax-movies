@@ -856,3 +856,19 @@ html[dir='rtl'] .availabilityCard p { font-size: 11.5px; }
 .episodeSearch input::placeholder { color: var(--text-tertiary); }
 .episodeSearch span { color: var(--text-tertiary); font-size: 9px; letter-spacing: .05em; white-space: nowrap; }
 html[dir='rtl'] .episodeSearch input { font-family: var(--font-arabic); }
+
+.episodes li {
+  display: block;
+  padding-block: 0;
+}
+.episodeRowLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+.episodes li:hover .episodeTitle { color: var(--gold-soft, #e7c96a); }
+.episodes li:focus-within { outline: 1px solid rgba(231, 201, 106, 0.35); outline-offset: -1px; }
+.episodeMetaOnly { display: none; }

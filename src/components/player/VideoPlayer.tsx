@@ -31,11 +31,21 @@ import { createProgressEntry, resumeDecision, shouldPersistProgress, shouldWrite
 import type { SubtitleCue } from '../../services/playback/subtitles'
 import styles from './VideoPlayer.module.css'
 
+export interface EpisodePlaybackIdentity {
+  id: string
+  label?: string
+  seasonNumber?: number
+  episodeNumber?: number
+  title?: string
+}
+
 interface VideoPlayerProps {
   title: MediaTitle
   sources: PlaybackSource[]
   initialSourceId?: string
   autoPlay?: boolean
+  /** When set, progress is stored against the episode instead of the series/movie. */
+  episode?: EpisodePlaybackIdentity
 }
 
 function formatTime(seconds: number): string {
@@ -47,12 +57,14 @@ function formatTime(seconds: number): string {
   return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}` : `${minutes}:${String(rest).padStart(2, '0')}`
 }
 
-export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false }: VideoPlayerProps) {
+export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false, episode }: VideoPlayerProps) {
   const { preferences, setPreferences, getProgress, saveProgress, markComplete, removeProgress } = usePlayback()
   const getProgressRef = useRef(getProgress)
   useEffect(() => { getProgressRef.current = getProgress }, [getProgress])
   const [sourceId, setSourceId] = useState(initialSourceId && sources.some((source) => source.id === initialSourceId) ? initialSourceId : sources[0]?.id ?? '')
   const source = sources.find((entry) => entry.id === sourceId) ?? sources[0]
+  // Progress keys stay unique per episode without changing the source itself.
+  const progressSourceId = episode ? `${source?.id ?? ''}:${episode.id}` : source?.id ?? ''
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const resumeRef = useRef(0)
@@ -94,7 +106,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
   }, [preferences.subtitles.enabled, preferences.subtitles.language, subtitleTracks])
 
   useEffect(() => {
-    const previous = getProgressRef.current(title.id, source?.id ?? '')
+    const previous = getProgressRef.current(title.id, progressSourceId)
     const decision = resumeDecision(previous)
     resumeRef.current = decision.action === 'resume' ? decision.position : 0
     lastSavedRef.current = null
@@ -109,7 +121,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
     setActiveCue(null)
     setResolution(resolutionFromVideoElement(null))
     setSessionState('loading')
-  }, [source?.id, source?.durationSeconds, title.id])
+  }, [source?.id, source?.durationSeconds, title.id, progressSourceId])
 
   useEffect(() => {
     if (!source) return
@@ -225,17 +237,26 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
       if (!complete && !shouldPersistProgress(position, total)) return
       const entry = createProgressEntry({
         titleId: title.id,
-        sourceId: source.id,
+        sourceId: progressSourceId,
         title: title.title,
         poster: title.poster,
         type: title.type,
         position: complete ? total || position : position,
         duration: total,
+        ...(episode
+          ? {
+              episodeId: episode.id,
+              ...(episode.label ? { episodeLabel: episode.label } : {}),
+              ...(episode.seasonNumber !== undefined ? { seasonNumber: episode.seasonNumber } : {}),
+              ...(episode.episodeNumber !== undefined ? { episodeNumber: episode.episodeNumber } : {}),
+              ...(episode.title ? { episodeTitle: episode.title } : {}),
+            }
+          : {}),
         completed: complete,
       })
       if (entry) saveProgress(entry)
     },
-    [duration, saveProgress, source, title.id, title.poster, title.title, title.type],
+    [duration, saveProgress, source, title.id, title.poster, title.title, title.type, progressSourceId, episode],
   )
 
   const togglePlay = useCallback(() => {
@@ -307,7 +328,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
     lastSavedRef.current = null
     setResumeAvailable(false)
     setResumeNotice('')
-    if (source) removeProgress(`${title.id}:${source.id}`)
+    if (source) removeProgress(`${title.id}:${progressSourceId}`)
   }
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -442,7 +463,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
         onEnded={() => {
           setPlaying(false)
           setSessionState(transitionSession(session, 'ended').state)
-          markComplete(title.id, source.id)
+          markComplete(title.id, progressSourceId)
           persist(duration, true)
         }}
         onError={(event) => {

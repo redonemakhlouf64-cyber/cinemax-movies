@@ -137,6 +137,9 @@ export interface PlaybackProgress {
   type: string
   episodeId?: string
   episodeLabel?: string
+  seasonNumber?: number
+  episodeNumber?: number
+  episodeTitle?: string
   position: number
   duration: number
   updatedAt: string

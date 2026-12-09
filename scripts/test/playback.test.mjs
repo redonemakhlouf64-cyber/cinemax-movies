@@ -59,6 +59,7 @@ import {
 import {
   episodeLabel,
   episodeProgressKey,
+  episodeWatchPath,
   flattenEpisodes,
   getAdjacentEpisodes,
   getAutoplayTarget,
@@ -573,8 +574,55 @@ test('autoplay requires explicit opt-in and a playable episode', () => {
   assert.equal(getAutoplayTarget(seasons, current, { enabled: true, isPlayable: () => false }), null)
 })
 
+test('builds episode watch paths without inventing numbers', () => {
+  assert.equal(
+    episodeWatchPath('t-1', { season: 2, episode: { id: 'e3', number: 4, title: 'Four' } }),
+    '/watch/t-1/season/2/episode/4',
+  )
+  const special = { season: 0, episode: { id: 'tt0715971', title: 'Special' } }
+  assert.equal(episodeWatchPath('t-9', special), '/watch/t-9/season/0/episode/tt0715971')
+  assert.equal(locateEpisode([{ season: 0, episodes: [special.episode] }], { season: 0, episodeId: 'tt0715971' })?.episode.id, 'tt0715971')
+})
+
+test('keeps movie and episode progress separate and preserves episode identity', () => {
+  const movie = createProgressEntry({
+    titleId: 'm-1',
+    sourceId: 'src-1',
+    title: 'Film',
+    type: 'movie',
+    position: 300,
+    duration: 5400,
+  })
+  const episode = createProgressEntry({
+    titleId: 't-1',
+    sourceId: 'src-1:e-1',
+    title: 'Series',
+    type: 'series',
+    position: 120,
+    duration: 1800,
+    episodeId: 'e-1',
+    episodeLabel: 'S1E01',
+    seasonNumber: 1,
+    episodeNumber: 1,
+    episodeTitle: 'Pilot',
+  })
+  assert.equal(movie?.seasonNumber, undefined)
+  assert.equal(movie?.episodeId, undefined)
+  assert.equal(episode?.episodeId, 'e-1')
+  assert.equal(episode?.episodeLabel, 'S1E01')
+  assert.equal(episode?.seasonNumber, 1)
+  assert.equal(episode?.episodeNumber, 1)
+  assert.equal(episode?.episodeTitle, 'Pilot')
+  assert.equal(progressKey('t-1', episode?.sourceId ?? ''), 't-1:src-1:e-1')
+  const roundTrip = sanitizeProgressEntry(episode)
+  assert.equal(roundTrip?.episodeNumber, 1)
+  assert.equal(roundTrip?.episodeTitle, 'Pilot')
+  assert.equal(sanitizeProgressEntry({ ...episode, seasonNumber: -1 })?.seasonNumber, undefined)
+})
+
 test('labels episodes and reports missing metadata instead of inventing it', () => {
   assert.equal(episodeLabel({ id: 'e1', number: 1, title: 'One' }, 5), 'S5E01')
+  assert.equal(episodeLabel({ id: 'e0', number: 0, title: 'Pre-show' }, 1), 'S1E00')
   assert.equal(episodeLabel({ id: 'e1', title: 'One' }), '—')
   assert.equal(episodeProgressKey('t-1', { season: 2, index: 0, episode: { id: 'e3', title: 'Three' } }), 't-1:2:e3')
   const missing = missingEpisodeFields({ id: 'e1', title: 'One' })

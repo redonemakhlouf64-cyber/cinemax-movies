@@ -52,6 +52,7 @@ export default function App() {
                   <Route path="watchlist" element={<Watchlist />} />
                   <Route path="title/:id" element={<TitleDetails />} />
                   <Route path="watch/:id" element={<Watch />} />
+                  <Route path="watch/:id/season/:season/episode/:episode" element={<Watch />} />
                   <Route path="person/:id" element={<PersonDetails />} />
                   <Route path="about" element={<About />} />
                   <Route path="*" element={<NotFound />} />

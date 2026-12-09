@@ -7,9 +7,14 @@
  *   node scripts/test/player-browser.mjs
  *
  * Optional: BASE_URL=http://127.0.0.1:4187
+ *
+ * Media bytes are served from a generated local test pattern so the checks do
+ * not depend on archive.org being reachable. Source metadata and URLs in the
+ * application are not modified.
  */
 import assert from 'node:assert/strict'
 import { launchBrowser } from '../lib/browser.mjs'
+import { serveLocalMedia } from './media-fixture.mjs'
 
 const baseUrl = (process.env.BASE_URL ?? 'http://127.0.0.1:4187').replace(/\/$/, '')
 const progressKey = 'cinemax-playback-progress-v1'
@@ -24,6 +29,7 @@ function check(name, condition, detail = '') {
 
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+  await context.route('**/*.mp4', serveLocalMedia)
   const page = await context.newPage()
   const consoleErrors = []
   page.on('console', (message) => {

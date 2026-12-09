@@ -109,3 +109,79 @@
   .verified { display: none; }
   .sourceCard dl { grid-template-columns: 1fr; }
 }
+
+.episodeCode {
+  margin: 10px 0 0;
+  color: var(--text-muted, #b8b2a8);
+  font-size: 1rem;
+}
+.episodeNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 20px;
+  flex-wrap: wrap;
+}
+.episodeNavBtn,
+.episodeNavDisabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.episodeNavBtn:hover { border-color: rgba(212,175,55,0.55); color: #f3d98a; }
+.episodeNavDisabled { opacity: 0.45; }
+.episodeNavLabel { color: var(--text-muted, #b8b2a8); font-size: 0.85rem; letter-spacing: 0.08em; }
+.episodeUnavailable {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  margin: 20px 0 28px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+}
+.episodeUnavailableMedia { min-width: 0; border-radius: 14px; overflow: hidden; background: #111; }
+.episodeUnavailablePoster { aspect-ratio: 16/9; background: linear-gradient(135deg,#1d1d1d,#0c0c0c); }
+.episodeUnavailableBody { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.episodeUnavailableBody h2 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 2rem); }
+.episodeUnavailableBody p { margin: 0; color: var(--text-muted, #b8b2a8); line-height: 1.7; }
+@media (max-width: 900px) {
+  .episodeUnavailable { grid-template-columns: 1fr; }
+  .episodeNav { gap: 8px; }
+  .episodeNavBtn, .episodeNavDisabled { width: 100%; justify-content: center; }
+  .episodeNavLabel { width: 100%; text-align: center; order: -1; }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 8px 0 24px;
+}
+.detailCard {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.detailCardWide { grid-column: 1 / -1; }
+.detailLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-tertiary);
+  font-size: 8.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.detailValue { margin: 0 0 6px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.detailValue:last-child { margin-bottom: 0; }
+.availabilityTags { display: flex; flex-wrap: wrap; gap: 8px; }
+html[dir='rtl'] .episodeNavBtn svg { transform: scaleX(-1); }

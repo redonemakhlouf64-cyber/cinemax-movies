@@ -26,6 +26,7 @@ import { useAuth } from '../context/AuthContext'
 import { useAsync } from '../hooks/useAsync'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
+import { episodeWatchPath } from '../services/playback/episode-navigation'
 import { formatDate, formatNumber, formatRating, genreLabel, languageName } from '../i18n'
 import { SmartImage } from '../components/ui/SmartImage'
 import { TitleCard } from '../components/title/TitleCard'
@@ -460,27 +461,38 @@ export default function TitleDetails() {
                     />
                     <span>{visibleEpisodes.length} / {activeSeason.episodes.length}</span>
                   </label>
-                  <p className={styles.episodeNotice}>
+                  <p className={styles.episodeNotice} data-testid="episode-metadata-only-notice">
                     <Lock size={13} aria-hidden="true" /> {t('player.allEpisodesUnavailable')}
                   </p>
                   <ol className={styles.episodes} data-testid="episode-list">
-                    {visibleEpisodes.map((episode) => (
-                      <li key={episode.id} data-testid="episode-row">
-                        <span className={styles.episodeNumber}>
-                          {episode.number ? `E${String(episode.number).padStart(2, '0')}` : '—'}
-                        </span>
-                        <span className={styles.episodeTitle}>{episode.title}</span>
-                        <span className={styles.episodeMeta}>
-                          {episode.year ? <span>{episode.year}</span> : null}
-                          {episode.runtime ? <span>{episode.runtime} min</span> : null}
-                          {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
-                        </span>
-                        <span className={styles.episodeUnavailable} title={t('player.episodeUnavailable')}>
-                          <Lock size={12} aria-hidden="true" />
-                          <span>{t('player.notAvailable')}</span>
-                        </span>
-                      </li>
-                    ))}
+                    {visibleEpisodes.map((episode) => {
+                      const seasonNum = activeSeason?.season ?? 0
+                      return (
+                        <li key={episode.id} data-testid="episode-row">
+                          <Link
+                            to={episodeWatchPath(item.id, { season: seasonNum, episode })}
+                            className={styles.episodeRowLink}
+                            data-testid="episode-link"
+                            data-season={seasonNum}
+                            data-episode={episode.number ?? episode.id}
+                          >
+                            <span className={styles.episodeNumber}>
+                              {typeof episode.number === 'number' ? `E${String(episode.number).padStart(2, '0')}` : '—'}
+                            </span>
+                            <span className={styles.episodeTitle}>{episode.title}</span>
+                            <span className={styles.episodeMeta}>
+                              {episode.year ? <span>{episode.year}</span> : null}
+                              {episode.runtime ? <span>{episode.runtime} min</span> : null}
+                              {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
+                            </span>
+                            <span className={styles.episodeUnavailable} title={t('episode.metadataOnlyTitle')}>
+                              <Lock size={12} aria-hidden="true" />
+                              <span>{t('episode.metadataOnly')}</span>
+                            </span>
+                          </Link>
+                        </li>
+                      )
+                    })}
                   </ol>
                   {!visibleEpisodes.length ? <p className={styles.episodeNotice}>{t('player.noEpisodeMatches')}</p> : null}
                 </>

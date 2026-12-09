@@ -257,7 +257,7 @@ export default function Watch() {
                       role="tab"
                       aria-selected={season.season === activeSeason.season}
                       className={`${styles.seasonTab} ${season.season === activeSeason.season ? styles.seasonTabActive : ''}`}
-                      to={`/watch/${title.id}?season=${season.season}&episode=${first.number}`}
+                      to={`/watch/${title.id}/season/${season.season}/episode/${first.number}`}
                     >
                       {season.season === 0 ? t('player.episodes') : `${t('player.season')} ${season.season}`}
                     </Link>
@@ -268,13 +268,13 @@ export default function Watch() {
 
             <div className={styles.episodePager}>
               {previousEpisode ? (
-                <Link className={styles.pagerLink} to={`/watch/${title.id}?season=${activeSeason.season}&episode=${previousEpisode.number}`}>
+                <Link className={styles.pagerLink} to={`/watch/${title.id}/season/${activeSeason.season}/episode/${previousEpisode.number}`}>
                   <ChevronLeft size={14} aria-hidden="true" />
                   {t('player.episode')} {previousEpisode.number}
                 </Link>
               ) : <span />}
               {nextEpisode ? (
-                <Link className={styles.pagerLink} to={`/watch/${title.id}?season=${activeSeason.season}&episode=${nextEpisode.number}`}>
+                <Link className={styles.pagerLink} to={`/watch/${title.id}/season/${activeSeason.season}/episode/${nextEpisode.number}`}>
                   {t('player.episode')} {nextEpisode.number}
                   <ChevronRight size={14} aria-hidden="true" />
                 </Link>
@@ -285,7 +285,7 @@ export default function Watch() {
               {playableEpisodes.map((episode) => (
                 <li key={episode.id}>
                   <Link
-                    to={`/watch/${title.id}?season=${activeSeason.season}&episode=${episode.number}`}
+                    to={`/watch/${title.id}/season/${activeSeason.season}/episode/${episode.number}`}
                     className={`${styles.episodeRow} ${episode.number === activeEpisode?.number ? styles.episodeRowActive : ''}`}
                     aria-current={episode.number === activeEpisode?.number ? 'true' : undefined}
                   >

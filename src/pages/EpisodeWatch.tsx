@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Clock,
   ExternalLink,
+  Globe2,
+  ShieldAlert,
   ShieldCheck,
   Tv,
 } from 'lucide-react'
@@ -15,6 +17,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { usePlayback } from '../context/PlaybackContext'
 import { useStreaming } from '../context/StreamingContext'
 import { useAsync } from '../hooks/useAsync'
+import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
 import { getEpisodeSources } from '../services/episodeSources'
@@ -25,8 +28,10 @@ import {
   locateEpisode,
   missingEpisodeFields,
 } from '../services/playback/episode-navigation'
+import { resolveExternalTarget } from '../services/providers/nexstream/availability'
 import { formatRating, genreLabel, languageName } from '../i18n'
 import { VideoPlayer } from '../components/player/VideoPlayer'
+import { ExternalPlayer } from '../components/player/ExternalPlayer'
 import { SmartImage } from '../components/ui/SmartImage'
 import styles from './Watch.module.css'
 
@@ -48,6 +53,7 @@ export default function Watch() {
     [id, title?.type],
   )
   const { resolve, loading: streamingLoading } = useStreaming()
+  const nexStream = useNexStream()
   const { markViewed } = usePlayback()
 
   const requestedSeason = parseNum(seasonParam)
@@ -79,6 +85,16 @@ export default function Watch() {
   const resolved = useMemo(() => resolve(id), [resolve, id])
   const titleSources = resolved?.sources ?? []
 
+  // Provider episodes are 1-based; season 0 specials and unnumbered episodes
+  // remain metadata-only rather than being given an invented provider episode.
+  const externalTarget = useMemo(
+    () =>
+      selected && selected.season > 0 && typeof selected.episode.number === 'number' && selected.episode.number > 0
+        ? resolveExternalTarget(nexStream.config, title ?? null, nexStream.idMap, selected.season, selected.episode.number)
+        : null,
+    [nexStream.config, nexStream.idMap, selected, title],
+  )
+
   const selectedLabel = selected ? episodeLabel(selected.episode, selected.season) : ''
   const selectedNumberLabel = selected
     ? typeof selected.episode.number === 'number'
@@ -100,7 +116,9 @@ export default function Watch() {
     noindex: true,
   })
 
-  if (loading || streamingLoading || (isEpisodeRoute && episodesLoading)) {
+  const waitingForProvider = Boolean(selected) && !(episodeSources?.length) && nexStream.status === 'loading'
+
+  if (loading || streamingLoading || (isEpisodeRoute && episodesLoading) || waitingForProvider) {
     return (
       <div className={`container page ${styles.page}`}>
         <div className={`${styles.playerSkeleton} skeleton`} />
@@ -122,7 +140,7 @@ export default function Watch() {
     )
   }
 
-  if (isEpisodeRoute && !selected) {
+  if (isEpisodeRoute && !selected && !episodesLoading && episodesData) {
     return (
       <div className="container page" style={{ paddingTop: 160 }}>
         <div className="error-panel" data-testid="episode-not-found">
@@ -136,6 +154,7 @@ export default function Watch() {
 
   const sources = isEpisodeRoute ? (episodeSources ?? []) : titleSources
   const primary = sources[0]
+  const playbackMode = sources.length ? 'internal' : externalTarget ? 'external' : 'none'
   const subtitles = primary?.subtitles ?? []
   const backdrop = title.backdrop || title.poster
   const gaps = selected ? missingEpisodeFields(selected.episode) : []
@@ -169,10 +188,10 @@ export default function Watch() {
               {title.rating ? <span className={styles.rating}>{formatRating(title.rating)}</span> : null}
             </div>
           </div>
-          {sources.length ? (
+          {playbackMode !== 'none' ? (
             <div className={styles.verified}>
-              <BadgeCheck size={16} aria-hidden="true" />
-              <span>{t('player.verifiedSource')}</span>
+              {playbackMode === 'internal' ? <BadgeCheck size={16} aria-hidden="true" /> : <Globe2 size={16} aria-hidden="true" />}
+              <span>{playbackMode === 'internal' ? t('player.verifiedSource') : t('player.externalBadge')}</span>
             </div>
           ) : null}
         </div>
@@ -213,7 +232,7 @@ export default function Watch() {
           </nav>
         ) : null}
 
-        {sources.length ? (
+        {playbackMode === 'internal' ? (
           <VideoPlayer
             title={title}
             sources={sources}
@@ -230,6 +249,17 @@ export default function Watch() {
                 }
               : {})}
           />
+        ) : playbackMode === 'external' && externalTarget ? (
+          <>
+            <ExternalPlayer target={externalTarget} titleName={title.title} episodeLabel={selectedLabel} />
+            <div className={`${styles.notice} ${styles.externalNotice}`} data-testid="episode-external-disclosure">
+              <ShieldAlert size={18} aria-hidden="true" />
+              <div>
+                <strong>{t('player.externalSourceTitle')}</strong>
+                <p>{t('player.externalDisclosure')}</p>
+              </div>
+            </div>
+          </>
         ) : (
           <div className={styles.episodeUnavailable} data-testid="episode-unavailable">
             <div className={styles.episodeUnavailableMedia}>

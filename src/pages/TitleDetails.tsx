@@ -186,7 +186,7 @@ export default function TitleDetails() {
   const watchHref = internalWatchable
     ? `/watch/${item.id}`
     : externalSeries && firstExternalEpisode
-      ? `/watch/${item.id}?season=${firstExternalEpisode.season}&episode=${firstExternalEpisode.episode.number}`
+      ? episodeWatchPath(item.id, firstExternalEpisode)
       : `/watch/${item.id}`
   const activeSeason = episodeData?.seasons.find((entry) => entry.season === season) ?? episodeData?.seasons[0]
   const episodeNeedle = episodeQuery.trim().toLowerCase()
@@ -532,10 +532,17 @@ export default function TitleDetails() {
                               {episode.runtime ? <span>{episode.runtime} min</span> : null}
                               {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
                             </span>
-                            <span className={styles.episodeUnavailable} title={t('episode.metadataOnlyTitle')}>
-                              <Lock size={12} aria-hidden="true" />
-                              <span>{t('episode.metadataOnly')}</span>
-                            </span>
+                            {externalSeries ? (
+                              <span className={styles.episodeExternalLink} title={t('player.externalSourceBody')}>
+                                <Globe2 size={12} aria-hidden="true" />
+                                <span>{t('player.externalWatch')}</span>
+                              </span>
+                            ) : (
+                              <span className={styles.episodeUnavailable} title={t('episode.metadataOnlyTitle')}>
+                                <Lock size={12} aria-hidden="true" />
+                                <span>{t('episode.metadataOnly')}</span>
+                              </span>
+                            )}
                           </Link>
                         </li>
                       )

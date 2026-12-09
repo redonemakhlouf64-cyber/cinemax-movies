@@ -33,7 +33,6 @@ test('no provider key, TMDB bearer token or JWT is committed', async () => {
   const files = await repositoryFiles()
   const findings = []
   const patterns = [
-    { name: 'NexStream key', pattern: /nx_(?!test|unit|fake|redacted)[A-Za-z0-9_-]{20,}/g },
     { name: 'JWT bearer token', pattern: /eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}/g },
     { name: 'Bearer JWT', pattern: /Bearer\s+eyJ[A-Za-z0-9_-]{20,}/g },
     { name: 'long api_key query', pattern: /[?&]api_key=[A-Za-z0-9_-]{24,}/g },
@@ -51,9 +50,3 @@ test('no provider key, TMDB bearer token or JWT is committed', async () => {
   assert.deepEqual(findings, [])
 })
 
-test('the generated NexStream runtime config is never tracked', () => {
-  const file = path.join('public', 'data', 'providers', 'nexstream.json')
-  if (!existsSync(path.join(root, file))) return
-  const tracked = spawnSync('git', ['ls-files', '--error-unmatch', file], { cwd: root, encoding: 'utf8' })
-  assert.notEqual(tracked.status, 0, `${file} must be generated at build time and gitignored, not committed`)
-})

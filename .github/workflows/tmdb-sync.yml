@@ -48,9 +48,6 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: node scripts/verify-tmdb-ids.mjs --limit=50
 
-      - name: Generate NexStream audit targets from resolved ids
-        run: node scripts/build-nexstream-targets.mjs
-
       - name: Enrich official trailers and watch availability
         env:
           TMDB_API_READ_ACCESS_TOKEN: ${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}
@@ -65,7 +62,7 @@ jobs:
         run: |
           git config user.name "CINEMAX TMDB Bot"
           git config user.email "cinemax-tmdb@users.noreply.github.com"
-          git add public/data/providers/tmdb-ids.json public/data/providers/tmdb-enrichment.json config/nexstream-audit-targets.json reports/TMDB_ID_RESOLUTION.md reports/TMDB_ID_VERIFICATION.md reports/tmdb-id-verification.json reports/TMDB_ENRICHMENT.md reports/NEXSTREAM_TARGETS.md
+          git add public/data/providers/tmdb-ids.json public/data/providers/tmdb-enrichment.json reports/TMDB_ID_RESOLUTION.md reports/TMDB_ID_VERIFICATION.md reports/tmdb-id-verification.json reports/TMDB_ENRICHMENT.md
           if git diff --cached --quiet; then
             echo "No TMDB id or enrichment changes."
             exit 0

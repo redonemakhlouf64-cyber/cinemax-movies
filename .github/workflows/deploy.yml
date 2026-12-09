@@ -65,8 +65,6 @@ jobs:
         env:
           BASE_PATH: /cinemax-movies/
           SITE_URL: https://redonemakhlouf64-cyber.github.io
-          NEXSTREAM_API_KEY: ${{ secrets.NEXSTREAM_API_KEY }}
-          NEXSTREAM_BASE_URL: ${{ vars.NEXSTREAM_BASE_URL }}
         run: npm run build
 
       - name: Configure Pages

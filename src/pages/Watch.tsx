@@ -8,23 +8,17 @@ import {
   ChevronRight,
   Clock,
   ExternalLink,
-  Globe2,
   ListVideo,
-  ShieldAlert,
   ShieldCheck,
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { usePlayback } from '../context/PlaybackContext'
 import { useStreaming } from '../context/StreamingContext'
 import { useAsync } from '../hooks/useAsync'
-import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
-import { resolveExternalTarget } from '../services/providers/nexstream/availability'
-import { resolveTitleTmdbId } from '../services/providers/tmdb/id-map'
 import { formatRating, genreLabel, languageName } from '../i18n'
 import { VideoPlayer } from '../components/player/VideoPlayer'
-import { ExternalPlayer } from '../components/player/ExternalPlayer'
 import styles from './Watch.module.css'
 
 function episodeLabel(season: number, episode: number, title: string): string {
@@ -37,7 +31,6 @@ export default function Watch() {
   const { t, lang } = useLanguage()
   const { data: title, loading, error, retry } = useAsync(() => getTitle(id), [id])
   const { resolve, loading: streamingLoading } = useStreaming()
-  const nexStream = useNexStream()
   const { data: episodeData, loading: episodeLoading } = useAsync(
     () => (title && title.type !== 'movie' ? getEpisodes(title.id) : Promise.resolve(null)),
     [title?.id, title?.type],
@@ -52,8 +45,8 @@ export default function Watch() {
   const requestedSeason = requestedSeasonParam === null ? null : Number(requestedSeasonParam)
   const requestedEpisode = requestedEpisodeParam === null ? null : Number(requestedEpisodeParam)
 
-  // Provider episodes are 1-based. Season 0 holds specials/TV films and is
-  // intentionally not offered through the external embed route.
+  // Episode metadata is 1-based. Season 0 holds specials/TV films and is not
+  // part of the numbered episode route experience.
   const seasons = useMemo(() => (episodeData?.seasons ?? []).filter((season) => season.season > 0), [episodeData])
   const activeSeason = useMemo(() => {
     if (requestedSeasonParam !== null) {
@@ -72,17 +65,10 @@ export default function Watch() {
     }
     return playableEpisodes[0] ?? null
   }, [isSeries, playableEpisodes, requestedEpisode, requestedEpisodeParam])
-  const seriesTmdbId = title && isSeries ? resolveTitleTmdbId(title, nexStream.idMap) : null
 
-  const externalTarget = useMemo(
-    () => resolveExternalTarget(nexStream.config, title, nexStream.idMap, activeSeason?.season, activeEpisode?.number ?? undefined),
-    [activeEpisode?.number, activeSeason?.season, nexStream.config, nexStream.idMap, title],
-  )
   const sources = resolved?.sources ?? []
   const primary = sources[0]
   const subtitles = primary?.subtitles ?? []
-  const playbackMode = sources.length ? 'internal' : externalTarget ? 'external' : 'none'
-  const waitingForProvider = !sources.length && nexStream.status === 'loading'
   const waitingForEpisodes = !sources.length && isSeries && episodeLoading
 
   useEffect(() => {
@@ -98,7 +84,7 @@ export default function Watch() {
     noindex: true,
   })
 
-  if (loading || streamingLoading || waitingForProvider || waitingForEpisodes) {
+  if (loading || streamingLoading || waitingForEpisodes) {
     return (
       <div className={`container page ${styles.page}`}>
         <div className={`${styles.playerSkeleton} skeleton`} />
@@ -130,12 +116,8 @@ export default function Watch() {
   const nextEpisode = activeEpisodeIndex >= 0 && activeEpisodeIndex < playableEpisodes.length - 1
     ? playableEpisodes[activeEpisodeIndex + 1]
     : null
-  const canNavigateEpisodes = isSeries && Boolean(seriesTmdbId) && nexStream.status === 'ready'
-  const episodeReason = !seriesTmdbId
-    ? t('player.externalMissingId')
-    : nexStream.status === 'unconfigured'
-      ? t('player.externalNotConfiguredBody')
-      : t('player.unavailableBody')
+  const canNavigateEpisodes = isSeries && seasons.length > 0
+  const episodeReason = isSeries ? t('player.allEpisodesUnavailable') : t('player.unavailableBody')
 
   return (
     <div className={`page ${styles.page}`}>
@@ -147,7 +129,7 @@ export default function Watch() {
         <div className={styles.head}>
           <div>
             <span className="eyebrow">
-              CINEMAX · {playbackMode === 'external' ? t('player.externalSourceTitle') : t('player.watchInside')}
+              CINEMAX · {t('player.watchInside')}
             </span>
             <h1 className={styles.title}>{title.title}</h1>
             {episodeText ? <p className={styles.episodeHeading} data-testid="watch-episode-heading">{episodeText}</p> : null}
@@ -159,15 +141,15 @@ export default function Watch() {
               {title.rating ? <span className={styles.rating}>{formatRating(title.rating)}</span> : null}
             </div>
           </div>
-          {playbackMode !== 'none' ? (
+          {sources.length ? (
             <div className={styles.verified}>
-              {playbackMode === 'internal' ? <BadgeCheck size={16} aria-hidden="true" /> : <Globe2 size={16} aria-hidden="true" />}
-              <span>{playbackMode === 'internal' ? t('player.verifiedSource') : t('player.externalBadge')}</span>
+              <BadgeCheck size={16} aria-hidden="true" />
+              <span>{t('player.verifiedSource')}</span>
             </div>
           ) : null}
         </div>
 
-        {playbackMode === 'internal' ? (
+        {sources.length ? (
           <>
             <VideoPlayer title={title} sources={sources} initialSourceId={initialSource} />
             <div className={styles.underPlayer}>
@@ -202,40 +184,11 @@ export default function Watch() {
               ) : null}
             </div>
           </>
-        ) : playbackMode === 'external' && externalTarget ? (
-          <>
-            <ExternalPlayer target={externalTarget} titleName={title.title} episodeLabel={episodeText} />
-            <div className={styles.underPlayer}>
-              <div className={styles.sourceCard}>
-                <span className="eyebrow">{t('player.externalSourceTitle')}</span>
-                <h2>{externalTarget.providerName}</h2>
-                <p>{t('player.externalSourceBody')}</p>
-                <dl>
-                  <div><dt>{t('player.externalProvider')}</dt><dd>{externalTarget.providerName}</dd></div>
-                  <div><dt>TMDB</dt><dd>{externalTarget.tmdbId}</dd></div>
-                  {externalTarget.mediaType === 'tv' ? (
-                    <div><dt>{t('player.season')} / {t('player.episode')}</dt><dd>{externalTarget.season} / {externalTarget.episode}</dd></div>
-                  ) : null}
-                  <div><dt>{t('player.externalStatus')}</dt><dd>{t('player.externalStatus')}</dd></div>
-                </dl>
-                <a href="https://api.codespecters.com/api" target="_blank" rel="noreferrer noopener" className={styles.evidenceLink}>
-                  {t('player.externalInfo')} <ExternalLink size={12} aria-hidden="true" />
-                </a>
-              </div>
-              <div className={`${styles.notice} ${styles.externalNotice}`}>
-                <ShieldAlert size={18} aria-hidden="true" />
-                <div>
-                  <strong>{t('player.externalSourceTitle')}</strong>
-                  <p>{t('player.externalDisclosure')}</p>
-                </div>
-              </div>
-            </div>
-          </>
         ) : (
           <div className={styles.unavailable} data-testid="internal-unavailable">
             <div className={styles.unavailableMark}>CINEMAX</div>
             <h2>{t('player.unavailableTitle')}</h2>
-            <p>{isSeries ? episodeReason : t('player.unavailableBody')}</p>
+            <p>{episodeReason}</p>
             <Link to={`/title/${title.id}`} className="btn btn--quiet">{t('details.back')}</Link>
           </div>
         )}
@@ -295,16 +248,11 @@ export default function Watch() {
                       {episode.year ? <span>{episode.year}</span> : null}
                       {episode.runtime ? <span>{episode.runtime} min</span> : null}
                     </span>
-                    <span className={styles.episodeBadge}>{t('player.externalBadge')}</span>
                   </Link>
                 </li>
               ))}
             </ol>
           </section>
-        ) : isSeries && !seriesTmdbId && nexStream.status !== 'loading' ? (
-          <p className={styles.episodeNotice} data-testid="episode-navigation-unavailable">
-            <ShieldAlert size={13} aria-hidden="true" /> {t('player.externalMissingId')}
-          </p>
         ) : null}
       </div>
     </div>

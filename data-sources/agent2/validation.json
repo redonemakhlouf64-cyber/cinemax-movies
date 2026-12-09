@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-05T17:00:30.995Z",
+  "shards": 30,
+  "records": 30000,
+  "uniqueTitleIds": 30000,
+  "uniqueTitleYears": 30000,
+  "auditRecords": 31,
+  "errors": [],
+  "valid": true
+}

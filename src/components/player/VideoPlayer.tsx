@@ -20,44 +20,32 @@ import { usePlayback } from '../../context/PlaybackContext'
 import { sourceLabel } from '../../services/streaming/media-compatibility'
 import { handlePlaybackError, type PlaybackFailure } from '../../services/streaming/playback-error-handler'
 import { createPlaybackSession, transitionSession } from '../../services/streaming/playback-session'
+import {
+  compareResolutionClaim,
+  formatResolution,
+  resolutionFromVideoElement,
+  type ResolutionInfo,
+} from '../../services/playback/resolution'
+import { findActiveCue, subtitleDirection, usableSubtitleTracks, validateVtt } from '../../services/playback/subtitles'
+import { createProgressEntry, resumeDecision, shouldPersistProgress, shouldWriteProgress } from '../../services/playback/progress'
+import type { SubtitleCue } from '../../services/playback/subtitles'
 import styles from './VideoPlayer.module.css'
+
+export interface EpisodePlaybackIdentity {
+  id: string
+  label?: string
+  seasonNumber?: number
+  episodeNumber?: number
+  title?: string
+}
 
 interface VideoPlayerProps {
   title: MediaTitle
   sources: PlaybackSource[]
   initialSourceId?: string
   autoPlay?: boolean
-}
-
-interface Cue {
-  start: number
-  end: number
-  text: string
-}
-
-function parseTimestamp(value: string): number {
-  const [clock, fraction = '0'] = value.trim().replace(',', '.').split('.')
-  const parts = clock.split(':').map(Number)
-  const seconds = parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts.length === 2 ? parts[0] * 60 + parts[1] : parts[0]
-  return seconds + Number(`0.${fraction}`)
-}
-
-function parseVtt(text: string): Cue[] {
-  const normalized = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
-  const blocks = normalized.split(/\n\n+/)
-  const cues: Cue[] = []
-  for (const block of blocks) {
-    const lines = block.split('\n').filter((line) => line.trim() !== '')
-    if (!lines.length || lines[0].startsWith('WEBVTT')) continue
-    const timingIndex = lines.findIndex((line) => line.includes('-->'))
-    if (timingIndex < 0) continue
-    const [startRaw, endRaw] = lines[timingIndex].split('-->')
-    const start = parseTimestamp(startRaw)
-    const end = parseTimestamp((endRaw ?? '').trim().split(' ')[0])
-    const body = lines.slice(timingIndex + 1).join('\n').replace(/<[^>]+>/g, '').trim()
-    if (body && Number.isFinite(start) && Number.isFinite(end)) cues.push({ start, end, text: body })
-  }
-  return cues
+  /** When set, progress is stored against the episode instead of the series/movie. */
+  episode?: EpisodePlaybackIdentity
 }
 
 function formatTime(seconds: number): string {
@@ -69,16 +57,18 @@ function formatTime(seconds: number): string {
   return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}` : `${minutes}:${String(rest).padStart(2, '0')}`
 }
 
-export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false }: VideoPlayerProps) {
-  const { preferences, setPreferences, getProgress, saveProgress, markComplete } = usePlayback()
+export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false, episode }: VideoPlayerProps) {
+  const { preferences, setPreferences, getProgress, saveProgress, markComplete, removeProgress } = usePlayback()
   const getProgressRef = useRef(getProgress)
   useEffect(() => { getProgressRef.current = getProgress }, [getProgress])
   const [sourceId, setSourceId] = useState(initialSourceId && sources.some((source) => source.id === initialSourceId) ? initialSourceId : sources[0]?.id ?? '')
   const source = sources.find((entry) => entry.id === sourceId) ?? sources[0]
+  // Progress keys stay unique per episode without changing the source itself.
+  const progressSourceId = episode ? `${source?.id ?? ''}:${episode.id}` : source?.id ?? ''
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const resumeRef = useRef(0)
-  const progressTickRef = useRef(0)
+  const lastSavedRef = useRef<{ position: number; at: number } | null>(null)
   const hideTimerRef = useRef<number | null>(null)
   const [playing, setPlaying] = useState(false)
   const [ready, setReady] = useState(false)
@@ -95,18 +85,17 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
   const [sourceMenuOpen, setSourceMenuOpen] = useState(false)
   const [failure, setFailure] = useState<PlaybackFailure | null>(null)
   const [retryKey, setRetryKey] = useState(0)
-  const [cues, setCues] = useState<Cue[]>([])
-  const [activeCue, setActiveCue] = useState<Cue | null>(null)
+  const [cues, setCues] = useState<SubtitleCue[]>([])
+  const [activeCue, setActiveCue] = useState<SubtitleCue | null>(null)
   const [subtitleStatus, setSubtitleStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [resumeNotice, setResumeNotice] = useState('')
+  const [resumeAvailable, setResumeAvailable] = useState(false)
+  const [resolution, setResolution] = useState<ResolutionInfo>(() => resolutionFromVideoElement(null))
   const [sessionState, setSessionState] = useState<'idle' | 'loading' | 'playing' | 'paused' | 'buffering' | 'ended' | 'error'>('idle')
 
   const session = useMemo(() => (source ? createPlaybackSession(title.id, source) : null), [source, title.id])
 
-  const subtitleTracks = useMemo(
-    () => (source?.subtitles ?? []).filter((track) => track.verified && track.format === 'vtt'),
-    [source],
-  )
+  const subtitleTracks = useMemo(() => usableSubtitleTracks(source?.subtitles), [source])
   const selectedTrack = useMemo<SubtitleTrack | null>(() => {
     if (!preferences.subtitles.enabled || !subtitleTracks.length) return null
     return (
@@ -117,8 +106,12 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
   }, [preferences.subtitles.enabled, preferences.subtitles.language, subtitleTracks])
 
   useEffect(() => {
-    const previous = getProgressRef.current(title.id, source?.id ?? '')
-    resumeRef.current = previous && !previous.completed ? previous.position : 0
+    const previous = getProgressRef.current(title.id, progressSourceId)
+    const decision = resumeDecision(previous)
+    resumeRef.current = decision.action === 'resume' ? decision.position : 0
+    lastSavedRef.current = null
+    setResumeAvailable(false)
+    setResumeNotice('')
     setCurrent(0)
     setDuration(source?.durationSeconds ?? 0)
     setReady(false)
@@ -126,8 +119,9 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
     setBuffering(false)
     setPlaying(false)
     setActiveCue(null)
+    setResolution(resolutionFromVideoElement(null))
     setSessionState('loading')
-  }, [source?.id, source?.durationSeconds, title.id])
+  }, [source?.id, source?.durationSeconds, title.id, progressSourceId])
 
   useEffect(() => {
     if (!source) return
@@ -157,7 +151,13 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
       })
       .then((text) => {
         if (!active) return
-        setCues(parseVtt(text))
+        const validation = validateVtt(text)
+        if (!validation.valid) {
+          setCues([])
+          setSubtitleStatus('error')
+          return
+        }
+        setCues(validation.cues)
         setSubtitleStatus('ready')
       })
       .catch(() => {
@@ -184,6 +184,18 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
     return () => document.removeEventListener('fullscreenchange', onFullscreen)
   }, [])
 
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const sync = () => setResolution(resolutionFromVideoElement(video))
+    video.addEventListener('resize', sync)
+    video.addEventListener('loadeddata', sync)
+    return () => {
+      video.removeEventListener('resize', sync)
+      video.removeEventListener('loadeddata', sync)
+    }
+  }, [sourceId, retryKey])
+
   const showControls = useCallback(() => {
     setControlsVisible(true)
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current)
@@ -202,8 +214,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
   const updateCue = useCallback(
     (time: number) => {
       const adjusted = time - preferences.subtitles.delay
-      const cue = cues.find((entry) => entry.start <= adjusted && entry.end >= adjusted) ?? null
-      setActiveCue(cue)
+      setActiveCue(findActiveCue(cues, adjusted))
     },
     [cues, preferences.subtitles.delay],
   )
@@ -222,19 +233,30 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
   const persist = useCallback(
     (position: number, complete = false) => {
       if (!source) return
-      saveProgress({
+      const total = duration || source.durationSeconds || 0
+      if (!complete && !shouldPersistProgress(position, total)) return
+      const entry = createProgressEntry({
         titleId: title.id,
-        sourceId: source.id,
+        sourceId: progressSourceId,
         title: title.title,
         poster: title.poster,
         type: title.type,
-        position: complete ? duration || position : position,
-        duration: duration || source.durationSeconds || 0,
-        updatedAt: new Date().toISOString(),
+        position: complete ? total || position : position,
+        duration: total,
+        ...(episode
+          ? {
+              episodeId: episode.id,
+              ...(episode.label ? { episodeLabel: episode.label } : {}),
+              ...(episode.seasonNumber !== undefined ? { seasonNumber: episode.seasonNumber } : {}),
+              ...(episode.episodeNumber !== undefined ? { episodeNumber: episode.episodeNumber } : {}),
+              ...(episode.title ? { episodeTitle: episode.title } : {}),
+            }
+          : {}),
         completed: complete,
       })
+      if (entry) saveProgress(entry)
     },
-    [duration, saveProgress, source, title.id, title.poster, title.title, title.type],
+    [duration, saveProgress, source, title.id, title.poster, title.title, title.type, progressSourceId, episode],
   )
 
   const togglePlay = useCallback(() => {
@@ -298,6 +320,17 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
     setSourceMenuOpen(false)
   }
 
+  const startOver = () => {
+    const video = videoRef.current
+    if (video) video.currentTime = 0
+    setCurrent(0)
+    resumeRef.current = 0
+    lastSavedRef.current = null
+    setResumeAvailable(false)
+    setResumeNotice('')
+    if (source) removeProgress(`${title.id}:${progressSourceId}`)
+  }
+
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return
     const key = event.key.toLowerCase()
@@ -337,6 +370,12 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
   }
 
   const progressPercent = duration ? (current / duration) * 100 : 0
+  const claim = compareResolutionClaim(source.quality, resolution)
+  const resolutionDetail = resolution.isKnown
+    ? claim.verdict === 'claim-exceeds-measurement'
+      ? `Measured from this playback · publisher label “${source.quality}” does not match`
+      : 'Measured from this playback'
+    : 'The browser has not reported video dimensions'
   const captionStyle = {
     '--caption-size': preferences.subtitles.fontSize === 'small' ? '16px' : preferences.subtitles.fontSize === 'large' ? '28px' : preferences.subtitles.fontSize === 'xlarge' ? '36px' : '22px',
     '--caption-color': preferences.subtitles.color,
@@ -355,6 +394,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
       data-testid="internal-player"
       data-session-state={sessionState}
       data-subtitle-status={subtitleStatus}
+      data-measured-resolution={resolution.label}
     >
       <video
         key={`${source.id}-${retryKey}`}
@@ -367,21 +407,25 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
         onLoadedMetadata={(event) => {
           const video = event.currentTarget
           setDuration(video.duration || source.durationSeconds || 0)
+          setResolution(resolutionFromVideoElement(video))
           setReady(true)
           setSessionState(transitionSession(session, 'paused').state)
-          if (resumeRef.current > 5 && resumeRef.current < (video.duration || Number.MAX_SAFE_INTEGER) * 0.96) {
+          if (resumeRef.current > 0) {
             video.currentTime = resumeRef.current
             setCurrent(resumeRef.current)
+            setResumeAvailable(true)
             setResumeNotice(`Resumed at ${formatTime(resumeRef.current)}`)
-            window.setTimeout(() => setResumeNotice(''), 4200)
           }
         }}
         onTimeUpdate={(event) => {
           const time = event.currentTarget.currentTime
           setCurrent(time)
           updateCue(time)
-          progressTickRef.current += 1
-          if (progressTickRef.current % 12 === 0) persist(time)
+          const now = Date.now()
+          if (shouldWriteProgress(lastSavedRef.current?.position ?? null, time, lastSavedRef.current?.at ?? null, now)) {
+            persist(time)
+            lastSavedRef.current = { position: time, at: now }
+          }
         }}
         onSeeking={(event) => {
           // `currentTime` is already the seek target here. Updating the cue on
@@ -403,7 +447,9 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
         onPause={() => {
           setPlaying(false)
           setSessionState(transitionSession(session, 'paused').state)
-          persist(videoRef.current?.currentTime ?? current)
+          const position = videoRef.current?.currentTime ?? current
+          persist(position)
+          lastSavedRef.current = { position, at: Date.now() }
         }}
         onWaiting={() => {
           setBuffering(true)
@@ -417,7 +463,7 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
         onEnded={() => {
           setPlaying(false)
           setSessionState(transitionSession(session, 'ended').state)
-          markComplete(title.id, source.id)
+          markComplete(title.id, progressSourceId)
           persist(duration, true)
         }}
         onError={(event) => {
@@ -449,13 +495,22 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
         </div>
       ) : null}
 
-      {resumeNotice ? <div className={styles.toast}>{resumeNotice}</div> : null}
+      {resumeNotice ? (
+        <div className={styles.toast} role="status">
+          <span>{resumeNotice}</span>
+          {resumeAvailable ? (
+            <button type="button" className={styles.toastAction} onClick={startOver}>
+              Start over
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {activeCue ? (
         <div
           className={`${styles.caption} ${preferences.subtitles.position === 'top' ? styles.captionTop : ''}`}
           style={captionStyle}
-          dir={selectedTrack?.rtl ? 'rtl' : 'auto'}
+          dir={selectedTrack ? subtitleDirection(selectedTrack) : 'auto'}
           data-testid="active-subtitle"
         >
           {activeCue.text}
@@ -676,10 +731,15 @@ export function VideoPlayer({ title, sources, initialSourceId, autoPlay = false 
                     <option value="top">Top</option>
                   </select>
                 </label>
-                <div className={styles.audioInfo}>
+                <div className={styles.audioInfo} data-testid="measured-resolution">
+                  <span>Video</span>
+                  <strong>{formatResolution(resolution, { dimensions: true })}</strong>
+                  <small>{resolutionDetail}</small>
+                </div>
+                <div className={styles.audioInfo} data-testid="audio-info">
                   <span>Audio</span>
                   <strong>{source.audioTracks[0]?.label ?? 'Original audio'}</strong>
-                  <small>{source.audioTracks.length > 1 ? `${source.audioTracks.length} tracks published` : 'One publisher audio track'}</small>
+                  <small>{source.audioTracks.length > 1 ? `${source.audioTracks.length} published tracks · selectable only with a real per-track source` : 'One publisher audio track · switching unavailable'}</small>
                 </div>
               </div>
             ) : null}

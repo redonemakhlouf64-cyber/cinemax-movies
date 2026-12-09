@@ -1,0 +1,1737 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-05T16:47:49.375Z",
+    "generator": "scripts/agent2-audit.mjs",
+    "policy": "Only INTERNAL_PLAYBACK_VERIFIED records may be presented as playable. No resolution is inferred from a filename or label.",
+    "existingCatalogue": {
+      "titleEntries": 26,
+      "sources": 26,
+      "statuses": {
+        "INTERNAL_PLAYBACK_VERIFIED": 26
+      }
+    },
+    "newCandidates": 5,
+    "statusCounts": {
+      "INTERNAL_PLAYBACK_VERIFIED": 26,
+      "NEEDS_HUMAN_REVIEW": 2,
+      "AUTHORIZED_SOURCE_NEEDS_TECHNICAL_TEST": 1,
+      "BROKEN_SOURCE": 1,
+      "INTERNAL_HOSTING_AUTHORIZED_NOT_IMPORTED": 1
+    },
+    "candidateBrowserVideoPlayed": 3,
+    "candidateBrowserFullyPlayable": 2,
+    "candidateNative1080pOrHigher": 3,
+    "audioUnsupportedCandidates": 1,
+    "importedNew": 0,
+    "inAppPlayable": 26,
+    "caveat": "Two new Big Buck Bunny renditions are technically native 1080p/2160p and browser-playable, but the Internet Archive mirror has no item-level licence metadata. They remain out of the catalogue pending provenance review. Sintel 1080p has AC-3 audio that Chromium cannot decode. No authorised, clean, directly streamable 1440p source was found."
+  },
+  "records": [
+    {
+      "title_id": "m-45745",
+      "canonical_title": "Sintel",
+      "original_title": null,
+      "release_year": 2010,
+      "media_type": "movie",
+      "source_provider": "Blender Foundation open movie",
+      "source_asset_identifier": "src-Sintel",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4",
+      "license_name": "CC BY 3.0",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/",
+      "rights_evidence": "Rights holder: Blender Foundation. Item metadata licence: http://creativecommons.org/licenses/by/3.0/. Evidence item: https://archive.org/details/Sintel. HTTP evidence: 206 at 2026-12-04T16:38:17.312Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Worldwide as stated by the licence; local law may differ.",
+      "video_format": "video/mp4",
+      "codec": "h264",
+      "measured_width": 564,
+      "measured_height": 240,
+      "duration_seconds": 888.06,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "en",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [
+        {
+          "id": "sintel-ar",
+          "language": "ar",
+          "label": "العربية",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/ar.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": true
+        },
+        {
+          "id": "sintel-en",
+          "language": "en",
+          "label": "English",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/en.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-fr",
+          "language": "fr",
+          "label": "Français",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/fr.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-es",
+          "language": "es",
+          "label": "Español",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/es.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-de",
+          "language": "de",
+          "label": "Deutsch",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/de.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-it",
+          "language": "it",
+          "label": "Italiano",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/it.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-pt",
+          "language": "pt",
+          "label": "Português",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/pt.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-tr",
+          "language": "tr",
+          "label": "Türkçe",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/tr.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-zh",
+          "language": "zh-Hant",
+          "label": "中文（繁體）",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/zh.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-chs",
+          "language": "zh-Hans",
+          "label": "中文（简体）",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/chs.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-jp",
+          "language": "ja",
+          "label": "日本語",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/jp.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-ko",
+          "language": "ko",
+          "label": "한국어",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/ko.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-ru",
+          "language": "ru",
+          "label": "Русский",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/ru.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-nl",
+          "language": "nl",
+          "label": "Nederlands",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/nl.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        },
+        {
+          "id": "sintel-pl",
+          "language": "pl",
+          "label": "Polski",
+          "format": "vtt",
+          "kind": "subtitles",
+          "url": "subtitles/sintel/pl.vtt",
+          "source": "Blender Foundation / Sintel community translators",
+          "license": "CC BY 3.0",
+          "attribution": "Sintel © Blender Foundation | durian.blender.org",
+          "verified": true,
+          "cueCount": 26,
+          "rtl": false
+        }
+      ],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:17.312Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 564,
+          "height": 240,
+          "frameRate": 24,
+          "bitRate": 504179
+        },
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/77410288"
+        },
+        "note": "FFprobe 2026-12-05. The catalogue label is “standard”; the measured frame is SD."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-3085",
+      "canonical_title": "His Girl Friday",
+      "original_title": null,
+      "release_year": 1940,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-his_girl_friday",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/his_girl_friday. HTTP evidence: 206 at 2026-12-04T16:38:19.980Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 5504.57,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:19.980Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/575274912"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-15856",
+      "canonical_title": "House on Haunted Hill",
+      "original_title": null,
+      "release_year": 1959,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-house_on_haunted_hill_ipod",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/house_on_haunted_hill_ipod. HTTP evidence: 206 at 2026-12-04T16:38:22.636Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": "h264",
+      "measured_width": 640,
+      "measured_height": 480,
+      "duration_seconds": 4483.21,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:22.636Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 640,
+          "height": 480,
+          "frameRate": 29.97,
+          "bitRate": 1437488
+        },
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/843645455"
+        },
+        "note": "FFprobe 2026-12-05. The catalogue label is “high”; the measured frame is SD."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-18398",
+      "canonical_title": "Suddenly",
+      "original_title": null,
+      "release_year": 1954,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-suddenly",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/suddenly/suddenly.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/suddenly. HTTP evidence: 206 at 2026-12-04T16:38:25.694Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4533.5,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:25.694Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/472229483"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-20246",
+      "canonical_title": "The Stranger",
+      "original_title": null,
+      "release_year": 1946,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-TheStranger_0",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/TheStranger_0/The_Stranger.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/TheStranger_0. HTTP evidence: 206 at 2026-12-04T16:38:28.287Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": "h264",
+      "measured_width": 640,
+      "measured_height": 480,
+      "duration_seconds": 5472.94,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:28.287Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 640,
+          "height": 480,
+          "frameRate": null,
+          "bitRate": null
+        },
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/570456474"
+        },
+        "note": "Measured 640x480 during the earlier audit. The 2026-12-05 retry timed out; no new inference was made."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-964",
+      "canonical_title": "The Phantom of the Opera",
+      "original_title": null,
+      "release_year": 1925,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-ThePhantomoftheOpera",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/ThePhantomoftheOpera. HTTP evidence: 206 at 2026-12-04T16:38:30.476Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 6388.88,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:30.476Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/463554725"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-42518",
+      "canonical_title": "Gulliver's Travels",
+      "original_title": null,
+      "release_year": 1939,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-gullivers_travels1939",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/gullivers_travels1939. HTTP evidence: 206 at 2026-12-04T16:38:32.711Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4359.84,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:32.711Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/454183111"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-2981",
+      "canonical_title": "The Lost World",
+      "original_title": null,
+      "release_year": 1925,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-lost_world",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/lost_world/lost_world.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/lost_world. HTTP evidence: 206 at 2026-12-04T16:38:35.342Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4085.33,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:35.342Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/424986300"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-234",
+      "canonical_title": "The Cabinet of Dr. Caligari",
+      "original_title": null,
+      "release_year": 1920,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari. HTTP evidence: 206 at 2026-12-04T16:38:38.035Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 3061.46,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:38.035Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/222148532"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-17058",
+      "canonical_title": "Scarlet Street",
+      "original_title": null,
+      "release_year": 1945,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-ScarletStreet",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/ScarletStreet. HTTP evidence: 206 at 2026-12-04T16:38:40.458Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 6086.48,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:40.458Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/633398173"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-32574",
+      "canonical_title": "Meet John Doe",
+      "original_title": null,
+      "release_year": 1941,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-meet_john_doe",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/meet_john_doe/meet_john_doe.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/meet_john_doe. HTTP evidence: 206 at 2026-12-04T16:38:43.217Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 7371.24,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:43.217Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/769066604"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-26531",
+      "canonical_title": "The Little Princess",
+      "original_title": null,
+      "release_year": 1939,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-little_princess",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/little_princess/little_princess.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/little_princess. HTTP evidence: 206 at 2026-12-04T16:38:45.920Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 5566.08,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:45.920Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/580722077"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-16093",
+      "canonical_title": "Carnival of Souls",
+      "original_title": null,
+      "release_year": 1962,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-CarnivalofSouls",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/CarnivalofSouls. HTTP evidence: 206 at 2026-12-04T16:38:50.335Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4979.58,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:50.335Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/518506661"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-643",
+      "canonical_title": "Battleship Potemkin",
+      "original_title": null,
+      "release_year": 1925,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-BattleshipPotemkin",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/BattleshipPotemkin. HTTP evidence: 206 at 2026-12-04T16:38:54.144Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4381.41,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:54.144Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/317355846"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-43795",
+      "canonical_title": "Penny Serenade",
+      "original_title": null,
+      "release_year": 1941,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-penny_serenade",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/penny_serenade/penny_serenade.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/penny_serenade. HTTP evidence: 206 at 2026-12-04T16:38:56.875Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 7147.21,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:38:56.875Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/744862582"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-20367",
+      "canonical_title": "Detour",
+      "original_title": null,
+      "release_year": 1945,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-Detour",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Detour/Detour.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/Detour. HTTP evidence: 206 at 2026-12-04T16:39:00.358Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4058.32,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:00.358Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/423770341"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-2761",
+      "canonical_title": "Secret Agent",
+      "original_title": null,
+      "release_year": 1936,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-Hitchcock_Secret_Agent",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Hitchcock_Secret_Agent/Secret_Agent.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/Hitchcock_Secret_Agent. HTTP evidence: 206 at 2026-12-04T16:39:04.229Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 5155.19,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:04.229Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/1066736378"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-57283",
+      "canonical_title": "Häxan",
+      "original_title": null,
+      "release_year": 1922,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-Haxan_tinted_and_subtitled",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Haxan_tinted_and_subtitled/Haxan_512kb.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Item metadata rights: 1922, expired into public domain. Evidence item: https://archive.org/details/Haxan_tinted_and_subtitled. HTTP evidence: 206 at 2026-12-04T16:39:06.911Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 6292.92,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:06.911Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/457147486"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-20278",
+      "canonical_title": "Africa Screams",
+      "original_title": null,
+      "release_year": 1949,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-AfricaScreams",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/AfricaScreams. HTTP evidence: 206 at 2026-12-04T16:39:09.666Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4735.2,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:09.666Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/492202154"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-10331",
+      "canonical_title": "Night of the Living Dead",
+      "original_title": null,
+      "release_year": 1968,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-Night.Of.The.Living.Dead_1080p",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Item metadata rights: Public Domain. Evidence item: https://archive.org/details/Night.Of.The.Living.Dead_1080p. HTTP evidence: 206 at 2026-12-04T16:39:12.543Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 5752.8,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:12.543Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/597585042"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-39890",
+      "canonical_title": "The City of the Dead",
+      "original_title": null,
+      "release_year": 1960,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-Horror_Hotel",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Horror_Hotel/Horror_Hotel.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/Horror_Hotel. HTTP evidence: 206 at 2026-12-04T16:39:14.886Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4554.04,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:14.886Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/474358828"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-4460",
+      "canonical_title": "The Snows of Kilimanjaro",
+      "original_title": null,
+      "release_year": 1952,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-Kilimanjaro",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Kilimanjaro/The_Snows_of_Kilimanjaro.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/Kilimanjaro. HTTP evidence: 206 at 2026-12-04T16:39:17.972Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 6783.32,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:17.972Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/705066657"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-24452",
+      "canonical_title": "The Little Shop of Horrors",
+      "original_title": null,
+      "release_year": 1960,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-TheLittleShopOfHorrors1960",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/publicdomain/mark/1.0/. Evidence item: https://archive.org/details/TheLittleShopOfHorrors1960. HTTP evidence: 206 at 2026-12-04T16:39:21.147Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4352.84,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:21.147Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/707431369"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-31655",
+      "canonical_title": "The Terror",
+      "original_title": null,
+      "release_year": 1963,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-TheTerror1963",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/TheTerror1963/TheTerror_512kb.mp4",
+      "license_name": "CC0 1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader. Item metadata licence: http://creativecommons.org/publicdomain/zero/1.0/. Evidence item: https://archive.org/details/TheTerror1963. HTTP evidence: 206 at 2026-12-04T16:39:24.869Z.",
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4743.11,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:24.869Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/344659157"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-22733",
+      "canonical_title": "Beat the Devil",
+      "original_title": null,
+      "release_year": 1953,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-BeatTheDevil1953",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/licenses/publicdomain/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/licenses/publicdomain/. Evidence item: https://archive.org/details/BeatTheDevil1953. HTTP evidence: 206 at 2026-12-04T16:39:27.595Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 5356.82,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:27.595Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/558240727"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-961",
+      "canonical_title": "The General",
+      "original_title": null,
+      "release_year": 1926,
+      "media_type": "movie",
+      "source_provider": "Internet Archive",
+      "source_asset_identifier": "src-TheGeneral1926",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/TheGeneral1926/The_General_1926_720p.mp4",
+      "license_name": "Public domain mark 1.0",
+      "license_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "Rights holder: Internet Archive item uploader / public domain. Item metadata licence: http://creativecommons.org/publicdomain/mark/1.0/. Evidence item: https://archive.org/details/TheGeneral1926. HTTP evidence: 206 at 2026-12-04T16:39:30.508Z.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "Listed regions: US.",
+      "video_format": "video/mp4",
+      "codec": null,
+      "measured_width": null,
+      "measured_height": null,
+      "duration_seconds": 4732.31,
+      "audio_tracks": [
+        {
+          "id": "original",
+          "language": "und",
+          "label": "Original audio",
+          "default": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_PLAYBACK_VERIFIED",
+      "last_verified_at": "2026-12-04T16:39:30.508Z",
+      "technical": {
+        "ffprobe": null,
+        "browser": null,
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "",
+          "contentRange": "bytes 0-2047/1003361613"
+        },
+        "note": "Catalogue availability evidence only. Resolution is not inferred from the source name or label."
+      },
+      "import_decision": "ALREADY_IMPORTED"
+    },
+    {
+      "title_id": "m-10378",
+      "canonical_title": "Big Buck Bunny",
+      "original_title": "Big Buck Bunny",
+      "release_year": 2008,
+      "media_type": "movie",
+      "source_provider": "Internet Archive mirror of Blender Foundation open movie",
+      "source_asset_identifier": "big_buck_bunny_1080p_stereo.ia.mp4",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/big_buck_bunny_1080p_stereo/big_buck_bunny_1080p_stereo.ia.mp4",
+      "license_name": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "rights_evidence": "Blender Foundation states the Peach open movie and published data are CC BY 3.0 and may be reused and distributed, including commercially, with attribution (https://peach.blender.org/about/). The Internet Archive mirror has no item-level licence metadata, so exact-file provenance needs human review before import.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "None stated in CC BY 3.0; attribution required.",
+      "video_format": "MP4 (H.264/AAC)",
+      "codec": "h264",
+      "measured_width": 1920,
+      "measured_height": 1080,
+      "duration_seconds": 596.458333,
+      "audio_tracks": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "channelLayout": "stereo",
+          "verified": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "NEEDS_HUMAN_REVIEW",
+      "last_verified_at": "2026-12-05T16:47:49.375Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frameRate": 24,
+          "bitRate": 4330442
+        },
+        "browser": {
+          "played": true,
+          "width": 1920,
+          "height": 1080,
+          "duration": 596.458333,
+          "error": null,
+          "readyState": 3
+        },
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "bytes",
+          "cors": "*"
+        },
+        "note": "Native 1080p, AAC stereo, Chromium playback confirmed. Not imported."
+      },
+      "import_decision": "DO_NOT_IMPORT_UNTIL_MIRROR_PROVENANCE_REVIEW"
+    },
+    {
+      "title_id": "m-10378",
+      "canonical_title": "Big Buck Bunny",
+      "original_title": "Big Buck Bunny",
+      "release_year": 2008,
+      "media_type": "movie",
+      "source_provider": "Internet Archive mirror of Blender Foundation open movie",
+      "source_asset_identifier": "bbb_sunflower_2160p_60fps_normal.ia.mp4",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/bbb_sunflower_2160p_60fps_normal/bbb_sunflower_2160p_60fps_normal.ia.mp4",
+      "license_name": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "rights_evidence": "Blender Foundation states the Peach open movie and published data are CC BY 3.0 and may be reused and distributed, including commercially, with attribution (https://peach.blender.org/about/). The Internet Archive mirror has no item-level licence metadata; exact-file provenance and attribution need human review before import.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "None stated in CC BY 3.0; attribution required.",
+      "video_format": "MP4 (H.264/AAC)",
+      "codec": "h264",
+      "measured_width": 3840,
+      "measured_height": 2160,
+      "duration_seconds": 634.566333,
+      "audio_tracks": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "channelLayout": "stereo",
+          "verified": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "NEEDS_HUMAN_REVIEW",
+      "last_verified_at": "2026-12-05T16:47:49.375Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 3840,
+          "height": 2160,
+          "frameRate": 60,
+          "bitRate": 8002648
+        },
+        "browser": {
+          "played": true,
+          "width": 3840,
+          "height": 2160,
+          "duration": 634.566333,
+          "error": null,
+          "readyState": 3
+        },
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "bytes",
+          "cors": "*"
+        },
+        "note": "Native 2160p, AAC stereo, Chromium playback confirmed. Not imported."
+      },
+      "import_decision": "DO_NOT_IMPORT_UNTIL_MIRROR_PROVENANCE_REVIEW"
+    },
+    {
+      "title_id": "m-45745",
+      "canonical_title": "Sintel",
+      "original_title": "Sintel",
+      "release_year": 2010,
+      "media_type": "movie",
+      "source_provider": "Blender Foundation (download.blender.org)",
+      "source_asset_identifier": "Sintel.2010.1080p.mkv",
+      "source_media_url_or_internal_storage_key": "https://download.blender.org/demo/movies/Sintel.2010.1080p.mkv",
+      "license_name": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "rights_evidence": "The Durian/Sintel sharing page grants CC BY 3.0 reuse and commercial distribution with attribution (https://durian.blender.org/sharing/). This is the Blender Foundation host.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "None stated in CC BY 3.0; attribution required.",
+      "video_format": "Matroska (H.264/AC-3)",
+      "codec": "h264",
+      "measured_width": 1920,
+      "measured_height": 818,
+      "duration_seconds": 888.032,
+      "audio_tracks": [
+        {
+          "codec": "ac3",
+          "channels": 6,
+          "channelLayout": "5.1(side)",
+          "verified": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "AUTHORIZED_SOURCE_NEEDS_TECHNICAL_TEST",
+      "last_verified_at": "2026-12-05T16:47:49.375Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 818,
+          "frameRate": 24,
+          "bitRate": 10562035
+        },
+        "browser": {
+          "played": true,
+          "width": 1920,
+          "height": 818,
+          "duration": 888.032,
+          "error": null,
+          "readyState": 3
+        },
+        "http": {
+          "status": 206,
+          "contentType": "application/octet-stream",
+          "acceptRanges": "bytes",
+          "cors": null
+        },
+        "note": "Video plays in Chromium, but the only audio is AC-3 5.1, which Chromium does not decode. A remux with AAC/Opus is required before importing as a complete movie."
+      },
+      "import_decision": "REQUIRES_AUDIO_REMUX_AND_HOSTING"
+    },
+    {
+      "title_id": "m-133701",
+      "canonical_title": "Tears of Steel",
+      "original_title": "Tears of Steel",
+      "release_year": 2012,
+      "media_type": "movie",
+      "source_provider": "Internet Archive mirror of Blender Foundation open movie",
+      "source_asset_identifier": "tears_of_steel_1080p.mp4",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/Tears-of-Steel/tears_of_steel_1080p.mp4",
+      "license_name": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "rights_evidence": "The Mango/Tears of Steel project grants CC BY 3.0 reuse with attribution (https://mango.blender.org/about/). The archive filename says 1080p, but FFprobe measured 864x360 and Chromium returned MEDIA_ERR_SRC_NOT_SUPPORTED in this test.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "None stated in CC BY 3.0; attribution required.",
+      "video_format": "MP4 (H.264)",
+      "codec": "h264",
+      "measured_width": 864,
+      "measured_height": 360,
+      "duration_seconds": 734.121451,
+      "audio_tracks": [],
+      "subtitle_tracks": [],
+      "playback_test_status": "BROKEN_SOURCE",
+      "last_verified_at": "2026-12-05T16:47:49.375Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 864,
+          "height": 360,
+          "frameRate": 24,
+          "bitRate": 696942
+        },
+        "browser": {
+          "played": false,
+          "width": 0,
+          "height": 0,
+          "duration": null,
+          "error": 4,
+          "readyState": 0
+        },
+        "http": {
+          "status": 206,
+          "contentType": "video/mp4",
+          "acceptRanges": "bytes",
+          "cors": "*"
+        },
+        "note": "Not HD despite the filename; browser playback failed in this test. Not imported."
+      },
+      "import_decision": "REJECT_MISLABELED_AND_BROKEN"
+    },
+    {
+      "title_id": "m-45745",
+      "canonical_title": "Sintel",
+      "original_title": "Sintel",
+      "release_year": 2010,
+      "media_type": "movie",
+      "source_provider": "Internet Archive mirror of Blender Foundation open movie",
+      "source_asset_identifier": "Sintel.2010.1080p.mp4 (satplus-sintel)",
+      "source_media_url_or_internal_storage_key": "https://archive.org/download/satplus-sintel/Sintel.2010.1080p.mp4",
+      "license_name": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "rights_evidence": "The archive item declares CC BY 3.0 and the underlying Sintel work is CC BY 3.0 (https://durian.blender.org/sharing/). The filename says 1080p, but FFprobe measured 1126x480.",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "internal_hosting_allowed": true,
+      "embedding_allowed": true,
+      "territory_restrictions": "None stated in CC BY 3.0; attribution required.",
+      "video_format": "MP4 (H.264/AAC)",
+      "codec": "h264",
+      "measured_width": 1126,
+      "measured_height": 480,
+      "duration_seconds": 888.032,
+      "audio_tracks": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "channelLayout": "stereo",
+          "verified": true
+        }
+      ],
+      "subtitle_tracks": [],
+      "playback_test_status": "INTERNAL_HOSTING_AUTHORIZED_NOT_IMPORTED",
+      "last_verified_at": "2026-12-05T16:47:49.375Z",
+      "technical": {
+        "ffprobe": {
+          "codec": "h264",
+          "width": 1126,
+          "height": 480,
+          "frameRate": 24,
+          "bitRate": 681102
+        },
+        "browser": null,
+        "http": {
+          "status": null,
+          "contentType": null,
+          "acceptRanges": null,
+          "cors": null
+        },
+        "note": "Accessible and correctly licensed, but not an HD rendition despite its name. Browser playback was not separately retested; not imported."
+      },
+      "import_decision": "DO_NOT_IMPORT_AS_HD"
+    }
+  ]
+}

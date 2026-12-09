@@ -28,6 +28,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useNexStream } from '../hooks/useNexStream'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getEpisodes, getTitle } from '../services/data'
+import { episodeWatchPath } from '../services/playback/episode-navigation'
 import { resolveTitleTmdbId, isExternalPlaybackEligible } from '../services/providers/tmdb/id-map'
 import { loadTitleExtras, providerLogoUrl } from '../services/providers/title-extras'
 import { formatDate, formatNumber, formatRating, genreLabel, languageName } from '../i18n'
@@ -185,7 +186,7 @@ export default function TitleDetails() {
   const watchHref = internalWatchable
     ? `/watch/${item.id}`
     : externalSeries && firstExternalEpisode
-      ? `/watch/${item.id}?season=${firstExternalEpisode.season}&episode=${firstExternalEpisode.episode.number}`
+      ? episodeWatchPath(item.id, firstExternalEpisode)
       : `/watch/${item.id}`
   const activeSeason = episodeData?.seasons.find((entry) => entry.season === season) ?? episodeData?.seasons[0]
   const episodeNeedle = episodeQuery.trim().toLowerCase()
@@ -506,39 +507,46 @@ export default function TitleDetails() {
                     />
                     <span>{visibleEpisodes.length} / {activeSeason.episodes.length}</span>
                   </label>
-                  <p className={styles.episodeNotice}>
+                  <p className={styles.episodeNotice} data-testid="episode-metadata-only-notice">
                     {externalSeries ? <Globe2 size={13} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}
                     {externalSeries ? t('player.externalSourceBody') : t('player.allEpisodesUnavailable')}
                   </p>
                   <ol className={styles.episodes} data-testid="episode-list">
-                    {visibleEpisodes.map((episode) => (
-                      <li key={episode.id} data-testid="episode-row">
-                        <span className={styles.episodeNumber}>
-                          {episode.number ? `E${String(episode.number).padStart(2, '0')}` : '—'}
-                        </span>
-                        <span className={styles.episodeTitle}>{episode.title}</span>
-                        <span className={styles.episodeMeta}>
-                          {episode.year ? <span>{episode.year}</span> : null}
-                          {episode.runtime ? <span>{episode.runtime} min</span> : null}
-                          {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
-                        </span>
-                        {externalSeries && activeSeason.season > 0 && Number.isSafeInteger(episode.number) && (episode.number ?? 0) > 0 ? (
+                    {visibleEpisodes.map((episode) => {
+                      const seasonNum = activeSeason?.season ?? 0
+                      return (
+                        <li key={episode.id} data-testid="episode-row">
                           <Link
-                            to={`/watch/${item.id}?season=${activeSeason.season}&episode=${episode.number}`}
-                            className={styles.episodeExternalLink}
-                            data-testid="episode-watch"
+                            to={episodeWatchPath(item.id, { season: seasonNum, episode })}
+                            className={styles.episodeRowLink}
+                            data-testid="episode-link"
+                            data-season={seasonNum}
+                            data-episode={episode.number ?? episode.id}
                           >
-                            <Globe2 size={12} aria-hidden="true" />
-                            <span>{t('player.externalWatch')}</span>
+                            <span className={styles.episodeNumber}>
+                              {typeof episode.number === 'number' ? `E${String(episode.number).padStart(2, '0')}` : '—'}
+                            </span>
+                            <span className={styles.episodeTitle}>{episode.title}</span>
+                            <span className={styles.episodeMeta}>
+                              {episode.year ? <span>{episode.year}</span> : null}
+                              {episode.runtime ? <span>{episode.runtime} min</span> : null}
+                              {episode.rating ? <span className={styles.episodeRating}>{formatRating(episode.rating)}</span> : null}
+                            </span>
+                            {externalSeries ? (
+                              <span className={styles.episodeExternalLink} title={t('player.externalSourceBody')}>
+                                <Globe2 size={12} aria-hidden="true" />
+                                <span>{t('player.externalWatch')}</span>
+                              </span>
+                            ) : (
+                              <span className={styles.episodeUnavailable} title={t('episode.metadataOnlyTitle')}>
+                                <Lock size={12} aria-hidden="true" />
+                                <span>{t('episode.metadataOnly')}</span>
+                              </span>
+                            )}
                           </Link>
-                        ) : (
-                          <span className={styles.episodeUnavailable} title={t('player.episodeUnavailable')}>
-                            <Lock size={12} aria-hidden="true" />
-                            <span>{t('player.notAvailable')}</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
+                        </li>
+                      )
+                    })}
                   </ol>
                   {!visibleEpisodes.length ? <p className={styles.episodeNotice}>{t('player.noEpisodeMatches')}</p> : null}
                 </>

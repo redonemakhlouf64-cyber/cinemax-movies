@@ -235,3 +235,99 @@ regenerating and would have raced the in-progress v2.1 rebuild.
 - [x] Independent task implemented, tested, and passing
 - [x] No overlap with the primary's active files
 - [x] Handoff written with concrete paths and commands
+
+---
+
+## 11. Update — playback intelligence & 2K/4K research (2026-12-05 ~15:10 UTC)
+
+**Current HEAD:** `e3b556a` (catalogue at 87,227 titles, policy v2.1).
+**Primary activity during this update:** `scripts/probe-account-stability.mjs`; no player/detail component had an uncommitted diff, and their last modification was 2026-12-04/05 11:37.
+
+### Delivered
+
+- **Isolated playback modules** under `src/services/playback/`:
+  - `resolution.ts` — real `videoWidth`/`videoHeight` and manifest classification, claim-vs-measurement, ABR change tracking.
+  - `quality.ts` — real option construction; `Auto` only for adaptive + >1 rendition; position preservation.
+  - `audio-tracks.ts` — selectable-audio normalisation; requires a real per-track URL or HLS rendition id.
+  - `subtitles.ts` — WebVTT validation, safe track filtering, RTL, delay, active-cue lookup.
+  - `progress.ts` — 15 s resume floor, near-end/completed exclusion, Start Over decision, write throttling, localStorage sanitisation.
+  - `episode-navigation.ts` — previous/next across seasons, explicit autoplay gate, labels, metadata-gap reporting.
+- **Tests:** `scripts/test/playback.test.mjs` (47 new tests); `npm run test:units` now runs **60/60** (13 existing + 47 new).
+- **Performance audit:** `scripts/audit-performance.mjs` + `npm run audit:perf`; outputs `reports/performance-audit.{md,json}`.
+- **Safe image tweaks:** `decoding="async"` on the remaining raw `<img>` elements in `GenreGrid`, `SearchModal`, `Home`.
+- **Reports:** `reports/CINEMAX_PLAYBACK_IMPROVEMENTS.md`, `reports/CINEMAX_2K_4K_RESEARCH.md`.
+
+### Verified results
+
+- `npm run quality` → typecheck pass, lint 0 errors (7 pre-existing warnings), tests 60/60.
+- Accessibility audit on isolated build → **17/17 groups, 0 issues**.
+- Performance audit → home 621/622 images lazy, CLS 0; **browse LCP 12.6 s desktop / 5.8 s mobile** due to ~30.6 MB `browse/all.json`.
+- `ffprobe` on reachable authorized sources → 564×240 / 640×480 (SD); no 720p+ source exists in the verified catalog.
+- Therefore no HLS/DASH, quality ladder, audio switching, or 2K/4K playback was claimed or integrated.
+
+### Conflict avoidance
+
+- Did not edit `VideoPlayer.tsx`, `Watch.tsx`, `PlaybackContext.tsx`, `TitleDetails.tsx`, `src/services/streaming/*`, `validate-data.mjs`, `test-content-policy.mjs`, import/auth scripts, or `public/data`.
+- No full shared build; audits used `dist-a11y`.
+- No deploy, push, reset, clean, or force operation.
+- Preserved the primary's uncommitted `verify:deeplinks` / `verify:portraits` package entries.
+
+### Next integration priorities (primary)
+
+1. Measured-resolution readout on `loadedmetadata`/`resize` (no fake quality button yet).
+2. Validate VTT with `validateVtt` before offering a subtitle track.
+3. Use `parseProgressMap` / `createProgressEntry` / `resumeDecision` in the existing local-only progress flow.
+4. Reduce the browse index payload; it dominates LCP.
+5. Add a rendition model + HLS only when an authorized multi-rendition source exists.
+6. Episode navigation remains helper-only until episode sources and synopsis/still/air-date fields exist.
+
+---
+
+## 12. Integration and second discovery/audit batch (2026-12-05 ~16:00–17:00 UTC)
+
+**Current HEAD:** `e3b556a`.
+**Working tree:** heavily shared and intentionally dirty; this section records only Agent 2's files.
+
+### Player wiring completed
+
+- `src/components/player/VideoPlayer.tsx` now uses the isolated playback modules for:
+  - measured `videoWidth`/`videoHeight` and Unknown-resolution handling;
+  - aspect-aware classification;
+  - VTT validation and RTL direction;
+  - resume decision plus a visible Start Over action;
+  - throttled progress writes and completion handling;
+  - one-track audio availability text instead of a fake selector.
+- `VideoPlayer.module.css` only adds the Start Over toast action styling.
+- No quality menu, audio selector, HLS/DASH, episode control, or autoplay-next was added because the catalogue has no real data for them.
+
+### New discovery dataset
+
+- `scripts/agent2-discover.mjs` streamed 1,142,342 TMDB rows, found 57,457 animation rows, rejected 7,763 duplicates, and selected **30,000 unique animation/film records** from 45,863 eligible candidates.
+- Output: 30 shards under `data-sources/agent2/discovery/`, plus index, checkpoint, and validation.
+- All 30,000 are `NO_SOURCE_FOUND`. No title, URL, resolution, subtitle, or playback right was invented.
+- Category counts: 3,093 anime; 21,589 shorts; 6,125 classic animation; 1,036 documentary animation. Categories overlap.
+
+### HD/4K source verification
+
+- Big Buck Bunny 1080p: measured **1920×1080**, H.264, AAC stereo, Chromium playback confirmed.
+- Big Buck Bunny 2160p: measured **3840×2160**, H.264, AAC stereo, Chromium playback confirmed.
+- Both remain `NEEDS_HUMAN_REVIEW` because the Internet Archive mirror has no item-level licence metadata; the underlying Blender work is CC BY 3.0.
+- Sintel official 1080p MKV: measured **1920×818**, but AC-3 5.1 audio is not decodable in Chromium; needs remux.
+- Tears of Steel file named “1080p”: measured **864×360** and returned browser media error 4; rejected.
+- No verified 1440p source; no HLS/DASH manifest source.
+- Existing catalogue remains **26** verified playable sources; **0** new imports.
+
+### Tests and reports
+
+- `npm run quality` → typecheck pass, lint 0 errors, **61/61** unit tests.
+- Production build → pass.
+- Player browser suite `node scripts/test/player-browser.mjs` → **15/15**.
+- Accessibility → **17/17 groups, 0 issues**.
+- New reports: `AGENT2_30000_FILM_ANIMATION_DISCOVERY.md`, `AGENT2_INTERNAL_PLAYBACK_AUDIT.md`, `AGENT2_RIGHTS_AND_LICENSE_AUDIT.md`, `AGENT2_TECHNICAL_PLAYBACK_REPORT.md`.
+- New machine-readable data: `data-sources/agent2/playback-audit.json`, `rights-audit.json`, `technical-playback.json`, `audit-summary.json`, `validation.json`.
+
+### Collaboration boundary
+
+- Did not edit `scripts/validate-site.mjs`, `.github/workflows/sync.yml`, import/auth scripts, Agent 3 subtitle files, or Agent 1 catalogue data.
+- The 30,000-record supplement is not loaded by the frontend and is not merged into `public/data`.
+- No commit, push, deploy, reset, clean, or force operation had been performed when this section was written.

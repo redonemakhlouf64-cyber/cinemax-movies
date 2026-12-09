@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { launchBrowser } from './lib/browser.mjs'
+import { serveLocalMedia } from './test/media-fixture.mjs'
 
 const PORT = Number(process.env.PORT || 4175)
 const root = process.cwd()
@@ -148,6 +149,7 @@ try {
   console.log(`Preview ${site} · Chromium ${launched.executablePath}`)
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' })
+  await context.route('**/*.mp4', serveLocalMedia)
   const page = await context.newPage()
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text())
@@ -520,6 +522,7 @@ try {
     hasTouch: true,
     locale: 'en-US',
   })
+  await mobileContext.route('**/*.mp4', serveLocalMedia)
   const mobile = await mobileContext.newPage()
   mobile.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(`[mobile] ${message.text()}`)

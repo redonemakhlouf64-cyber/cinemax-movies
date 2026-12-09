@@ -84,6 +84,9 @@
   top: 20px;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -92,6 +95,17 @@
   font-size: 11px;
   z-index: 5;
 }
+
+.toastAction {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+}
+
+.toastAction:hover { background: rgba(255, 255, 255, .08); }
 
 .caption {
   position: absolute;

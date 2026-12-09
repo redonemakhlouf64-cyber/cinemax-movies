@@ -159,7 +159,7 @@ export default function Home() {
           <div className={styles.spotlight}>
             <div className={styles.spotlightImage}>
               {home.spotlight[0] ? (
-                <img src={home.spotlight[0].poster} alt={`${home.spotlight[0].title} poster`} loading="lazy" />
+                <img src={home.spotlight[0].poster} alt={`${home.spotlight[0].title} poster`} loading="lazy" decoding="async" />
               ) : null}
             </div>
             <div className={styles.spotlightCopy}>

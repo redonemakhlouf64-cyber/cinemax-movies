@@ -216,6 +216,7 @@ export function SearchModal() {
                                 src={entry.p}
                                 alt=""
                                 loading="lazy"
+                                decoding="async"
                                 onError={(event) => {
                                   event.currentTarget.style.display = 'none'
                                 }}
@@ -259,6 +260,7 @@ export function SearchModal() {
                                 src={person.img}
                                 alt=""
                                 loading="lazy"
+                                decoding="async"
                                 onError={(event) => {
                                   event.currentTarget.style.display = 'none'
                                 }}

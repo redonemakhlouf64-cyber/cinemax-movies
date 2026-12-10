@@ -11,10 +11,39 @@ Phase 1 detail: `reports/PORTRAIT_PIPELINE_REPORT.md`
 | Metric | Count |
 | --- | ---: |
 | People in catalogue | **20,000** |
-| **With a portrait** | **17,143 (85.7%)** |
-| **Missing a portrait** | **2,857 (14.3%)** |
+| Portrait URL present in source data | 17,143 (85.7%) |
+| **Portrait URL that actually resolves** | **2,680 (13.4%)** |
+| Portrait URL removed — returns 404 | **14,463 (72.3%)** |
+| Never had a portrait | 2,857 (14.3%) |
 | Portraits from Wikimedia Commons | **0 applied** |
-| Portraits applied by this release | **0** |
+| Portraits applied by this release | **0** (14,463 dead links removed) |
+
+### The 17,143 figure was a claim, not a fact
+
+An earlier version of this report counted **portrait URLs present in the
+data** and called them portraits. They were not. Probing every one of them
+showed that **14,463 of 17,143 (84.4%) return HTTP 404** — TMDB deletes image
+files over time, and this catalogue's person records come from an older
+snapshot.
+
+Those URLs rendered as broken images and produced a console/network error on
+every profile view. They are now removed, so a person either has a portrait
+that loads or has none. **An absent portrait is honest; a dead one is a claim
+that does not hold.**
+
+Verification of the removal (`scripts/verify-portrait-urls.mjs`):
+
+| Check | Result |
+| --- | ---: |
+| URLs probed | 17,143 |
+| Alive (HTTP 200) | 2,680 |
+| Dead (HTTP 404) | 14,463 |
+| Re-probe sample of the "dead" set | 603 of 603 still 404 — **0 false negatives** |
+
+A 603-item re-probe recovered **zero** previously-dead URLs, so the removals
+are genuine 404s rather than transient network failures. Results are cached in
+`.data-cache/portrait-health.json` and re-read on every import, so this is a
+property of the pipeline and not a one-off edit.
 
 Sample of people without a portrait: Jon Kilik, Ronald Bass, Norman Krasna —
 behind-the-camera figures for whom TMDB carries no image.
@@ -39,7 +68,7 @@ a gap rather than presented as compliant:
 
 | Requirement | Current state |
 | --- | --- |
-| Image URL | ✅ preserved |
+| Image URL | ✅ preserved **only when it resolves** — 14,463 dead URLs dropped |
 | Author | ⚠️ **not captured** for TMDB images |
 | Original source | ✅ TMDB |
 | Licence | ✅ recorded (`TMDB API Terms of Use`) |

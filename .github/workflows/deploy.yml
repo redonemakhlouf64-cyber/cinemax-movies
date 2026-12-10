@@ -36,11 +36,23 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Data gates run before anything is published. A push that carries a
+      # broken catalogue, duplicate ids, or a REVIEW/REJECTED record must not
+      # reach Pages even if the author forgot to run these locally.
+      - name: Validate data
+        run: npm run data:validate
+
+      - name: Prove content policy compliance
+        run: npm run test:policy
+
       - name: Build for project Pages
         env:
           BASE_PATH: /cinemax-movies/
           SITE_URL: https://redonemakhlouf64-cyber.github.io
         run: npm run build
+
+      - name: Site test suite
+        run: npm run test:site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

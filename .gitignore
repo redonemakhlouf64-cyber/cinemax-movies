@@ -1,5 +1,10 @@
 node_modules
 dist
+dist-a11y
+dist-perf
+dist-test
+playwright-report
+test-results
 .data-cache
 *.local
 .DS_Store

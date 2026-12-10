@@ -17,7 +17,7 @@ export function GenreGrid({ genres }: { genres: GenreInfo[] }) {
           className={`${styles.card} ${index === 0 ? styles.featured : ''}`}
         >
           {genre.image ? (
-            <img src={genre.image} alt="" loading="lazy" className={styles.image} />
+            <img src={genre.image} alt="" loading="lazy" decoding="async" className={styles.image} />
           ) : (
             <span className={styles.image} aria-hidden="true" />
           )}

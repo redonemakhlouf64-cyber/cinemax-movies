@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:42:12.291Z",
+  "generatedAt": "2026-12-06T09:28:13.925Z",
   "site": "https://redonemakhlouf64-cyber.github.io/cinemax-movies/",
   "base": "/cinemax-movies/",
   "viewport": "1440x900 desktop / 390x844 mobile / 844x390 landscape",
@@ -17,12 +17,12 @@
     {
       "name": "Live hero heading present",
       "passed": true,
-      "detail": "Fast X"
+      "detail": "Talk to Me"
     },
     {
       "name": "Live homepage has 24+ sections",
       "passed": true,
-      "detail": "30 h2 headings"
+      "detail": "38 h2 headings"
     },
     {
       "name": "Live homepage marks watchable titles",
@@ -32,17 +32,17 @@
     {
       "name": "Live homepage renders posters",
       "passed": true,
-      "detail": "478 images"
+      "detail": "622 images"
     },
     {
       "name": "Live watchable filter returns results",
-      "passed": false,
-      "detail": "0 title links"
+      "passed": true,
+      "detail": "48 title links after 1037ms"
     },
     {
       "name": "Live watchable filter shows verified titles",
-      "passed": false,
-      "detail": "0 watchable badge(s)"
+      "passed": true,
+      "detail": "24 watchable badge(s)"
     },
     {
       "name": "Live detail offers internal watch route",
@@ -62,7 +62,7 @@
     {
       "name": "Live verified source actually plays",
       "passed": true,
-      "detail": "playing at 1.26s"
+      "detail": "playing at 0.29s"
     },
     {
       "name": "Live subtitle menu exposes verified languages",
@@ -106,13 +106,18 @@
     },
     {
       "name": "Live has no console errors",
-      "passed": false,
-      "detail": "Failed to load resource: the server responded with a status of 404 () | Failed to load resource: the server responded with a status of 404 () | Failed to load resource: the server responded with a status of 404 () | Failed to load resource: the server responded with a status of 404 ()"
+      "passed": true,
+      "detail": ""
     },
     {
       "name": "Live has no failed app/data requests",
-      "passed": false,
-      "detail": "404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/browse?watchable=1 | 404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/m-45745 | 404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/watch/m-45745 | 404 https://redonemakhlouf64-cyber.github.io/cinemax-movies/title/t-86"
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Deep-link 404s are the Pages redirect",
+      "passed": true,
+      "detail": "4 expected redirect response(s)"
     },
     {
       "name": "Live media request reached the verified host",
@@ -120,8 +125,8 @@
       "detail": "302 https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4 | 206 https://dn601208.us.archive.org/0/items/Sintel/sintel-2048-stereo_512kb.mp4"
     }
   ],
-  "passed": 19,
-  "total": 23,
+  "passed": 24,
+  "total": 24,
   "consoleErrors": [
     "Failed to load resource: the server responded with a status of 404 ()",
     "Failed to load resource: the server responded with a status of 404 ()",

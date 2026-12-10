@@ -1,61 +1,109 @@
 {
-  "generatedAt": "2026-12-05T11:41:12.114Z",
-  "target": "http://127.0.0.1:4180/cinemax-movies/",
+  "generatedAt": "2026-12-05T16:57:34.540Z",
+  "target": "http://127.0.0.1:4180/",
   "totalIssues": 0,
-  "routes": [
+  "strict": false,
+  "results": [
     {
       "route": "home",
-      "url": "http://127.0.0.1:4180/cinemax-movies/",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/",
       "issues": []
     },
     {
       "route": "browse",
-      "url": "http://127.0.0.1:4180/cinemax-movies/browse",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/browse",
       "issues": []
     },
     {
       "route": "movies",
-      "url": "http://127.0.0.1:4180/cinemax-movies/movies",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/movies",
       "issues": []
     },
     {
       "route": "anime",
-      "url": "http://127.0.0.1:4180/cinemax-movies/anime",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/anime",
       "issues": []
     },
     {
       "route": "people",
-      "url": "http://127.0.0.1:4180/cinemax-movies/people",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/people",
       "issues": []
     },
     {
       "route": "about",
-      "url": "http://127.0.0.1:4180/cinemax-movies/about",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/about",
       "issues": []
     },
     {
       "route": "title",
-      "url": "http://127.0.0.1:4180/cinemax-movies/title/m-128",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/title/m-128",
       "issues": []
     },
     {
       "route": "person",
-      "url": "http://127.0.0.1:4180/cinemax-movies/person/p-8635",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/person/p-8635",
       "issues": []
     },
     {
       "route": "watch",
-      "url": "http://127.0.0.1:4180/cinemax-movies/watch/m-45745",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/watch/m-45745",
       "issues": []
     },
     {
       "route": "not-found",
-      "url": "http://127.0.0.1:4180/cinemax-movies/this-route-does-not-exist",
+      "kind": "structure",
+      "url": "http://127.0.0.1:4180/this-route-does-not-exist",
+      "issues": []
+    },
+    {
+      "route": "keyboard",
+      "kind": "keyboard",
+      "url": "http://127.0.0.1:4180/",
       "issues": []
     },
     {
       "route": "search-dialog",
-      "url": "http://127.0.0.1:4180/cinemax-movies/",
+      "kind": "dialog",
+      "url": "http://127.0.0.1:4180/",
+      "issues": []
+    },
+    {
+      "route": "player",
+      "kind": "player",
+      "url": "http://127.0.0.1:4180/watch/m-45745",
+      "issues": []
+    },
+    {
+      "route": "mobile/home",
+      "kind": "mobile",
+      "url": "http://127.0.0.1:4180/",
+      "issues": []
+    },
+    {
+      "route": "mobile/browse",
+      "kind": "mobile",
+      "url": "http://127.0.0.1:4180/browse",
+      "issues": []
+    },
+    {
+      "route": "mobile/title",
+      "kind": "mobile",
+      "url": "http://127.0.0.1:4180/title/m-128",
+      "issues": []
+    },
+    {
+      "route": "mobile/watch",
+      "kind": "mobile",
+      "url": "http://127.0.0.1:4180/watch/m-45745",
       "issues": []
     }
   ],

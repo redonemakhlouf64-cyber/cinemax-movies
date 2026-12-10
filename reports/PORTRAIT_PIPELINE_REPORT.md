@@ -172,13 +172,17 @@ for a human.
 3. **The pipeline has not been run at scale.** Only the API's shape was
    verified with a single test query. No candidate file has been generated, so
    no portrait count has changed. **The before/after portrait count is
-   unchanged at 16,382 / 20,000 as of this report.**
+   unchanged as of this report.**
 4. **Attribution is mandatory.** CC BY and CC BY-SA require author credit and,
    for SA, share-alike compliance. Any applied portrait must ship its `author`
    and `license` alongside the image in the person record.
-5. **Buster Keaton already has a portrait** — which shows the gap list is
-   mostly crew, and confirms the pipeline correctly skips anyone already
-   covered.
+5. **"Already has a portrait" now means "has one that resolves."** This report
+   originally used Buster Keaton as evidence that the pipeline correctly skips
+   covered people. That was wrong: his TMDB URL returns **404**, like 14,463
+   others (see `ACTOR_PORTRAIT_REPORT.md`). Since `scripts/verify-portrait-urls.mjs`
+   now strips non-resolving URLs at import time, the pipeline's skip test sees
+   a truthful signal — it no longer treats a dead link as coverage. A person
+   with a working portrait is still skipped, so nothing is overwritten.
 
 ## 6. Status
 

@@ -1,29 +1,37 @@
-# CINEMAX accessibility audit
+# CINEMAX accessibility & interaction audit
 
-Generated: 2026-12-05T11:41:12.109Z
+Generated: 2026-12-05T16:57:34.530Z
 
-Target: `http://127.0.0.1:4180/cinemax-movies/` (base path `/cinemax-movies/`)
+Target: `http://127.0.0.1:4180/` (base path `/`)
 
-This is a mechanical audit of the built site. It covers landmarks, headings,
-image alternatives, accessible names, form labels, duplicate ids, skip links and
-dialog semantics. It is **not** a WCAG conformance test — colour contrast,
-motion preferences, and real screen-reader behaviour still require human review.
+Mechanical audit of the built site. It covers landmarks, headings, image
+alternatives and loading, accessible names, form labels, duplicate ids, skip
+links, keyboard tab order, focus visibility, dialog semantics, player controls,
+keyboard seek, and mobile horizontal overflow at 390×844. It is **not** a WCAG
+conformance test — colour contrast, motion preferences, and real screen-reader
+behaviour still require human review.
 
 Result: **no mechanical issues found**
 
-| Route | Issues |
-| --- | ---: |
-| home | 0 |
-| browse | 0 |
-| movies | 0 |
-| anime | 0 |
-| people | 0 |
-| about | 0 |
-| title | 0 |
-| person | 0 |
-| watch | 0 |
-| not-found | 0 |
-| search-dialog | 0 |
+| Check | Kind | Issues |
+| --- | --- | ---: |
+| home | structure | 0 |
+| browse | structure | 0 |
+| movies | structure | 0 |
+| anime | structure | 0 |
+| people | structure | 0 |
+| about | structure | 0 |
+| title | structure | 0 |
+| person | structure | 0 |
+| watch | structure | 0 |
+| not-found | structure | 0 |
+| keyboard | keyboard | 0 |
+| search-dialog | dialog | 0 |
+| player | player | 0 |
+| mobile/home | mobile | 0 |
+| mobile/browse | mobile | 0 |
+| mobile/title | mobile | 0 |
+| mobile/watch | mobile | 0 |
 
 ## Console errors observed
 
@@ -31,8 +39,10 @@ None.
 
 ## Method
 
-- Routes are loaded in a real Chromium via Playwright against `vite preview`.
+- Routes load in real Chromium via Playwright against `vite preview`.
 - Only visible elements are checked, so off-screen menus are not false positives.
-- An image counts as decorative when it has an explicit empty `alt=""`.
-- Accessible names are resolved in order: `aria-label`, `aria-labelledby`, `title`,
-  text content, then an inner image alt.
+- `alt=""` counts as an intentional decorative image.
+- Accessible names resolve in order: `aria-label`, `aria-labelledby`, native
+  `<label>` association, `title`, text content, then inner image alt.
+- Focus visibility accepts a real outline, a box-shadow, or `:focus-visible`.
+- Mobile pass uses a 390×844 touch viewport and flags >1px horizontal overflow.

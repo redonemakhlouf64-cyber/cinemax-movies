@@ -1,15 +1,15 @@
 # TMDB enrichment
 
-Generated: 2026-12-06T13:02:01.043Z
+Generated: 2026-12-14T22:46:22.032Z
 
-**Status: not run**
+**Status: completed**
 
-- Mapped titles considered: 0
-- Records with an official YouTube trailer: 0
-- Records with regional watch-provider data: 0
+- Mapped titles considered: 250
+- Records with an official YouTube trailer: 209
+- Records with regional watch-provider data: 236
 - Failed requests: 0
 - Regions requested: US, GB, EG, SA, AE
-- Method: No TMDB credential was present. Existing published enrichment was preserved.
+- Method: Server-side TMDB /videos (official YouTube trailers only) and /watch/providers (JustWatch-backed regional availability). Movies use the verified TMDB sourceId from the catalogue; TV/anime use the published id-resolution map. No provider deep links are constructed.
 
 ## Rights and attribution
 
@@ -21,7 +21,11 @@ TMDB watch-provider responses are not full deep links. CINEMAX only publishes th
 
 ## Unresolved samples
 
-- None in this run.
+- `t-86` — Stalker: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `t-5544` — Hunting Season: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-99578` — Wotakoi: Love is Hard for Otaku: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-97980` — Re:CREATORS: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-21262` — Owarimonogatari: TMDB returned no official YouTube trailer or provider availability for the requested regions.
 
 ## Security
 

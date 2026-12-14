@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T13:22:56.203Z",
+  "generatedAt": "2026-12-14T22:45:32.330Z",
   "method": "Seeded documented examples plus server-side verification of existing movie TMDB source ids and TMDB /find (IMDb) / strict search for TV/anime. No title-name guesswork in the browser.",
   "titles": {
     "m-597": {
@@ -92,6 +92,811 @@
       "tmdbId": 369885,
       "mediaType": "movie",
       "evidence": "Existing TMDB sourceId /movie/369885 verified with exact title/year; catalogue title \"Allied\" (2016), IMDb tt3640424."
+    },
+    "a-21507": {
+      "tmdbId": 67075,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 67075; catalogue title \"Mob Psycho 100\" (2016), IMDb not recorded."
+    },
+    "a-20755": {
+      "tmdbId": 62110,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62110; catalogue title \"Assassination Classroom\" (2015), IMDb not recorded."
+    },
+    "a-20665": {
+      "tmdbId": 61663,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61663; catalogue title \"Your lie in April\" (2014), IMDb not recorded."
+    },
+    "a-1735": {
+      "tmdbId": 31910,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 31910; catalogue title \"Naruto: Shippuden\" (2007), IMDb not recorded."
+    },
+    "a-21234": {
+      "tmdbId": 65249,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65249; catalogue title \"ERASED\" (2016), IMDb not recorded."
+    },
+    "a-20464": {
+      "tmdbId": 60863,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 60863; catalogue title \"HAIKYU!!\" (2014), IMDb not recorded."
+    },
+    "a-101291": {
+      "tmdbId": 82739,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 82739; catalogue title \"Rascal Does Not Dream of Bunny Girl Senpai\" (2018), IMDb not recorded."
+    },
+    "a-140960": {
+      "tmdbId": 120089,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 120089; catalogue title \"SPY x FAMILY\" (2022), IMDb not recorded."
+    },
+    "a-101921": {
+      "tmdbId": 83121,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 83121; catalogue title \"Kaguya-sama: Love is War\" (2019), IMDb not recorded."
+    },
+    "a-105333": {
+      "tmdbId": 86031,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 86031; catalogue title \"Dr. STONE\" (2019), IMDb not recorded."
+    },
+    "a-21827": {
+      "tmdbId": 75214,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 75214; catalogue title \"Violet Evergarden\" (2018), IMDb not recorded."
+    },
+    "a-124080": {
+      "tmdbId": 110070,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 110070; catalogue title \"Horimiya\" (2021), IMDb not recorded."
+    },
+    "a-4224": {
+      "tmdbId": 42916,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 42916; catalogue title \"Toradora!\" (2008), IMDb not recorded."
+    },
+    "a-20447": {
+      "tmdbId": 64710,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 64710; catalogue title \"Noragami\" (2014), IMDb not recorded."
+    },
+    "a-269": {
+      "tmdbId": 30984,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 30984; catalogue title \"Bleach\" (2004), IMDb not recorded."
+    },
+    "a-154587": {
+      "tmdbId": 209867,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 209867; catalogue title \"Frieren: Beyond Journey’s End\" (2023), IMDb not recorded."
+    },
+    "a-101280": {
+      "tmdbId": 82684,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 82684; catalogue title \"That Time I Got Reincarnated as a Slime\" (2018), IMDb not recorded."
+    },
+    "a-20931": {
+      "tmdbId": 61901,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61901; catalogue title \"Death Parade\" (2015), IMDb not recorded."
+    },
+    "a-9919": {
+      "tmdbId": 38464,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 38464; catalogue title \"Blue Exorcist\" (2011), IMDb not recorded."
+    },
+    "a-98314": {
+      "tmdbId": 72305,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 72305; catalogue title \"Kakegurui\" (2017), IMDb not recorded."
+    },
+    "a-120120": {
+      "tmdbId": 105009,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 105009; catalogue title \"Tokyo Revengers\" (2021), IMDb not recorded."
+    },
+    "a-6547": {
+      "tmdbId": 42942,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 42942; catalogue title \"Angel Beats!\" (2010), IMDb not recorded."
+    },
+    "a-20997": {
+      "tmdbId": 63145,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 63145; catalogue title \"Charlotte\" (2015), IMDb not recorded."
+    },
+    "a-20832": {
+      "tmdbId": 64196,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 64196; catalogue title \"Overlord\" (2015), IMDb not recorded."
+    },
+    "a-15809": {
+      "tmdbId": 45997,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45997; catalogue title \"The Devil is a Part-Timer!\" (2013), IMDb not recorded."
+    },
+    "a-9989": {
+      "tmdbId": 39434,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 39434; catalogue title \"Anohana: The Flower We Saw That Day\" (2011), IMDb not recorded."
+    },
+    "a-14813": {
+      "tmdbId": 65676,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65676; catalogue title \"My Teen Romantic Comedy SNAFU\" (2013), IMDb not recorded."
+    },
+    "a-2001": {
+      "tmdbId": 21729,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 21729; catalogue title \"Gurren Lagann\" (2007), IMDb not recorded."
+    },
+    "a-21804": {
+      "tmdbId": 67676,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 67676; catalogue title \"The Disastrous Life of Saiki K.\" (2016), IMDb not recorded."
+    },
+    "a-14741": {
+      "tmdbId": 45501,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45501; catalogue title \"Love, Chunibyo & Other Delusions\" (2012), IMDb not recorded."
+    },
+    "a-12189": {
+      "tmdbId": 65329,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65329; catalogue title \"Hyouka\" (2012), IMDb not recorded."
+    },
+    "a-161645": {
+      "tmdbId": 220542,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 220542; catalogue title \"The Apothecary Diaries\" (2023), IMDb not recorded."
+    },
+    "a-115230": {
+      "tmdbId": 97860,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 97860; catalogue title \"Tower of God\" (2020), IMDb not recorded."
+    },
+    "a-150672": {
+      "tmdbId": 203737,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 203737; catalogue title \"OSHI NO KO\" (2023), IMDb not recorded."
+    },
+    "a-137822": {
+      "tmdbId": 131041,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 131041; catalogue title \"BLUE LOCK\" (2022), IMDb not recorded."
+    },
+    "a-99578": {
+      "tmdbId": 78457,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 78457; catalogue title \"Wotakoi: Love is Hard for Otaku\" (2018), IMDb not recorded."
+    },
+    "a-9756": {
+      "tmdbId": 39218,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 39218; catalogue title \"Puella Magi Madoka Magica\" (2011), IMDb not recorded."
+    },
+    "a-103572": {
+      "tmdbId": 84669,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 84669; catalogue title \"The Quintessential Quintuplets\" (2019), IMDb not recorded."
+    },
+    "a-133965": {
+      "tmdbId": 123876,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 123876; catalogue title \"Komi Can’t Communicate\" (2021), IMDb not recorded."
+    },
+    "a-2167": {
+      "tmdbId": 24835,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 24835; catalogue title \"Clannad\" (2007), IMDb not recorded."
+    },
+    "a-116006": {
+      "tmdbId": 99778,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 99778; catalogue title \"The God of High School\" (2020), IMDb not recorded."
+    },
+    "a-151801": {
+      "tmdbId": 204832,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 204832; catalogue title \"MASHLE: MAGIC AND MUSCLES\" (2023), IMDb not recorded."
+    },
+    "a-20661": {
+      "tmdbId": 61421,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61421; catalogue title \"Terror in Resonance\" (2014), IMDb not recorded."
+    },
+    "a-7054": {
+      "tmdbId": 65648,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65648; catalogue title \"Maid-Sama!\" (2010), IMDb not recorded."
+    },
+    "a-11771": {
+      "tmdbId": 45783,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45783; catalogue title \"Kuroko's Basketball\" (2012), IMDb not recorded."
+    },
+    "a-5680": {
+      "tmdbId": 42253,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 42253; catalogue title \"K-ON!\" (2009), IMDb not recorded."
+    },
+    "a-18153": {
+      "tmdbId": 61695,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61695; catalogue title \"Beyond the Boundary\" (2013), IMDb not recorded."
+    },
+    "a-130003": {
+      "tmdbId": 119100,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 119100; catalogue title \"BOCCHI THE ROCK!\" (2022), IMDb not recorded."
+    },
+    "a-18897": {
+      "tmdbId": 62640,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62640; catalogue title \"Nisekoi\" (2014), IMDb not recorded."
+    },
+    "a-17895": {
+      "tmdbId": 67389,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 67389; catalogue title \"Golden Time\" (2013), IMDb not recorded."
+    },
+    "a-121": {
+      "tmdbId": 37863,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 37863; catalogue title \"Fullmetal Alchemist\" (2003), IMDb not recorded."
+    },
+    "a-19603": {
+      "tmdbId": 61415,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61415; catalogue title \"Fate/stay night: Unlimited Blade Works\" (2014), IMDb not recorded."
+    },
+    "a-14227": {
+      "tmdbId": 46041,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 46041; catalogue title \"My Little Monster\" (2012), IMDb not recorded."
+    },
+    "a-21049": {
+      "tmdbId": 66941,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 66941; catalogue title \"ReLIFE\" (2016), IMDb not recorded."
+    },
+    "a-4898": {
+      "tmdbId": 50712,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 50712; catalogue title \"Black Butler\" (2008), IMDb not recorded."
+    },
+    "a-20872": {
+      "tmdbId": 62450,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62450; catalogue title \"Plastic Memories\" (2015), IMDb not recorded."
+    },
+    "a-853": {
+      "tmdbId": 1043,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 1043; catalogue title \"Ouran High School Host Club\" (2006), IMDb not recorded."
+    },
+    "a-339": {
+      "tmdbId": 1087,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 1087; catalogue title \"Serial Experiments Lain\" (1998), IMDb not recorded."
+    },
+    "a-116267": {
+      "tmdbId": 100049,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 100049; catalogue title \"TONIKAWA: Over The Moon For You\" (2020), IMDb not recorded."
+    },
+    "a-21857": {
+      "tmdbId": 69295,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 69295; catalogue title \"Masamune-kun's Revenge\" (2017), IMDb not recorded."
+    },
+    "a-20596": {
+      "tmdbId": 62602,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62602; catalogue title \"Blue Spring Ride\" (2014), IMDb not recorded."
+    },
+    "a-10165": {
+      "tmdbId": 44684,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 44684; catalogue title \"Nichijou - My Ordinary Life\" (2011), IMDb not recorded."
+    },
+    "a-108463": {
+      "tmdbId": 95269,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 95269; catalogue title \"Toilet-bound Hanako-kun\" (2020), IMDb not recorded."
+    },
+    "a-147105": {
+      "tmdbId": 196950,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 196950; catalogue title \"Witch Hat Atelier\" (2026), IMDb not recorded."
+    },
+    "a-17265": {
+      "tmdbId": 60846,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 60846; catalogue title \"Log Horizon\" (2013), IMDb not recorded."
+    },
+    "a-223": {
+      "tmdbId": 12609,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 12609; catalogue title \"Dragon Ball\" (1986), IMDb not recorded."
+    },
+    "a-21647": {
+      "tmdbId": 66958,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 66958; catalogue title \"Orange\" (2016), IMDb not recorded."
+    },
+    "a-124153": {
+      "tmdbId": 110309,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 110309; catalogue title \"SK8 the Infinity\" (2021), IMDb not recorded."
+    },
+    "a-21709": {
+      "tmdbId": 68129,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 68129; catalogue title \"Yuri!!! on ICE\" (2016), IMDb not recorded."
+    },
+    "a-97938": {
+      "tmdbId": 70881,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 70881; catalogue title \"Boruto: Naruto Next Generations\" (2017), IMDb not recorded."
+    },
+    "a-20668": {
+      "tmdbId": 61379,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61379; catalogue title \"Monthly Girls' Nozaki-kun\" (2014), IMDb not recorded."
+    },
+    "a-21175": {
+      "tmdbId": 62715,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62715; catalogue title \"Dragon Ball Super\" (2015), IMDb not recorded."
+    },
+    "a-181444": {
+      "tmdbId": 271607,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 271607; catalogue title \"The Fragrant Flower Blooms With Dignity\" (2025), IMDb not recorded."
+    },
+    "a-127911": {
+      "tmdbId": 115694,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 115694; catalogue title \"Shikimori's Not Just a Cutie\" (2022), IMDb not recorded."
+    },
+    "a-20770": {
+      "tmdbId": 61461,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61461; catalogue title \"Yona of the Dawn\" (2014), IMDb not recorded."
+    },
+    "a-21366": {
+      "tmdbId": 65336,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65336; catalogue title \"March comes in like a lion\" (2016), IMDb not recorded."
+    },
+    "a-143270": {
+      "tmdbId": 154494,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 154494; catalogue title \"Lycoris Recoil\" (2022), IMDb not recorded."
+    },
+    "a-154965": {
+      "tmdbId": 208067,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 208067; catalogue title \"My Love Story with Yamada-kun at Lv999\" (2023), IMDb not recorded."
+    },
+    "a-108430": {
+      "tmdbId": 88040,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 88040; catalogue title \"given\" (2019), IMDb not recorded."
+    },
+    "a-21421": {
+      "tmdbId": 65950,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65950; catalogue title \"Kiznaiver\" (2016), IMDb not recorded."
+    },
+    "a-849": {
+      "tmdbId": 42511,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 42511; catalogue title \"The Melancholy of Haruhi Suzumiya\" (2006), IMDb not recorded."
+    },
+    "a-20994": {
+      "tmdbId": 63663,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 63663; catalogue title \"Gate\" (2015), IMDb not recorded."
+    },
+    "a-98291": {
+      "tmdbId": 72509,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 72509; catalogue title \"Tsuredure Children\" (2017), IMDb not recorded."
+    },
+    "a-151970": {
+      "tmdbId": 205050,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 205050; catalogue title \"Shangri-La Frontier\" (2023), IMDb not recorded."
+    },
+    "a-163270": {
+      "tmdbId": 223500,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 223500; catalogue title \"WIND BREAKER\" (2024), IMDb not recorded."
+    },
+    "a-457": {
+      "tmdbId": 26867,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 26867; catalogue title \"MUSHI-SHI\" (2005), IMDb not recorded."
+    },
+    "a-11843": {
+      "tmdbId": 45859,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45859; catalogue title \"Daily Lives of High School Boys\" (2012), IMDb not recorded."
+    },
+    "a-21595": {
+      "tmdbId": 65944,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65944; catalogue title \"Haven't You Heard? I'm Sakamoto\" (2016), IMDb not recorded."
+    },
+    "a-11887": {
+      "tmdbId": 45807,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45807; catalogue title \"Kokoro Connect\" (2012), IMDb not recorded."
+    },
+    "a-356": {
+      "tmdbId": 37858,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 37858; catalogue title \"Fate/stay night\" (2006), IMDb not recorded."
+    },
+    "a-100112": {
+      "tmdbId": 85844,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 85844; catalogue title \"Wise Man’s Grandchild\" (2019), IMDb not recorded."
+    },
+    "a-21428": {
+      "tmdbId": 65369,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65369; catalogue title \"Grimgar of Fantasy and Ash\" (2016), IMDb not recorded."
+    },
+    "a-106479": {
+      "tmdbId": 96402,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 96402; catalogue title \"BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.\" (2020), IMDb not recorded."
+    },
+    "a-21058": {
+      "tmdbId": 63087,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 63087; catalogue title \"Snow White with the Red Hair\" (2015), IMDb not recorded."
+    },
+    "a-151806": {
+      "tmdbId": 205308,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 205308; catalogue title \"Tomo-chan Is a Girl!\" (2023), IMDb not recorded."
+    },
+    "a-97994": {
+      "tmdbId": 74081,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 74081; catalogue title \"BLEND-S\" (2017), IMDb not recorded."
+    },
+    "a-143338": {
+      "tmdbId": 154743,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 154743; catalogue title \"The Angel Next Door Spoils Me Rotten\" (2023), IMDb not recorded."
+    },
+    "a-126403": {
+      "tmdbId": 123542,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 123542; catalogue title \"Link Click\" (2021), IMDb not recorded."
+    },
+    "a-125206": {
+      "tmdbId": 111819,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 111819; catalogue title \"TSUKIMICHI -Moonlit Fantasy-\" (2021), IMDb not recorded."
+    },
+    "a-249": {
+      "tmdbId": 35610,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 35610; catalogue title \"InuYasha\" (2000), IMDb not recorded."
+    },
+    "a-20987": {
+      "tmdbId": 67126,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 67126; catalogue title \"Himouto! Umaru-chan\" (2015), IMDb not recorded."
+    },
+    "a-14713": {
+      "tmdbId": 62741,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62741; catalogue title \"Kamisama Kiss\" (2012), IMDb not recorded."
+    },
+    "a-6": {
+      "tmdbId": 26453,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 26453; catalogue title \"Trigun\" (1998), IMDb not recorded."
+    },
+    "a-107693": {
+      "tmdbId": 91801,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 91801; catalogue title \"Welcome to Demon School! Iruma-kun\" (2019), IMDb not recorded."
+    },
+    "a-99468": {
+      "tmdbId": 75865,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 75865; catalogue title \"Teasing Master Takagi-san\" (2018), IMDb not recorded."
+    },
+    "a-141014": {
+      "tmdbId": 137718,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 137718; catalogue title \"Tomodachi Game\" (2022), IMDb not recorded."
+    },
+    "a-131565": {
+      "tmdbId": 121787,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 121787; catalogue title \"takt op.Destiny\" (2021), IMDb not recorded."
+    },
+    "a-163132": {
+      "tmdbId": 228663,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 228663; catalogue title \"Horimiya: The Missing Pieces\" (2023), IMDb not recorded."
+    },
+    "a-99426": {
+      "tmdbId": 76059,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 76059; catalogue title \"A Place Further Than the Universe\" (2018), IMDb not recorded."
+    },
+    "a-100183": {
+      "tmdbId": 78204,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 78204; catalogue title \"Sword Art Online Alternative: Gun Gale Online\" (2018), IMDb not recorded."
+    },
+    "a-98444": {
+      "tmdbId": 76075,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 76075; catalogue title \"Laid-Back Camp\" (2018), IMDb not recorded."
+    },
+    "a-153152": {
+      "tmdbId": 207250,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 207250; catalogue title \"The Dangers in My Heart\" (2023), IMDb not recorded."
+    },
+    "a-114888": {
+      "tmdbId": 98491,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 98491; catalogue title \"The Millionaire Detective - Balance: UNLIMITED\" (2020), IMDb not recorded."
+    },
+    "a-98707": {
+      "tmdbId": 74091,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 74091; catalogue title \"Land of the Lustrous\" (2017), IMDb not recorded."
+    },
+    "a-125426": {
+      "tmdbId": 112160,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 112160; catalogue title \"The Way of the Househusband\" (2021), IMDb not recorded."
+    },
+    "a-98202": {
+      "tmdbId": 70880,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 70880; catalogue title \"Tsukigakirei\" (2017), IMDb not recorded."
+    },
+    "a-790": {
+      "tmdbId": 1097,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 1097; catalogue title \"Ergo Proxy\" (2006), IMDb not recorded."
+    },
+    "a-98491": {
+      "tmdbId": 72505,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 72505; catalogue title \"In Another World With My Smartphone\" (2017), IMDb not recorded."
+    },
+    "a-20946": {
+      "tmdbId": 62565,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62565; catalogue title \"My Love Story!!\" (2015), IMDb not recorded."
+    },
+    "a-170942": {
+      "tmdbId": 207347,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 207347; catalogue title \"Blue Box\" (2024), IMDb not recorded."
+    },
+    "a-6213": {
+      "tmdbId": 30977,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 30977; catalogue title \"A Certain Scientific Railgun\" (2009), IMDb not recorded."
+    },
+    "a-14289": {
+      "tmdbId": 52878,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 52878; catalogue title \"Say \"I love you\".\" (2012), IMDb not recorded."
+    },
+    "a-16742": {
+      "tmdbId": 61755,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 61755; catalogue title \"WataMote: No Matter How I Look At It, It's You Guys' Fault I'm Not Popular!\" (2013), IMDb not recorded."
+    },
+    "a-103871": {
+      "tmdbId": 82822,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 82822; catalogue title \"ZOMBIE LAND SAGA\" (2018), IMDb not recorded."
+    },
+    "a-20722": {
+      "tmdbId": 67048,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 67048; catalogue title \"Barakamon\" (2014), IMDb not recorded."
+    },
+    "a-20912": {
+      "tmdbId": 62564,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 62564; catalogue title \"Sound! Euphonium\" (2015), IMDb not recorded."
+    },
+    "a-128547": {
+      "tmdbId": 116727,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 116727; catalogue title \"ODDTAXI\" (2021), IMDb not recorded."
+    },
+    "a-151384": {
+      "tmdbId": 332819,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 332819; catalogue title \"Kaguya-sama: Love is War -The First Kiss That Never Ends-\" (2023), IMDb not recorded."
+    },
+    "a-527": {
+      "tmdbId": 60572,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 60572; catalogue title \"Pokémon\" (1997), IMDb not recorded."
+    },
+    "a-7785": {
+      "tmdbId": 36243,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 36243; catalogue title \"The Tatami Galaxy\" (2010), IMDb not recorded."
+    },
+    "a-101001": {
+      "tmdbId": 80539,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 80539; catalogue title \"Asobi Asobase - workshop of fun -\" (2018), IMDb not recorded."
+    },
+    "a-104647": {
+      "tmdbId": 94904,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 94904; catalogue title \"My Next Life as a Villainess: All Routes Lead to Doom!\" (2020), IMDb not recorded."
+    },
+    "a-177689": {
+      "tmdbId": 278196,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 278196; catalogue title \"The Summer Hikaru Died\" (2025), IMDb not recorded."
+    },
+    "a-1887": {
+      "tmdbId": 42500,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 42500; catalogue title \"Lucky☆Star\" (2007), IMDb not recorded."
+    },
+    "a-147103": {
+      "tmdbId": 196944,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 196944; catalogue title \"My Happy Marriage\" (2023), IMDb not recorded."
+    },
+    "a-114121": {
+      "tmdbId": 98123,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 98123; catalogue title \"The Daily Life of the Immortal King\" (2020), IMDb not recorded."
+    },
+    "a-166794": {
+      "tmdbId": 230059,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 230059; catalogue title \"A Sign of Affection\" (2024), IMDb not recorded."
+    },
+    "a-112443": {
+      "tmdbId": 99083,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 99083; catalogue title \"Bottom-Tier Character Tomozaki\" (2021), IMDb not recorded."
+    },
+    "a-126546": {
+      "tmdbId": 113808,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 113808; catalogue title \"Seirei Gensouki: Spirit Chronicles\" (2021), IMDb not recorded."
+    },
+    "a-117612": {
+      "tmdbId": 102088,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 102088; catalogue title \"How a Realist Hero Rebuilt the Kingdom\" (2021), IMDb not recorded."
+    },
+    "a-2034": {
+      "tmdbId": 27167,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 27167; catalogue title \"Lovely Complex\" (2007), IMDb not recorded."
+    },
+    "a-196187": {
+      "tmdbId": 296286,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 296286; catalogue title \"Smoking Behind the Supermarket with You\" (2026), IMDb not recorded."
+    },
+    "a-100298": {
+      "tmdbId": 77939,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 77939; catalogue title \"Megalobox\" (2018), IMDb not recorded."
+    },
+    "a-101573": {
+      "tmdbId": 82861,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 82861; catalogue title \"Bloom Into You\" (2018), IMDb not recorded."
+    },
+    "a-132126": {
+      "tmdbId": 124396,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 124396; catalogue title \"Sonny Boy\" (2021), IMDb not recorded."
+    },
+    "a-97907": {
+      "tmdbId": 76122,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 76122; catalogue title \"Death March to the Parallel World Rhapsody\" (2018), IMDb not recorded."
+    },
+    "a-99726": {
+      "tmdbId": 74163,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 74163; catalogue title \"Recovery of an MMO Junkie\" (2017), IMDb not recorded."
+    },
+    "a-97980": {
+      "tmdbId": 70592,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 70592; catalogue title \"Re:CREATORS\" (2017), IMDb not recorded."
+    },
+    "a-136": {
+      "tmdbId": 45952,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 45952; catalogue title \"Hunter x Hunter\" (1999), IMDb not recorded."
+    },
+    "a-184951": {
+      "tmdbId": 278043,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 278043; catalogue title \"You and I Are Polar Opposites\" (2026), IMDb not recorded."
+    },
+    "a-141911": {
+      "tmdbId": 139130,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 139130; catalogue title \"Skip and Loafer\" (2023), IMDb not recorded."
+    },
+    "a-142074": {
+      "tmdbId": 139512,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 139512; catalogue title \"Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs\" (2022), IMDb not recorded."
+    },
+    "a-20955": {
+      "tmdbId": 63146,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 63146; catalogue title \"Rokka -Braves of the Six Flowers-\" (2015), IMDb not recorded."
+    },
+    "a-137908": {
+      "tmdbId": 131365,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 131365; catalogue title \"The Wrong Way to Use Healing Magic\" (2024), IMDb not recorded."
+    },
+    "a-128712": {
+      "tmdbId": 117061,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 117061; catalogue title \"The Detective Is Already Dead\" (2021), IMDb not recorded."
+    },
+    "a-11759": {
+      "tmdbId": 43167,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 43167; catalogue title \"Accel World\" (2012), IMDb not recorded."
+    },
+    "a-14749": {
+      "tmdbId": 53296,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 53296; catalogue title \"Oreshura\" (2013), IMDb not recorded."
+    },
+    "a-98035": {
+      "tmdbId": 72304,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 72304; catalogue title \"Fate/Apocrypha\" (2017), IMDb not recorded."
+    },
+    "a-156092": {
+      "tmdbId": 272059,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 272059; catalogue title \"To Be Hero X\" (2025), IMDb not recorded."
+    },
+    "a-225": {
+      "tmdbId": 12697,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 12697; catalogue title \"Dragon Ball GT\" (1996), IMDb not recorded."
+    },
+    "a-21262": {
+      "tmdbId": 336855,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 336855; catalogue title \"Owarimonogatari\" (2015), IMDb not recorded."
     }
   }
 }

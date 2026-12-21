@@ -1,14 +1,14 @@
 # TMDB id resolution
 
-Generated: 2026-12-14T22:45:32.332Z
+Generated: 2026-12-21T12:59:39.379Z
 
 - Candidate movie/TV/anime records scanned this run: 250
-- Newly resolved: 161
+- Newly resolved: 107
 - Reused from cache: 0
-- Strictly unmatched: 89
+- Strictly unmatched: 143
 - Ambiguous: 0
 - Failed requests: 0
-- Total mapped titles now published: 179
+- Total mapped titles now published: 286
 
 ## Method
 

@@ -1,13 +1,13 @@
 # TMDB enrichment
 
-Generated: 2026-12-14T22:46:22.032Z
+Generated: 2026-12-21T13:00:25.265Z
 
 **Status: completed**
 
 - Mapped titles considered: 250
-- Records with an official YouTube trailer: 209
-- Records with regional watch-provider data: 236
-- Failed requests: 0
+- Records with an official YouTube trailer: 203
+- Records with regional watch-provider data: 228
+- Failed requests: 1
 - Regions requested: US, GB, EG, SA, AE
 - Method: Server-side TMDB /videos (official YouTube trailers only) and /watch/providers (JustWatch-backed regional availability). Movies use the verified TMDB sourceId from the catalogue; TV/anime use the published id-resolution map. No provider deep links are constructed.
 
@@ -25,7 +25,12 @@ TMDB watch-provider responses are not full deep links. CINEMAX only publishes th
 - `t-5544` — Hunting Season: TMDB returned no official YouTube trailer or provider availability for the requested regions.
 - `a-99578` — Wotakoi: Love is Hard for Otaku: TMDB returned no official YouTube trailer or provider availability for the requested regions.
 - `a-97980` — Re:CREATORS: TMDB returned no official YouTube trailer or provider availability for the requested regions.
-- `a-21262` — Owarimonogatari: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-136` — Hunter x Hunter: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-21262` — Owarimonogatari: TMDB request failed (404) for /tv/336855/videos
+- `a-21394` — Magi: Adventure of Sinbad: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-101310` — Boarding School Juliet: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-8675` — Seitokai Yakuindomo: TMDB returned no official YouTube trailer or provider availability for the requested regions.
+- `a-10161` — No.6: TMDB returned no official YouTube trailer or provider availability for the requested regions.
 
 ## Security
 

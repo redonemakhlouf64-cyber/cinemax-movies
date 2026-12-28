@@ -1,6 +1,6 @@
 # TMDB id verification
 
-Generated: 2026-12-21T12:59:41.540Z
+Generated: 2026-12-28T14:17:39.585Z
 
 - Mappings checked: 50
 - Verified (exact title + exact year): 50
@@ -14,6 +14,7 @@ Each selected published mapping was fetched live from TMDB with `/movie/{id}` or
 | Title id | Catalogue title | Year | Type | TMDB id | TMDB title | TMDB year | Title | Year | Status |
 | --- | --- | ---: | --- | ---: | --- | ---: | --- | --- | --- |
 | `a-100112` | Wise Man’s Grandchild | 2019 | tv | 85844 | Wise Man's Grandchild | 2019 | yes | yes | VERIFIED |
+| `a-100179` | Tada Never Falls In Love | 2018 | tv | 75975 | Tada Never Falls in Love | 2018 | yes | yes | VERIFIED |
 | `a-100183` | Sword Art Online Alternative: Gun Gale Online | 2018 | tv | 78204 | Sword Art Online Alternative: Gun Gale Online | 2018 | yes | yes | VERIFIED |
 | `a-100298` | Megalobox | 2018 | tv | 77939 | MEGALOBOX | 2018 | yes | yes | VERIFIED |
 | `a-100526` | Real Girl | 2018 | tv | 77721 | Real Girl | 2018 | yes | yes | VERIFIED |
@@ -32,12 +33,14 @@ Each selected published mapping was fetched live from TMDB with `/movie/{id}` or
 | `a-103302` | Kono Oto Tomare!: Sounds of Life | 2019 | tv | 85843 | Kono Oto Tomare!: Sounds of Life | 2019 | yes | yes | VERIFIED |
 | `a-103572` | The Quintessential Quintuplets | 2019 | tv | 84669 | The Quintessential Quintuplets | 2019 | yes | yes | VERIFIED |
 | `a-103871` | ZOMBIE LAND SAGA | 2018 | tv | 82822 | ZOMBIE LAND SAGA | 2018 | yes | yes | VERIFIED |
+| `a-104052` | Stars Align | 2019 | tv | 92835 | Stars Align | 2019 | yes | yes | VERIFIED |
 | `a-104454` | Isekai Quartet | 2019 | tv | 87478 | Isekai Quartet | 2019 | yes | yes | VERIFIED |
 | `a-104647` | My Next Life as a Villainess: All Routes Lead to Doom! | 2020 | tv | 94904 | My Next Life as a Villainess: All Routes Lead to Doom! | 2020 | yes | yes | VERIFIED |
 | `a-104722` | ASSASSINS PRIDE | 2019 | tv | 91299 | ASSASSINS PRIDE | 2019 | yes | yes | VERIFIED |
 | `a-105333` | Dr. STONE | 2019 | tv | 86031 | Dr. STONE | 2019 | yes | yes | VERIFIED |
 | `a-105914` | The Helpful Fox Senko-san | 2019 | tv | 87461 | The Helpful Fox Senko-san | 2019 | yes | yes | VERIFIED |
 | `a-105932` | O Maidens in Your Savage Season | 2019 | tv | 88042 | O Maidens in Your Savage Season | 2019 | yes | yes | VERIFIED |
+| `a-106319` | The 8th Son? Are You Kidding Me? | 2020 | tv | 99624 | The 8th Son? Are You Kidding Me? | 2020 | yes | yes | VERIFIED |
 | `a-106479` | BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense. | 2020 | tv | 96402 | BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense. | 2020 | yes | yes | VERIFIED |
 | `a-107067` | Science Fell in Love, So I Tried to Prove It | 2020 | tv | 90999 | Science Fell in Love, So I Tried to Prove It | 2020 | yes | yes | VERIFIED |
 | `a-107693` | Welcome to Demon School! Iruma-kun | 2019 | tv | 91801 | Welcome to Demon School! Iruma-kun | 2019 | yes | yes | VERIFIED |
@@ -48,21 +51,18 @@ Each selected published mapping was fetched live from TMDB with `/movie/{id}` or
 | `a-108463` | Toilet-bound Hanako-kun | 2020 | tv | 95269 | Toilet-Bound Hanako-kun | 2020 | yes | yes | VERIFIED |
 | `a-108617` | Somali and the Forest Spirit | 2020 | tv | 92586 | Somali and the Forest Spirit | 2020 | yes | yes | VERIFIED |
 | `a-109020` | SING "YESTERDAY" FOR ME | 2020 | tv | 95550 | SING "YESTERDAY" FOR ME | 2020 | yes | yes | VERIFIED |
+| `a-109287` | Adachi and Shimamura | 2020 | tv | 94359 | Adachi and Shimamura | 2020 | yes | yes | VERIFIED |
 | `a-109298` | Keep Your Hands Off Eizouken! | 2020 | tv | 92579 | Keep Your Hands Off Eizouken! | 2020 | yes | yes | VERIFIED |
 | `a-110353` | DECA-DENCE | 2020 | tv | 92588 | Deca-Dence | 2020 | yes | yes | VERIFIED |
 | `a-110354` | BNA | 2020 | tv | 92592 | BNA | 2020 | yes | yes | VERIFIED |
+| `a-111428` | Sleepy Princess in the Demon Castle | 2020 | tv | 97923 | Sleepy Princess in the Demon Castle | 2020 | yes | yes | VERIFIED |
 | `a-112443` | Bottom-Tier Character Tomozaki | 2021 | tv | 99083 | Bottom-Tier Character Tomozaki | 2021 | yes | yes | VERIFIED |
 | `a-112625` | The Disastrous Life of Saiki K.: Reawakened | 2019 | tv | 97009 | The Disastrous Life of Saiki K.: Reawakened | 2019 | yes | yes | VERIFIED |
 | `a-112649` | Suppose a Kid from the Last Dungeon Boonies moved to a starter town? | 2021 | tv | 100825 | Suppose a Kid from the Last Dungeon Boonies Moved to a Starter Town? | 2021 | yes | yes | VERIFIED |
 | `a-112667` | Our Last Crusade or the Rise of a New World | 2020 | tv | 101972 | Our Last Crusade or the Rise of a New World | 2020 | yes | yes | VERIFIED |
+| `a-112802` | Life Lessons with Uramichi Oniisan | 2021 | tv | 96442 | Life Lessons with Uramichi Oniisan | 2021 | yes | yes | VERIFIED |
 | `a-114065` | Remake Our Life! | 2021 | tv | 113687 | Remake Our Life! | 2021 | yes | yes | VERIFIED |
 | `a-114121` | The Daily Life of the Immortal King | 2020 | tv | 98123 | The Daily Life of the Immortal King | 2020 | yes | yes | VERIFIED |
-| `a-114888` | The Millionaire Detective - Balance: UNLIMITED | 2020 | tv | 98491 | The Millionaire Detective – Balance: UNLIMITED | 2020 | yes | yes | VERIFIED |
-| `a-115230` | Tower of God | 2020 | tv | 97860 | Tower of God | 2020 | yes | yes | VERIFIED |
-| `a-116005` | Noblesse | 2020 | tv | 99779 | Noblesse | 2020 | yes | yes | VERIFIED |
-| `a-116006` | The God of High School | 2020 | tv | 99778 | The God of High School | 2020 | yes | yes | VERIFIED |
-| `a-116242` | I'm Standing on a Million Lives | 2020 | tv | 99995 | I'm Standing on a Million Lives | 2020 | yes | yes | VERIFIED |
-| `a-116267` | TONIKAWA: Over The Moon For You | 2020 | tv | 100049 | TONIKAWA: Over the Moon for You | 2020 | yes | yes | VERIFIED |
 
 ## Security
 

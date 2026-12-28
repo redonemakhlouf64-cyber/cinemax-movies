@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T12:59:39.378Z",
+  "generatedAt": "2026-12-28T14:17:37.247Z",
   "method": "Seeded documented examples plus server-side verification of existing movie TMDB source ids and TMDB /find (IMDb) / strict search for TV/anime. No title-name guesswork in the browser.",
   "titles": {
     "m-597": {
@@ -1432,6 +1432,286 @@
       "tmdbId": 196040,
       "mediaType": "tv",
       "evidence": "TMDB TV search exact title/year match 196040; catalogue title \"Engage Kiss\" (2022), IMDb not recorded."
+    },
+    "a-186497": {
+      "tmdbId": 283428,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 283428; catalogue title \"The Ramparts of Ice\" (2026), IMDb not recorded."
+    },
+    "a-6956": {
+      "tmdbId": 46153,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 46153; catalogue title \"Wagnaria!!\" (2010), IMDb not recorded."
+    },
+    "a-168374": {
+      "tmdbId": 232926,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 232926; catalogue title \"7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy!\" (2024), IMDb not recorded."
+    },
+    "a-153629": {
+      "tmdbId": 207965,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 207965; catalogue title \"The Magical Revolution of the Reincarnated Princess and the Genius Young Lady\" (2023), IMDb not recorded."
+    },
+    "a-136707": {
+      "tmdbId": 129195,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 129195; catalogue title \"Parallel World Pharmacy\" (2022), IMDb not recorded."
+    },
+    "a-160188": {
+      "tmdbId": 218263,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 218263; catalogue title \"The Girl I Like Forgot Her Glasses\" (2023), IMDb not recorded."
+    },
+    "a-98861": {
+      "tmdbId": 71194,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 71194; catalogue title \"The King's Avatar\" (2017), IMDb not recorded."
+    },
+    "a-157397": {
+      "tmdbId": 214651,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 214651; catalogue title \"The Dreaming Boy is a Realist\" (2023), IMDb not recorded."
+    },
+    "a-45": {
+      "tmdbId": 28136,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 28136; catalogue title \"Rurouni Kenshin\" (1996), IMDb not recorded."
+    },
+    "a-8676": {
+      "tmdbId": 52083,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 52083; catalogue title \"Amagami SS\" (2010), IMDb not recorded."
+    },
+    "a-179955": {
+      "tmdbId": 260823,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 260823; catalogue title \"From Old Country Bumpkin to Master Swordsman\" (2025), IMDb not recorded."
+    },
+    "a-98820": {
+      "tmdbId": 74096,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 74096; catalogue title \"Just Because!\" (2017), IMDb not recorded."
+    },
+    "a-154459": {
+      "tmdbId": 209845,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 209845; catalogue title \"Our Dating Story: The Experienced You and The Inexperienced Me\" (2023), IMDb not recorded."
+    },
+    "a-153332": {
+      "tmdbId": 207493,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 207493; catalogue title \"The Aristocrat’s Otherworldly Adventure: Serving Gods Who Go Too Far\" (2023), IMDb not recorded."
+    },
+    "a-21051": {
+      "tmdbId": 68115,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 68115; catalogue title \"NANBAKA\" (2016), IMDb not recorded."
+    },
+    "a-129192": {
+      "tmdbId": 117889,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 117889; catalogue title \"My Isekai Life: I Gained a Second Character Class and Became the Strongest Sage in the World!\" (2022), IMDb not recorded."
+    },
+    "a-20031": {
+      "tmdbId": 68634,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 68634; catalogue title \"D-Frag!\" (2014), IMDb not recorded."
+    },
+    "a-100179": {
+      "tmdbId": 75975,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 75975; catalogue title \"Tada Never Falls In Love\" (2018), IMDb not recorded."
+    },
+    "a-124675": {
+      "tmdbId": 110975,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 110975; catalogue title \"Osamake: Romcom Where The Childhood Friend Won't Lose\" (2021), IMDb not recorded."
+    },
+    "a-186794": {
+      "tmdbId": 284644,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 284644; catalogue title \"My Status as an Assassin Obviously Exceeds the Hero’s\" (2025), IMDb not recorded."
+    },
+    "a-112802": {
+      "tmdbId": 96442,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 96442; catalogue title \"Life Lessons with Uramichi Oniisan\" (2021), IMDb not recorded."
+    },
+    "a-98005": {
+      "tmdbId": 72362,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 72362; catalogue title \"Welcome to the Ballroom\" (2017), IMDb not recorded."
+    },
+    "a-147642": {
+      "tmdbId": 197848,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 197848; catalogue title \"The Unwanted Undead Adventurer\" (2024), IMDb not recorded."
+    },
+    "a-138882": {
+      "tmdbId": 133197,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 133197; catalogue title \"The Yakuza's Guide to Babysitting\" (2022), IMDb not recorded."
+    },
+    "a-132010": {
+      "tmdbId": 122287,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 122287; catalogue title \"Love After World Domination\" (2022), IMDb not recorded."
+    },
+    "a-20462": {
+      "tmdbId": 60825,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 60825; catalogue title \"Chaika -The Coffin Princess-\" (2014), IMDb not recorded."
+    },
+    "a-148116": {
+      "tmdbId": 200777,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 200777; catalogue title \"The Iceblade Sorcerer Shall Rule the World\" (2023), IMDb not recorded."
+    },
+    "a-21659": {
+      "tmdbId": 66990,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 66990; catalogue title \"Sweetness & Lightning\" (2016), IMDb not recorded."
+    },
+    "a-154391": {
+      "tmdbId": 209649,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 209649; catalogue title \"Am I Actually the Strongest?\" (2023), IMDb not recorded."
+    },
+    "a-106319": {
+      "tmdbId": 99624,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 99624; catalogue title \"The 8th Son? Are You Kidding Me?\" (2020), IMDb not recorded."
+    },
+    "a-130591": {
+      "tmdbId": 120142,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 120142; catalogue title \"Sabikui Bisco\" (2022), IMDb not recorded."
+    },
+    "a-152681": {
+      "tmdbId": 206629,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 206629; catalogue title \"Days with My Stepsister\" (2024), IMDb not recorded."
+    },
+    "a-57": {
+      "tmdbId": 43288,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 43288; catalogue title \"Beck: Mongolian Chop Squad\" (2004), IMDb not recorded."
+    },
+    "a-163292": {
+      "tmdbId": 250598,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 250598; catalogue title \"The Ossan Newbie Adventurer, Trained to Death by the Most Powerful Party, Became Invincible\" (2024), IMDb not recorded."
+    },
+    "a-164702": {
+      "tmdbId": 237150,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 237150; catalogue title \"As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World\" (2024), IMDb not recorded."
+    },
+    "a-126288": {
+      "tmdbId": 127549,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 127549; catalogue title \"Sasaki and Miyano\" (2022), IMDb not recorded."
+    },
+    "a-21626": {
+      "tmdbId": 67052,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 67052; catalogue title \"Handa-kun\" (2016), IMDb not recorded."
+    },
+    "a-1281": {
+      "tmdbId": 35466,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 35466; catalogue title \"Ghost Stories\" (2000), IMDb not recorded."
+    },
+    "a-115740": {
+      "tmdbId": 102086,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 102086; catalogue title \"By the Grace of the Gods\" (2020), IMDb not recorded."
+    },
+    "a-163076": {
+      "tmdbId": 222930,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 222930; catalogue title \"Villainess Level 99: I May Be the Hidden Boss but I'm Not the Demon Lord\" (2024), IMDb not recorded."
+    },
+    "a-123802": {
+      "tmdbId": 115236,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 115236; catalogue title \"The Saint's Magic Power is Omnipotent\" (2021), IMDb not recorded."
+    },
+    "a-235": {
+      "tmdbId": 30983,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 30983; catalogue title \"Detective Conan\" (1996), IMDb not recorded."
+    },
+    "a-111428": {
+      "tmdbId": 97923,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 97923; catalogue title \"Sleepy Princess in the Demon Castle\" (2020), IMDb not recorded."
+    },
+    "a-21457": {
+      "tmdbId": 65955,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 65955; catalogue title \"This Art Club Has a Problem!\" (2016), IMDb not recorded."
+    },
+    "a-97617": {
+      "tmdbId": 72425,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 72425; catalogue title \"Restaurant to Another World\" (2017), IMDb not recorded."
+    },
+    "a-20529": {
+      "tmdbId": 60812,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 60812; catalogue title \"The Kawai Complex Guide to Manors and Hostel Behavior\" (2014), IMDb not recorded."
+    },
+    "a-175872": {
+      "tmdbId": 276253,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 276253; catalogue title \"The Brilliant Healer's New Life in the Shadows\" (2025), IMDb not recorded."
+    },
+    "a-104052": {
+      "tmdbId": 92835,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 92835; catalogue title \"Stars Align\" (2019), IMDb not recorded."
+    },
+    "a-212888": {
+      "tmdbId": 324502,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 324502; catalogue title \"Overgeared\" (2026), IMDb not recorded."
+    },
+    "a-99693": {
+      "tmdbId": 77701,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 77701; catalogue title \"PERSONA5 the Animation\" (2018), IMDb not recorded."
+    },
+    "a-9289": {
+      "tmdbId": 42417,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 42417; catalogue title \"Hanasaku Iroha ~Blossoms for Tomorrow~\" (2011), IMDb not recorded."
+    },
+    "a-163142": {
+      "tmdbId": 230050,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 230050; catalogue title \"A Returner's Magic Should Be Special\" (2023), IMDb not recorded."
+    },
+    "a-181447": {
+      "tmdbId": 271605,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 271605; catalogue title \"May I Ask for One Final Thing?\" (2025), IMDb not recorded."
+    },
+    "a-109287": {
+      "tmdbId": 94359,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 94359; catalogue title \"Adachi and Shimamura\" (2020), IMDb not recorded."
+    },
+    "a-144092": {
+      "tmdbId": 155942,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 155942; catalogue title \"Handyman Saitou in Another World\" (2023), IMDb not recorded."
+    },
+    "a-120608": {
+      "tmdbId": 105476,
+      "mediaType": "tv",
+      "evidence": "TMDB TV search exact title/year match 105476; catalogue title \"The Dungeon of Black Company\" (2021), IMDb not recorded."
     }
   }
 }

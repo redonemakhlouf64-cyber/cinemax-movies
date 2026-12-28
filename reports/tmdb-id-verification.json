@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T12:59:41.540Z",
+  "generatedAt": "2026-12-28T14:17:39.585Z",
   "configured": true,
   "method": "Live TMDB /movie/{id} or /tv/{id} lookup for each selected published mapping. Strict verification requires an exact normalized title (or original title) and an exact catalogue year.",
   "checked": 50,
@@ -23,7 +23,24 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 85844; catalogue title \"Wise Man’s Grandchild\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
+    },
+    {
+      "titleId": "a-100179",
+      "requestedTmdbId": 75975,
+      "mediaType": "tv",
+      "requestedTitle": "Tada Never Falls In Love",
+      "requestedYear": 2018,
+      "tmdbTitle": "Tada Never Falls in Love",
+      "tmdbOriginalTitle": "多田くんは恋をしない",
+      "tmdbYear": 2018,
+      "titleMatch": true,
+      "yearMatch": true,
+      "resolved": true,
+      "status": "VERIFIED",
+      "mapEvidence": "TMDB TV search exact title/year match 75975; catalogue title \"Tada Never Falls In Love\" (2018), IMDb not recorded.",
+      "error": null,
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-100183",
@@ -40,7 +57,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 78204; catalogue title \"Sword Art Online Alternative: Gun Gale Online\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-100298",
@@ -57,7 +74,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 77939; catalogue title \"Megalobox\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-100526",
@@ -74,7 +91,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 77721; catalogue title \"Real Girl\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101001",
@@ -91,7 +108,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 80539; catalogue title \"Asobi Asobase - workshop of fun -\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101280",
@@ -108,7 +125,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82684; catalogue title \"That Time I Got Reincarnated as a Slime\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101281",
@@ -125,7 +142,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 83962; catalogue title \"Carole & Tuesday\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101291",
@@ -142,7 +159,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82739; catalogue title \"Rascal Does Not Dream of Bunny Girl Senpai\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101310",
@@ -159,7 +176,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82823; catalogue title \"Boarding School Juliet\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101316",
@@ -176,7 +193,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82738; catalogue title \"IRODUKU: The World in Colors\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101547",
@@ -193,7 +210,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 90215; catalogue title \"Isekai Cheat Magician\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101573",
@@ -210,7 +227,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82861; catalogue title \"Bloom Into You\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-10161",
@@ -227,7 +244,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 42504; catalogue title \"No.6\" (2011), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-10165",
@@ -244,7 +261,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 44684; catalogue title \"Nichijou - My Ordinary Life\" (2011), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101903",
@@ -261,7 +278,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82766; catalogue title \"Run with the Wind\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-101921",
@@ -278,7 +295,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 83121; catalogue title \"Kaguya-sama: Love is War\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-103302",
@@ -295,7 +312,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 85843; catalogue title \"Kono Oto Tomare!: Sounds of Life\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-103572",
@@ -312,7 +329,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 84669; catalogue title \"The Quintessential Quintuplets\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-103871",
@@ -329,7 +346,24 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 82822; catalogue title \"ZOMBIE LAND SAGA\" (2018), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
+    },
+    {
+      "titleId": "a-104052",
+      "requestedTmdbId": 92835,
+      "mediaType": "tv",
+      "requestedTitle": "Stars Align",
+      "requestedYear": 2019,
+      "tmdbTitle": "Stars Align",
+      "tmdbOriginalTitle": "星合の空",
+      "tmdbYear": 2019,
+      "titleMatch": true,
+      "yearMatch": true,
+      "resolved": true,
+      "status": "VERIFIED",
+      "mapEvidence": "TMDB TV search exact title/year match 92835; catalogue title \"Stars Align\" (2019), IMDb not recorded.",
+      "error": null,
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-104454",
@@ -346,7 +380,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 87478; catalogue title \"Isekai Quartet\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-104647",
@@ -363,7 +397,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 94904; catalogue title \"My Next Life as a Villainess: All Routes Lead to Doom!\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-104722",
@@ -380,7 +414,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 91299; catalogue title \"ASSASSINS PRIDE\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-105333",
@@ -397,7 +431,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 86031; catalogue title \"Dr. STONE\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-105914",
@@ -414,7 +448,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 87461; catalogue title \"The Helpful Fox Senko-san\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-105932",
@@ -431,7 +465,24 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 88042; catalogue title \"O Maidens in Your Savage Season\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
+    },
+    {
+      "titleId": "a-106319",
+      "requestedTmdbId": 99624,
+      "mediaType": "tv",
+      "requestedTitle": "The 8th Son? Are You Kidding Me?",
+      "requestedYear": 2020,
+      "tmdbTitle": "The 8th Son? Are You Kidding Me?",
+      "tmdbOriginalTitle": "八男って、それはないでしょう！",
+      "tmdbYear": 2020,
+      "titleMatch": true,
+      "yearMatch": true,
+      "resolved": true,
+      "status": "VERIFIED",
+      "mapEvidence": "TMDB TV search exact title/year match 99624; catalogue title \"The 8th Son? Are You Kidding Me?\" (2020), IMDb not recorded.",
+      "error": null,
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-106479",
@@ -448,7 +499,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 96402; catalogue title \"BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-107067",
@@ -465,7 +516,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 90999; catalogue title \"Science Fell in Love, So I Tried to Prove It\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-107693",
@@ -482,7 +533,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 91801; catalogue title \"Welcome to Demon School! Iruma-kun\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-107871",
@@ -499,7 +550,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 99084; catalogue title \"Princess Connect! Re:Dive\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-10800",
@@ -516,7 +567,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 45247; catalogue title \"Chihayafuru\" (2011), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-108268",
@@ -533,7 +584,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 91768; catalogue title \"Ascendance of a Bookworm\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-108430",
@@ -550,7 +601,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 88040; catalogue title \"given\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-108463",
@@ -567,7 +618,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 95269; catalogue title \"Toilet-bound Hanako-kun\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-108617",
@@ -584,7 +635,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 92586; catalogue title \"Somali and the Forest Spirit\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-109020",
@@ -601,7 +652,24 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 95550; catalogue title \"SING \"YESTERDAY\" FOR ME\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
+    },
+    {
+      "titleId": "a-109287",
+      "requestedTmdbId": 94359,
+      "mediaType": "tv",
+      "requestedTitle": "Adachi and Shimamura",
+      "requestedYear": 2020,
+      "tmdbTitle": "Adachi and Shimamura",
+      "tmdbOriginalTitle": "安達としまむら",
+      "tmdbYear": 2020,
+      "titleMatch": true,
+      "yearMatch": true,
+      "resolved": true,
+      "status": "VERIFIED",
+      "mapEvidence": "TMDB TV search exact title/year match 94359; catalogue title \"Adachi and Shimamura\" (2020), IMDb not recorded.",
+      "error": null,
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-109298",
@@ -618,7 +686,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 92579; catalogue title \"Keep Your Hands Off Eizouken!\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-110353",
@@ -635,7 +703,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 92588; catalogue title \"DECA-DENCE\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-110354",
@@ -652,7 +720,24 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 92592; catalogue title \"BNA\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
+    },
+    {
+      "titleId": "a-111428",
+      "requestedTmdbId": 97923,
+      "mediaType": "tv",
+      "requestedTitle": "Sleepy Princess in the Demon Castle",
+      "requestedYear": 2020,
+      "tmdbTitle": "Sleepy Princess in the Demon Castle",
+      "tmdbOriginalTitle": "魔王城でおやすみ",
+      "tmdbYear": 2020,
+      "titleMatch": true,
+      "yearMatch": true,
+      "resolved": true,
+      "status": "VERIFIED",
+      "mapEvidence": "TMDB TV search exact title/year match 97923; catalogue title \"Sleepy Princess in the Demon Castle\" (2020), IMDb not recorded.",
+      "error": null,
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-112443",
@@ -669,7 +754,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 99083; catalogue title \"Bottom-Tier Character Tomozaki\" (2021), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-112625",
@@ -686,7 +771,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 97009; catalogue title \"The Disastrous Life of Saiki K.: Reawakened\" (2019), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-112649",
@@ -703,7 +788,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 100825; catalogue title \"Suppose a Kid from the Last Dungeon Boonies moved to a starter town?\" (2021), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-112667",
@@ -720,7 +805,24 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 101972; catalogue title \"Our Last Crusade or the Rise of a New World\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
+    },
+    {
+      "titleId": "a-112802",
+      "requestedTmdbId": 96442,
+      "mediaType": "tv",
+      "requestedTitle": "Life Lessons with Uramichi Oniisan",
+      "requestedYear": 2021,
+      "tmdbTitle": "Life Lessons with Uramichi Oniisan",
+      "tmdbOriginalTitle": "うらみちお兄さん",
+      "tmdbYear": 2021,
+      "titleMatch": true,
+      "yearMatch": true,
+      "resolved": true,
+      "status": "VERIFIED",
+      "mapEvidence": "TMDB TV search exact title/year match 96442; catalogue title \"Life Lessons with Uramichi Oniisan\" (2021), IMDb not recorded.",
+      "error": null,
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-114065",
@@ -737,7 +839,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 113687; catalogue title \"Remake Our Life!\" (2021), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     },
     {
       "titleId": "a-114121",
@@ -754,109 +856,7 @@
       "status": "VERIFIED",
       "mapEvidence": "TMDB TV search exact title/year match 98123; catalogue title \"The Daily Life of the Immortal King\" (2020), IMDb not recorded.",
       "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
-    },
-    {
-      "titleId": "a-114888",
-      "requestedTmdbId": 98491,
-      "mediaType": "tv",
-      "requestedTitle": "The Millionaire Detective - Balance: UNLIMITED",
-      "requestedYear": 2020,
-      "tmdbTitle": "The Millionaire Detective – Balance: UNLIMITED",
-      "tmdbOriginalTitle": "富豪刑事 Balance:UNLIMITED",
-      "tmdbYear": 2020,
-      "titleMatch": true,
-      "yearMatch": true,
-      "resolved": true,
-      "status": "VERIFIED",
-      "mapEvidence": "TMDB TV search exact title/year match 98491; catalogue title \"The Millionaire Detective - Balance: UNLIMITED\" (2020), IMDb not recorded.",
-      "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
-    },
-    {
-      "titleId": "a-115230",
-      "requestedTmdbId": 97860,
-      "mediaType": "tv",
-      "requestedTitle": "Tower of God",
-      "requestedYear": 2020,
-      "tmdbTitle": "Tower of God",
-      "tmdbOriginalTitle": "神之塔 -Tower of God-",
-      "tmdbYear": 2020,
-      "titleMatch": true,
-      "yearMatch": true,
-      "resolved": true,
-      "status": "VERIFIED",
-      "mapEvidence": "TMDB TV search exact title/year match 97860; catalogue title \"Tower of God\" (2020), IMDb not recorded.",
-      "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
-    },
-    {
-      "titleId": "a-116005",
-      "requestedTmdbId": 99779,
-      "mediaType": "tv",
-      "requestedTitle": "Noblesse",
-      "requestedYear": 2020,
-      "tmdbTitle": "Noblesse",
-      "tmdbOriginalTitle": "NOBLESSE -ノブレス-",
-      "tmdbYear": 2020,
-      "titleMatch": true,
-      "yearMatch": true,
-      "resolved": true,
-      "status": "VERIFIED",
-      "mapEvidence": "TMDB TV search exact title/year match 99779; catalogue title \"Noblesse\" (2020), IMDb not recorded.",
-      "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
-    },
-    {
-      "titleId": "a-116006",
-      "requestedTmdbId": 99778,
-      "mediaType": "tv",
-      "requestedTitle": "The God of High School",
-      "requestedYear": 2020,
-      "tmdbTitle": "The God of High School",
-      "tmdbOriginalTitle": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
-      "tmdbYear": 2020,
-      "titleMatch": true,
-      "yearMatch": true,
-      "resolved": true,
-      "status": "VERIFIED",
-      "mapEvidence": "TMDB TV search exact title/year match 99778; catalogue title \"The God of High School\" (2020), IMDb not recorded.",
-      "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
-    },
-    {
-      "titleId": "a-116242",
-      "requestedTmdbId": 99995,
-      "mediaType": "tv",
-      "requestedTitle": "I'm Standing on a Million Lives",
-      "requestedYear": 2020,
-      "tmdbTitle": "I'm Standing on a Million Lives",
-      "tmdbOriginalTitle": "100万の命の上に俺は立っている",
-      "tmdbYear": 2020,
-      "titleMatch": true,
-      "yearMatch": true,
-      "resolved": true,
-      "status": "VERIFIED",
-      "mapEvidence": "TMDB TV search exact title/year match 99995; catalogue title \"I'm Standing on a Million Lives\" (2020), IMDb not recorded.",
-      "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
-    },
-    {
-      "titleId": "a-116267",
-      "requestedTmdbId": 100049,
-      "mediaType": "tv",
-      "requestedTitle": "TONIKAWA: Over The Moon For You",
-      "requestedYear": 2020,
-      "tmdbTitle": "TONIKAWA: Over the Moon for You",
-      "tmdbOriginalTitle": "トニカクカワイイ",
-      "tmdbYear": 2020,
-      "titleMatch": true,
-      "yearMatch": true,
-      "resolved": true,
-      "status": "VERIFIED",
-      "mapEvidence": "TMDB TV search exact title/year match 100049; catalogue title \"TONIKAWA: Over The Moon For You\" (2020), IMDb not recorded.",
-      "error": null,
-      "checkedAt": "2026-12-21T12:59:41.540Z"
+      "checkedAt": "2026-12-28T14:17:39.585Z"
     }
   ]
 }
